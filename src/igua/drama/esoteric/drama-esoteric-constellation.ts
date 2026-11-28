@@ -1,5 +1,6 @@
 import { Graphics } from "pixi.js";
 import { Rng } from "../../../lib/math/rng";
+import { distance } from "../../../lib/math/vector";
 import { VectorSimple, vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { Input, scene } from "../../globals";
@@ -37,9 +38,9 @@ export function* dramaEsotericConstellation() {
     }
 
     drawPoint(points[0]);
-    for (let i = 1; i < points.length; i++) {
+    for (let i = 1; i <= points.length; i++) {
         yield () => Input.isUp("Confirm");
-        const point = points[i];
+        const point = points[i % points.length];
         targetGfx.clear().beginFill(0xb0b0b0).drawCircle(point.x, point.y, 2);
 
         const offset = vnew(point).add(drawnPoints.last, -1);
@@ -47,7 +48,7 @@ export function* dramaEsotericConstellation() {
         const reticleObj = new Graphics().beginFill(0xf0f0f0).drawCircle(offset.x, offset.y, 2);
         const f = Rng.float(0.5, 1.5);
         const aimObj = container(
-            new Graphics().lineStyle(0xb0b0b0).lineTo(offset.x, offset.y),
+            new Graphics().lineStyle(1, 0xb0b0b0).lineTo(offset.x, offset.y),
             reticleObj,
         )
             .step(self => self.angle = Math.sin(scene.ticker.ticks / 30 * f) * 45)
@@ -55,7 +56,12 @@ export function* dramaEsotericConstellation() {
             .show(obj);
 
         yield () => Input.justWentDown("Confirm");
-        const position = reticleObj.localTransform.apply(vnew());
+        const position = aimObj.localTransform.apply(vnew(offset))
+            .add(aimObj, -1)
+            .add(drawnPoints.last);
+        if (distance(position, point) < 1.5) {
+            position.at(point);
+        }
         drawPoint(position);
         aimObj.destroy();
     }
