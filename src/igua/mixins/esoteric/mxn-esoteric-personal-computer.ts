@@ -92,7 +92,7 @@ export function mxnEsotericPersonalComputer(obj: DisplayObject, cosmPersonalComp
         });
 }
 
-function* coroPunishPlayer() {
+function* coroPunishPlayer(style: "Wrong" | "Bad") {
     Cutscene.current!.attributes.allowPlayerMovement = true;
 
     const normal = vdeg(Rng.int(2) * 180);
@@ -100,7 +100,7 @@ function* coroPunishPlayer() {
     const startPosition = playerObj.vcpy().add(normal, 150);
     const endPosition = playerObj.vcpy().add(normal, -150);
 
-    const wrongObj = objAttackWrong(endPosition)
+    const wrongObj = objAttackWrong(style, endPosition)
         .at(startPosition)
         .show();
 
@@ -140,7 +140,7 @@ namespace DataProgram {
                         break;
                     }
 
-                    const punishResult = yield* coroPunishPlayer();
+                    const punishResult = yield* coroPunishPlayer("Wrong");
 
                     if (punishResult.playerDied) {
                         return "noop";
@@ -204,7 +204,7 @@ namespace DataProgram {
                 }
                 else {
                     yield* show("NOT GOOD!");
-                    const punishResult = yield* coroPunishPlayer();
+                    const punishResult = yield* coroPunishPlayer("Bad");
                     if (punishResult.playerDied) {
                         return "noop";
                     }
@@ -216,8 +216,8 @@ namespace DataProgram {
     };
 }
 
-function objAttackWrong(targetPosition: VectorSimple) {
-    return Sprite.from(Tx.Effects.Wrong)
+function objAttackWrong(style: "Wrong" | "Bad", targetPosition: VectorSimple) {
+    return Sprite.from(Tx.Esoteric.PersonalComputer[style])
         .anchored(0.5, 1)
         .mixin(mxnRpgAttack, { attack: atks.punishment })
         .mixin(mxnFxSpriteGhost)
