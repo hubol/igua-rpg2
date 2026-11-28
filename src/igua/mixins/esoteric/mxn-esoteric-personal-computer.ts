@@ -9,6 +9,7 @@ import { Rng } from "../../../lib/math/rng";
 import { VectorSimple } from "../../../lib/math/vector-type";
 import { DramaInventory } from "../../drama/drama-inventory";
 import { DramaMisc } from "../../drama/drama-misc";
+import { dramaEsotericConstellation } from "../../drama/esoteric/drama-esoteric-constellation";
 import { ask, show } from "../../drama/show";
 import { Cutscene } from "../../globals";
 import { playerObj } from "../../objects/obj-player";
@@ -91,6 +92,25 @@ export function mxnEsotericPersonalComputer(obj: DisplayObject, cosmPersonalComp
         });
 }
 
+function* coroPunishPlayer() {
+    Cutscene.current!.attributes.allowPlayerMovement = true;
+
+    const normal = vdeg(Rng.int(2) * 180);
+
+    const startPosition = playerObj.vcpy().add(normal, 150);
+    const endPosition = playerObj.vcpy().add(normal, -150);
+
+    const wrongObj = objAttackWrong(endPosition)
+        .at(startPosition)
+        .show();
+
+    yield () => wrongObj.destroyed;
+
+    Cutscene.current!.attributes.allowPlayerMovement = false;
+
+    return { playerDied: !Rpg.character.status.isAlive };
+}
+
 namespace DataProgram {
     export interface Model {
         name: string;
@@ -120,24 +140,11 @@ namespace DataProgram {
                         break;
                     }
 
-                    Cutscene.current!.attributes.allowPlayerMovement = true;
+                    const punishResult = yield* coroPunishPlayer();
 
-                    const normal = vdeg(Rng.int(2) * 180);
-
-                    const startPosition = playerObj.vcpy().add(normal, 150);
-                    const endPosition = playerObj.vcpy().add(normal, -150);
-
-                    const wrongObj = objAttackWrong(endPosition)
-                        .at(startPosition)
-                        .show();
-
-                    yield () => wrongObj.destroyed;
-
-                    if (!Rpg.character.status.isAlive) {
+                    if (punishResult.playerDied) {
                         return "noop";
                     }
-
-                    Cutscene.current!.attributes.allowPlayerMovement = false;
 
                     if (guess < number) {
                         yield* show("TOO LOW");
@@ -170,6 +177,33 @@ namespace DataProgram {
 
                 if (guessesCount < 8) {
                     return "medium_task";
+                }
+
+                return "small_task";
+            },
+        },
+        SoftwareHotDog: {
+            name: "HOTDOG.BAS",
+            program: function* () {
+                yield* show("PLOT THE POINTS");
+                const score = yield* dramaEsotericConstellation();
+                if (score === 100) {
+                    yield* show("EXCELLENT!");
+                    return "large_task";
+                }
+                if (score > 90) {
+                    yield* show("GREAT!");
+                    return "medium_task";
+                }
+                if (score > 70) {
+                    yield* show("OK!");
+                }
+                else {
+                    yield* show("NOT GOOD!");
+                    const punishResult = yield* coroPunishPlayer();
+                    if (punishResult.playerDied) {
+                        return "noop";
+                    }
                 }
 
                 return "small_task";

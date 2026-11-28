@@ -212,6 +212,11 @@ export namespace DataKeyItem {
                 description: "It's too much water. Carrying this is an enormous burden.",
                 texture: Tx.Collectibles.Key.CostcoWater,
             },
+            SoftwareHotDog: {
+                name: "Software Cartridge (Hot Dog)",
+                description: "A cartridge labeled HOTDOG.BAS",
+                texture: null,
+            },
             __Fallback__: { name: "???", description: "If you are reading this, this is a bug.", texture: null },
         } satisfies Record<string, Model>,
     );

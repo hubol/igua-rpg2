@@ -1,9 +1,9 @@
-import { DataKeyItem } from "../../data/data-key-item";
 import { RpgInventory } from "../rpg-inventory";
 import { RpgMicrocosm } from "../rpg-microcosm";
 
 const softwareKeyItems = [
     { kind: "key_item", id: "SoftwareHighLow" },
+    { kind: "key_item", id: "SoftwareHotDog" },
 ] satisfies Array<RpgInventory.Item.KeyItem>;
 
 export class MicrocosmPersonalComputer extends RpgMicrocosm<MicrocosmPersonalComputer.State> {

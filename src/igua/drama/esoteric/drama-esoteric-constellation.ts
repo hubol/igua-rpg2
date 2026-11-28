@@ -7,6 +7,7 @@ import { distance } from "../../../lib/math/vector";
 import { VectorSimple, vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { Input, layers, scene } from "../../globals";
+import { show } from "../show";
 
 const constellations = {
     hotDog: {
@@ -61,7 +62,7 @@ export function* dramaEsotericConstellation() {
             .beginFill(0x303030)
             .drawRoundedRect(0, 0, 250, 144, 10),
     )
-        .at(125, 68)
+        .at(125, 32)
         .show(layers.overlay.messages);
 
     const tracingObj = container(targetGfx, drawnGfx)
@@ -110,7 +111,17 @@ export function* dramaEsotericConstellation() {
                 .lineTo(offset.x, offset.y),
             reticleObj,
         )
-            .step(self => self.angle = Math.sin(scene.ticker.ticks / 30 * f) * 45)
+            .step(self => {
+                const nextAngle = Math.sin(scene.ticker.ticks / 30 * f) * 45;
+                const currentSign = Math.sign(self.angle);
+                // Crudely ensure 1 frame of 0
+                if (currentSign !== 0 && Math.sign(nextAngle) !== currentSign) {
+                    self.angle = 0;
+                }
+                else {
+                    self.angle = nextAngle;
+                }
+            })
             .at(drawnPoints.last)
             .show(tracingObj);
 
@@ -139,6 +150,10 @@ export function* dramaEsotericConstellation() {
     const score = Math.max(0, 100 - Math.ceil(penalty / Math.sqrt(points.length)));
 
     yield sleep(1000);
+
+    yield* show("YOUR SCORE: " + score);
+
+    screenObj.destroy();
 
     return score;
 }
