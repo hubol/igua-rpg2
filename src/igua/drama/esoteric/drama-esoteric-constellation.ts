@@ -1,0 +1,62 @@
+import { Graphics } from "pixi.js";
+import { Rng } from "../../../lib/math/rng";
+import { VectorSimple, vnew } from "../../../lib/math/vector-type";
+import { container } from "../../../lib/pixi/container";
+import { Input, scene } from "../../globals";
+
+const constellations = {
+    dummy: {
+        points: [[0, 0], [32, 0], [32, 32], [0, 32]],
+    },
+};
+
+export function* dramaEsotericConstellation() {
+    const points = constellations.dummy.points;
+    const drawnPoints = new Array<VectorSimple>();
+
+    const targetGfx = new Graphics();
+    const drawnGfx = new Graphics();
+
+    const obj = container(targetGfx, drawnGfx)
+        .at(50, 50)
+        .show();
+
+    function drawPoint(p: VectorSimple) {
+        drawnPoints.push(p);
+        drawnGfx.clear();
+        drawnGfx.lineStyle(1, 0xffffff);
+        drawnGfx.moveTo(drawnPoints[0].x, drawnPoints[0].y);
+        for (let i = 1; i < drawnPoints.length; i++) {
+            drawnGfx.lineTo(drawnPoints[i].x, drawnPoints[i].y);
+        }
+
+        drawnGfx.lineStyle(0).beginFill(0xffffff);
+        for (const point of drawnPoints) {
+            drawnGfx.drawCircle(point.x, point.y, 2);
+        }
+    }
+
+    drawPoint(points[0]);
+    for (let i = 1; i < points.length; i++) {
+        yield () => Input.isUp("Confirm");
+        const point = points[i];
+        targetGfx.clear().beginFill(0xb0b0b0).drawCircle(point.x, point.y, 2);
+
+        const offset = vnew(point).add(drawnPoints.last, -1);
+
+        const reticleObj = new Graphics().beginFill(0xf0f0f0).drawCircle(offset.x, offset.y, 2);
+        const f = Rng.float(0.5, 1.5);
+        const aimObj = container(
+            new Graphics().lineStyle(0xb0b0b0).lineTo(offset.x, offset.y),
+            reticleObj,
+        )
+            .step(self => self.angle = Math.sin(scene.ticker.ticks / 30 * f) * 45)
+            .at(drawnPoints.last)
+            .show(obj);
+
+        yield () => Input.justWentDown("Confirm");
+        const position = reticleObj.localTransform.apply(vnew());
+        drawPoint(position);
+        aimObj.destroy();
+    }
+}
