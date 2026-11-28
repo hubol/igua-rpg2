@@ -27,7 +27,7 @@ export function mxnEsotericPersonalComputer(obj: DisplayObject, cosmPersonalComp
         .dispatches<"mxnEsotericPersonalComputer.shutDown">();
     return eventsObj
         .mixin(mxnCutscene, function* () {
-            yield* show("Booting...");
+            yield* show("BOOT...");
             yield sleep(2000);
             eventsObj.dispatch("mxnEsotericPersonalComputer.booted");
 
@@ -43,21 +43,21 @@ export function mxnEsotericPersonalComputer(obj: DisplayObject, cosmPersonalComp
 
                 const result = yield* ask(
                     "> " + (programData?.name ?? ""),
-                    "load",
-                    "eject",
-                    "run",
-                    "exit",
+                    "LOAD",
+                    "EJECT",
+                    "RUN",
+                    "EXIT",
                 );
 
                 if (result === 0) {
                     if (programData) {
-                        yield* show("Cartridge already inserted.");
+                        yield* show("CARTRIDGE ALREADY INSERTED");
                         continue;
                     }
 
                     const item = yield* DramaInventory.askWhichAndRemoveOne(
                         MicrocosmPersonalComputer.softwareKeyItems,
-                        { message: "Choose desired software." },
+                        { message: "CHOOSE DESIRED SOFTWARE" },
                     );
 
                     if (item) {
@@ -66,7 +66,7 @@ export function mxnEsotericPersonalComputer(obj: DisplayObject, cosmPersonalComp
                 }
                 else if (result === 1) {
                     if (!programData) {
-                        yield* show("No cartridge inserted.");
+                        yield* show("NO CARTRIDGE INSERTED");
                         continue;
                     }
 
@@ -74,7 +74,7 @@ export function mxnEsotericPersonalComputer(obj: DisplayObject, cosmPersonalComp
                 }
                 else if (result === 2) {
                     if (!programData) {
-                        yield* show("No cartridge inserted.");
+                        yield* show("NO CARTRIDGE INSERTED");
                         continue;
                     }
 
@@ -86,7 +86,7 @@ export function mxnEsotericPersonalComputer(obj: DisplayObject, cosmPersonalComp
                 }
             }
 
-            yield* show("Shutting down...");
+            yield* show("SHUTTING DOWN...");
             yield sleep(2000);
             eventsObj.dispatch("mxnEsotericPersonalComputer.shutDown");
         });
