@@ -215,7 +215,7 @@ export namespace DataKeyItem {
             SoftwareHotDog: {
                 name: "Software Cartridge (Hot Dog)",
                 description: "A cartridge labeled HOTDOG.BAS",
-                texture: null,
+                texture: Tx.Collectibles.Key.SoftwareHotDog,
             },
             __Fallback__: { name: "???", description: "If you are reading this, this is a bug.", texture: null },
         } satisfies Record<string, Model>,
