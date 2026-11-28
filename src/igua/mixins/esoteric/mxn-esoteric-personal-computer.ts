@@ -189,6 +189,10 @@ namespace DataProgram {
                 const score = yield* dramaEsotericConstellation();
                 if (score === 100) {
                     yield* show("EXCELLENT!");
+                    return "xlarge_task";
+                }
+                if (score > 97) {
+                    yield* show("SUPER!");
                     return "large_task";
                 }
                 if (score > 90) {

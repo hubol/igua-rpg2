@@ -113,9 +113,7 @@ export function* dramaEsotericConstellation() {
         )
             .step(self => {
                 const nextAngle = Math.sin(scene.ticker.ticks / 30 * f) * 45;
-                const currentSign = Math.sign(self.angle);
-                // Crudely ensure 1 frame of 0
-                if (currentSign !== 0 && Math.sign(nextAngle) !== currentSign) {
+                if (Math.abs(nextAngle) < 10) {
                     self.angle = 0;
                 }
                 else {
