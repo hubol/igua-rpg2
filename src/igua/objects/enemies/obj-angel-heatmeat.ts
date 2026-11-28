@@ -138,11 +138,13 @@ const variants = {
         rank: ranks.heat,
         theme: themes.heat,
         features: new Set<Feature>(["overheat_retaliation", "overheat_aura"]),
+        aggressiveHorizontalDirection: 1,
     },
     meat: {
         rank: ranks.meat,
         theme: themes.meat,
         features: new Set<Feature>([]),
+        aggressiveHorizontalDirection: -1,
     },
 };
 
@@ -173,7 +175,7 @@ const atks = {
 };
 
 export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
-    const { rank, theme, features } = variants[variantId];
+    const { rank, theme, features, aggressiveHorizontalDirection } = variants[variantId];
 
     const hurtboxObjs = [
         new Graphics().beginFill(0xff0000).drawRect(6, 17, 43, 25),
@@ -337,6 +339,10 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
         .step(self => {
             // TODO I think it's time to invent a knockback mixin or something...
             self.speed.x = approachLinear(self.speed.x, 0, self.isOnGround ? 0.4 : 0.067);
+            if (self.mxnDetectPlayer.isDetected && self.speed.x === 0 && !self.isOnGround) {
+                self.speed.x =
+                    Math.sign((self.mxnDetectPlayer.position.x + aggressiveHorizontalDirection * -64) - self.x) * 0.6;
+            }
             const sparkleFactor = (state.wallHitsUntilFall - 1) / (consts.wallHitsUntilFallStart - 1);
             self.sparklesPerFrame = state.isFlying ? nlerp(0.2, 0.1, sparkleFactor) : 0;
             puppetObj.objPuppetHeatmeat.armsRaisedUnit = approachLinear(
