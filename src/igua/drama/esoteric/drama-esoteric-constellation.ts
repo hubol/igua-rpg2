@@ -1,9 +1,12 @@
 import { Graphics } from "pixi.js";
+import { objText } from "../../../assets/fonts";
 import { Rng } from "../../../lib/math/rng";
 import { distance } from "../../../lib/math/vector";
 import { VectorSimple, vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { Input, scene } from "../../globals";
+
+const consts = {};
 
 const constellations = {
     dummy: {
@@ -37,6 +40,8 @@ export function* dramaEsotericConstellation() {
         }
     }
 
+    let penalty = 0;
+
     drawPoint(points[0]);
     for (let i = 1; i <= points.length; i++) {
         yield () => Input.isUp("Confirm");
@@ -59,10 +64,19 @@ export function* dramaEsotericConstellation() {
         const position = aimObj.localTransform.apply(vnew(offset))
             .add(aimObj, -1)
             .add(drawnPoints.last);
-        if (distance(position, point) < 1.5) {
+        const distanceFromTarget = distance(position, point);
+        if (distanceFromTarget < 1.5) {
             position.at(point);
+        }
+        else {
+            penalty += Math.ceil(Math.pow(distanceFromTarget, 1.3)) - 1;
         }
         drawPoint(position);
         aimObj.destroy();
     }
+
+    const score = Math.max(0, 100 - Math.ceil(penalty / (points.length / 2)));
+
+    objText.Large("Ye score was: " + score)
+        .show();
 }
