@@ -257,6 +257,9 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
         .handles("damaged", (self, event) => {
             // TODO I think it's time to invent a knockback mixin or something...
             if (!self.isOnGround && event.impactSpeed) {
+                if (event.impactSpeed.y < 0) {
+                    event.impactSpeed.y *= 0.9;
+                }
                 self.speed.add(event.impactSpeed);
             }
         })
@@ -264,7 +267,15 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
             while (true) {
                 let ticks = Rng.int(9999);
                 const ghostlyObj = container()
-                    .step(() => self.speed.y = Math.sin(ticks++ / 14) * 0.3)
+                    .step(() => {
+                        const bounds = self.mxnEnemy.getProjectileOkBounds();
+                        let offset = 0;
+                        if (self.y <= bounds.bottom - 96) {
+                            offset = 1;
+                        }
+                        const targetSpeedY = Math.sin(ticks++ / 14) * 0.3 + offset;
+                        self.speed.y = approachLinear(self.speed.y, targetSpeedY, 0.1);
+                    })
                     .show(self);
                 yield () => !state.isFlying;
                 ghostlyObj.destroy();
