@@ -94,6 +94,11 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
         return staggered;
     }
 
+    function expressGeneralInjury() {
+        rightEyeInjuredStepsCount = Rng.intc(12, 20);
+        leftEyeInjuredStepsCount = Rng.intc(12, 20);
+    }
+
     function getProjectileOkBounds() {
         return Instances(
             objEnvironmentProjectileOkRegion,
@@ -129,8 +134,7 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
                     leftEyeInjuredStepsCount = 20;
                 }
                 else {
-                    rightEyeInjuredStepsCount = Rng.intc(12, 20);
-                    leftEyeInjuredStepsCount = Rng.intc(12, 20);
+                    expressGeneralInjury();
                 }
             }
             else if (!result.ambient) {
@@ -142,6 +146,7 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
                 dramaStagger,
                 getProjectileOkBounds,
                 soulAnchorObj: args.soulAnchorObj ?? obj,
+                expressGeneralInjury,
             },
         })
         .track(mxnEnemy);

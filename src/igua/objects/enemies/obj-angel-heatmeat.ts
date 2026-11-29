@@ -5,10 +5,12 @@ import { Sound } from "../../../lib/game-engine/audio/sound";
 import { interp } from "../../../lib/game-engine/routines/interp";
 import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { approachLinear, nlerp } from "../../../lib/math/number";
+import { PolarInt } from "../../../lib/math/number-alias-types";
 import { Rng } from "../../../lib/math/rng";
 import { vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { MapRgbFilter } from "../../../lib/pixi/filters/map-rgb-filter";
+import { Check } from "../../../lib/types/check";
 import { scene } from "../../globals";
 import { mxnFxSpawnMany } from "../../mixins/effects/mxn-fx-spawn-many";
 import { mxnDestroyAfterSteps } from "../../mixins/mxn-destroy-after-steps";
@@ -27,6 +29,7 @@ import { RpgStatus } from "../../rpg/rpg-status";
 import { objFxFlameSmall } from "../effects/obj-fx-flame-small";
 import { objFxRipple } from "../effects/obj-fx-ripple";
 import { objFxSteamCloud } from "../effects/obj-fx-steam-cloud";
+import { objEphemeralSprite } from "../obj-ephemeral-sprite";
 import { playerObj } from "../obj-player";
 import { objProjectileFlameEmber } from "../projectiles/obj-projectile-flame-ember";
 import { objProjectileSaw } from "../projectiles/obj-projectile-saw";
@@ -190,8 +193,10 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
 
     const api = {
         playMessage(messageId: objAngelHeatmeat.MessageId) {
-            if (messageId === "Lament" && !puppetObj.objPuppetHeatmeat.mouthObj.destroyed) {
-                puppetObj.objPuppetHeatmeat.mouthObj.controls.frowning = true;
+            if (!puppetObj.objPuppetHeatmeat.mouthObj.destroyed) {
+                if (messageId === "Lament" || messageId === "OwMyBack") {
+                    puppetObj.objPuppetHeatmeat.mouthObj.controls.frowning = true;
+                }
             }
             const sfx = messageSfxs[variantId][messageId];
             return puppetObj.objPuppetHeatmeat.mouthObj.mxnVoiceActed.play(sfx);
@@ -218,9 +223,31 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
         .mixin(mxnEnemy, { hurtboxes: hurtboxObjs, rank, soulAnchorObj })
         .mixin(mxnEnemyDeathBurst, { map: theme.tints.burstMap })
         .handles("moved", (self, event) => {
-            if (event.hitWall && state.isFlying) {
+            if (event.hitWall && state.isFlying && Math.abs(event.previousSpeed.x) > 0.7) {
+                self.mxnEnemy.expressGeneralInjury();
+                api.playMessage("OwMyBack");
                 state.wallHitsUntilFall--;
+
+                const dx = Math.sign(event.previousSpeed.x);
                 self.speed.x = -0.7 * event.previousSpeed.x;
+
+                const poseRef = puppetObj.objPuppetHeatmeat.poseOverride = {
+                    kind: "back_injury",
+                    wallFacingPolar: dx,
+                };
+
+                objFxWallImpact()
+                    .scaled(dx, 1)
+                    .at(self)
+                    .add(20 * dx, 0)
+                    .show();
+
+                self.coro(function* () {
+                    yield sleep(500);
+                    if (puppetObj.objPuppetHeatmeat.poseOverride === poseRef) {
+                        puppetObj.objPuppetHeatmeat.poseOverride = { kind: "none" };
+                    }
+                });
 
                 if (state.wallHitsUntilFall <= 0) {
                     state.isFlying = false;
@@ -355,6 +382,13 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
         .merge({ objAngelHeatmeat: api });
 }
 
+const txsWallImpact = Tx.Enemy.Heatmeat.WallBurst.split({ count: 3 });
+
+function objFxWallImpact() {
+    return objEphemeralSprite(txsWallImpact, Rng.float(0.2, 0.3))
+        .anchored(1, 0.5);
+}
+
 function objPuppetHeatmeat(theme: themes.Type) {
     const mouthObj = theme.createMouthObj()
         .mixin(mxnVoiceActed)
@@ -384,6 +418,8 @@ function objPuppetHeatmeat(theme: themes.Type) {
             self.visible = api.flameVisibleUnit > 0;
         });
 
+    type PoseOverride = { kind: "none" } | { kind: "back_injury"; wallFacingPolar: PolarInt };
+
     const api = {
         mouthObj,
         get armsRaisedUnit() {
@@ -396,12 +432,28 @@ function objPuppetHeatmeat(theme: themes.Type) {
         isOnGround: false,
         flameVisibleUnit: 0,
         flameObj,
+        poseOverride: Check<PoseOverride>({ kind: "none" }),
     };
 
     return container(
         container(
-            armsObj,
-            Sprite.from(txTorsoAirborne).step(self => self.texture = api.isOnGround ? txTorso : txTorsoAirborne),
+            container(
+                armsObj,
+                Sprite.from(txTorsoAirborne).step(self => self.texture = api.isOnGround ? txTorso : txTorsoAirborne),
+            )
+                .step(self => self.visible = api.poseOverride.kind === "none"),
+            Sprite.from(Tx.Enemy.Heatmeat.BodyBackInjury)
+                .at(22, 42)
+                .pivoted(33, 0)
+                .step(self => {
+                    if (api.poseOverride.kind === "back_injury") {
+                        self.visible = true;
+                        self.scale.x = api.poseOverride.wallFacingPolar;
+                    }
+                    else {
+                        self.visible = false;
+                    }
+                }),
             container(
                 Sprite.from(txNoggin),
                 Sprite.from(txEars),
@@ -428,7 +480,7 @@ function objPuppetHeatmeat(theme: themes.Type) {
 }
 
 export namespace objAngelHeatmeat {
-    export type MessageId = "YouAreEvil" | "AndYouMustBeDestroyed" | "Lament";
+    export type MessageId = "YouAreEvil" | "AndYouMustBeDestroyed" | "Lament" | "OwMyBack";
     export type VariantId = keyof typeof variants;
 }
 
