@@ -1,6 +1,6 @@
 {
   "ogmoVersion": "3.4.0-hubol",
-  "width": 1416,
+  "width": 1584,
   "height": 280,
   "offsetX": 0,
   "offsetY": 0,
@@ -14,14 +14,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": [
         {
           "name": "Marker",
           "id": 0,
           "_eid": "73148747",
-          "x": 784,
+          "x": 952,
           "y": 243,
           "originX": 8,
           "originY": 8,
@@ -32,7 +32,7 @@
           "name": "Marker",
           "id": 1,
           "_eid": "73148747",
-          "x": 872,
+          "x": 1040,
           "y": 243,
           "originX": 8,
           "originY": 8,
@@ -43,7 +43,7 @@
           "name": "Marker",
           "id": 2,
           "_eid": "73148747",
-          "x": 960,
+          "x": 1128,
           "y": 243,
           "originX": 8,
           "originY": 8,
@@ -54,7 +54,7 @@
           "name": "Marker",
           "id": 3,
           "_eid": "73148747",
-          "x": 672,
+          "x": 840,
           "y": 231,
           "originX": 8,
           "originY": 8,
@@ -70,7 +70,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": []
     },
@@ -81,11 +81,11 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "decals": [
         {
-          "x": 575,
+          "x": 743,
           "y": 228,
           "scaleX": 4.5625,
           "scaleY": 1.6,
@@ -98,7 +98,7 @@
           "groupName": null
         },
         {
-          "x": 1184,
+          "x": 1352,
           "y": 232,
           "scaleX": 1,
           "scaleY": 1,
@@ -111,7 +111,7 @@
           "groupName": null
         },
         {
-          "x": 1229,
+          "x": 1397,
           "y": 232,
           "scaleX": 1,
           "scaleY": 1,
@@ -124,7 +124,7 @@
           "groupName": null
         },
         {
-          "x": 1208,
+          "x": 1376,
           "y": 226,
           "scaleX": 1,
           "scaleY": 1,
@@ -137,7 +137,7 @@
           "groupName": null
         },
         {
-          "x": 1274,
+          "x": 1442,
           "y": 232,
           "scaleX": 1,
           "scaleY": 1,
@@ -150,7 +150,7 @@
           "groupName": null
         },
         {
-          "x": 1253,
+          "x": 1421,
           "y": 226,
           "scaleX": 1,
           "scaleY": 1,
@@ -163,7 +163,7 @@
           "groupName": null
         },
         {
-          "x": 1319,
+          "x": 1487,
           "y": 232,
           "scaleX": 1,
           "scaleY": 1,
@@ -176,7 +176,7 @@
           "groupName": null
         },
         {
-          "x": 1298,
+          "x": 1466,
           "y": 226,
           "scaleX": 1,
           "scaleY": 1,
@@ -198,7 +198,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": []
     },
@@ -209,19 +209,30 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": [
         {
           "name": "Player",
           "id": 0,
           "_eid": "93092164",
-          "x": 1304,
+          "x": 1472,
           "y": 240,
           "originX": 22,
           "originY": 39,
           "flippedX": true,
           "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 1,
+          "_eid": "19953026",
+          "x": 152,
+          "y": 240,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": false,
+          "values": {"name": "fromBathroom", "depth": 0, "overrideFlipX": "none"}
         }
       ]
     },
@@ -232,14 +243,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": [
         {
           "name": "IguanaNpc",
           "id": 0,
           "_eid": "90326278",
-          "x": 1128,
+          "x": 1296,
           "y": 240,
           "originX": 20,
           "originY": 52,
@@ -250,7 +261,7 @@
           "name": "IguanaNpc",
           "id": 1,
           "_eid": "90326278",
-          "x": 648,
+          "x": 816,
           "y": 240,
           "originX": 20,
           "originY": 52,
@@ -266,7 +277,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "decals": [],
       "folder": "../textures"
@@ -278,14 +289,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": [
         {
           "name": "Door",
           "id": 0,
           "_eid": "88296692",
-          "x": 1272,
+          "x": 1440,
           "y": 192,
           "width": 34,
           "height": 48,
@@ -297,7 +308,7 @@
           "name": "Door",
           "id": 1,
           "_eid": "88296692",
-          "x": 1328,
+          "x": 1496,
           "y": 192,
           "width": 34,
           "height": 48,
@@ -309,7 +320,7 @@
           "name": "AnyObject",
           "id": 3,
           "_eid": "90592852",
-          "x": 1256,
+          "x": 1424,
           "y": 32,
           "originX": 13,
           "originY": 12,
@@ -319,7 +330,7 @@
           "name": "AnyObject",
           "id": 5,
           "_eid": "90592852",
-          "x": 896,
+          "x": 1064,
           "y": 32,
           "originX": 13,
           "originY": 12,
@@ -329,11 +340,23 @@
           "name": "AnyObject",
           "id": 6,
           "_eid": "90592852",
-          "x": 432,
+          "x": 600,
           "y": 32,
           "originX": 13,
           "originY": 12,
           "values": {"objId": "objCharacterLamp", "name": "", "depth": 0}
+        },
+        {
+          "name": "Door",
+          "id": 7,
+          "_eid": "88296692",
+          "x": 104,
+          "y": 192,
+          "width": 34,
+          "height": 48,
+          "originX": 0,
+          "originY": -2,
+          "values": {"sceneName": "scnOhioAngelHeatmeat", "checkpointName": "fromCostco", "name": "", "depth": 0}
         }
       ]
     },
@@ -344,11 +367,11 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "decals": [
         {
-          "x": 457,
+          "x": 625,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -357,10 +380,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 1169,
+          "x": 1337,
           "y": 222,
           "scaleX": 1,
           "scaleY": 1,
@@ -373,7 +397,7 @@
           "groupName": null
         },
         {
-          "x": 1214,
+          "x": 1382,
           "y": 222,
           "scaleX": 1,
           "scaleY": 1,
@@ -386,7 +410,7 @@
           "groupName": null
         },
         {
-          "x": 1193,
+          "x": 1361,
           "y": 216,
           "scaleX": 1,
           "scaleY": 1,
@@ -399,7 +423,7 @@
           "groupName": null
         },
         {
-          "x": 1259,
+          "x": 1427,
           "y": 222,
           "scaleX": 1,
           "scaleY": 1,
@@ -412,7 +436,7 @@
           "groupName": null
         },
         {
-          "x": 1238,
+          "x": 1406,
           "y": 216,
           "scaleX": 1,
           "scaleY": 1,
@@ -425,7 +449,7 @@
           "groupName": null
         },
         {
-          "x": 1240,
+          "x": 1408,
           "y": 329,
           "scaleX": 1,
           "scaleY": 1,
@@ -438,7 +462,7 @@
           "groupName": null
         },
         {
-          "x": 1096,
+          "x": 1264,
           "y": 329,
           "scaleX": -1,
           "scaleY": 1,
@@ -451,208 +475,13 @@
           "groupName": null
         },
         {
-          "x": 952,
+          "x": 1120,
           "y": 329,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 90,
           "tint": "#7e7e7e",
           "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 808,
-          "y": 329,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 520,
-          "y": 329,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 376,
-          "y": 329,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 232,
-          "y": 329,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 88,
-          "y": 329,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": -56,
-          "y": 329,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": -200,
-          "y": 329,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": -344,
-          "y": 329,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": -488,
-          "y": 329,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": -632,
-          "y": 329,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": -776,
-          "y": 329,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": -920,
-          "y": 329,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 90,
-          "tint": "#7e7e7e",
-          "texture": "shapes/crude line 176x3.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 1152,
-          "y": 19,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "furniture/girder 0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 1328,
-          "y": 19,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "furniture/girder 0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 800,
-          "y": 19,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "furniture/girder 0.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
@@ -660,38 +489,77 @@
         },
         {
           "x": 976,
-          "y": 19,
+          "y": 329,
           "scaleX": -1,
           "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "furniture/girder 0.png",
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
         },
         {
-          "x": 320,
-          "y": 19,
+          "x": 688,
+          "y": 329,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 544,
+          "y": 329,
           "scaleX": 1,
           "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "furniture/girder 0.png",
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
         },
         {
-          "x": 496,
-          "y": 19,
+          "x": 400,
+          "y": 329,
           "scaleX": -1,
           "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "furniture/girder 0.png",
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 256,
+          "y": 329,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 112,
+          "y": 329,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
@@ -699,6 +567,84 @@
         },
         {
           "x": -32,
+          "y": 329,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -176,
+          "y": 329,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -320,
+          "y": 329,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -464,
+          "y": 329,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -608,
+          "y": 329,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -752,
+          "y": 329,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#7e7e7e",
+          "texture": "shapes/crude line 176x3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 1320,
           "y": 19,
           "scaleX": 1,
           "scaleY": 1,
@@ -711,7 +657,7 @@
           "groupName": null
         },
         {
-          "x": 144,
+          "x": 1496,
           "y": 19,
           "scaleX": -1,
           "scaleY": 1,
@@ -724,7 +670,85 @@
           "groupName": null
         },
         {
-          "x": 134,
+          "x": 968,
+          "y": 19,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "furniture/girder 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 1144,
+          "y": 19,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "furniture/girder 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 488,
+          "y": 19,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "furniture/girder 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 664,
+          "y": 19,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "furniture/girder 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 136,
+          "y": 19,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "furniture/girder 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 312,
+          "y": 19,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "furniture/girder 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 302,
           "y": 150,
           "scaleX": 1,
           "scaleY": 1,
@@ -733,10 +757,11 @@
           "texture": "furniture/metal shelf large.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Shelf0"}
+          "values": {"name": "Shelf0"},
+          "groupName": null
         },
         {
-          "x": 298,
+          "x": 466,
           "y": 150,
           "scaleX": 1,
           "scaleY": 1,
@@ -745,10 +770,11 @@
           "texture": "furniture/metal shelf large.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Shelf1"}
+          "values": {"name": "Shelf1"},
+          "groupName": null
         },
         {
-          "x": 462,
+          "x": 630,
           "y": 150,
           "scaleX": 1,
           "scaleY": 1,
@@ -757,10 +783,11 @@
           "texture": "furniture/metal shelf large.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "Shelf2"}
+          "values": {"name": "Shelf2"},
+          "groupName": null
         },
         {
-          "x": 248,
+          "x": 416,
           "y": 66,
           "scaleX": 1,
           "scaleY": 1,
@@ -769,10 +796,11 @@
           "texture": "collectibles/key/magic key.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 288,
+          "x": 456,
           "y": 68,
           "scaleX": 1,
           "scaleY": 1,
@@ -781,10 +809,11 @@
           "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 315,
+          "x": 483,
           "y": 68,
           "scaleX": 1,
           "scaleY": 1,
@@ -793,10 +822,11 @@
           "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 340,
+          "x": 508,
           "y": 68,
           "scaleX": 1,
           "scaleY": 1,
@@ -805,343 +835,73 @@
           "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 248,
-          "y": 108,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 275,
-          "y": 108,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 300,
-          "y": 108,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 323,
-          "y": 108,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 348,
-          "y": 108,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 248,
-          "y": 148,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 275,
-          "y": 148,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 300,
-          "y": 148,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 323,
-          "y": 148,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 348,
-          "y": 148,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 248,
-          "y": 188,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 275,
-          "y": 188,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 300,
-          "y": 188,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 323,
-          "y": 188,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 348,
-          "y": 188,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 248,
-          "y": 228,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 275,
-          "y": 228,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 300,
-          "y": 228,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 323,
-          "y": 228,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 348,
-          "y": 228,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco water.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 416,
-          "y": 66,
+          "y": 108,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
+          "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 444,
-          "y": 66,
+          "x": 443,
+          "y": 108,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
+          "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 471,
-          "y": 66,
+          "x": 468,
+          "y": 108,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
+          "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 503,
-          "y": 66,
+          "x": 491,
+          "y": 108,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
+          "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 415,
-          "y": 107,
+          "x": 516,
+          "y": 108,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
+          "texture": "collectibles/key/costco water.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 439,
-          "y": 107,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 479,
-          "y": 107,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
-        },
-        {
-          "x": 503,
-          "y": 107,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/costco mango.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 416,
@@ -1150,13 +910,300 @@
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 443,
+          "y": 148,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 468,
+          "y": 148,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 491,
+          "y": 148,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 516,
+          "y": 148,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 416,
+          "y": 188,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 443,
+          "y": 188,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 468,
+          "y": 188,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 491,
+          "y": 188,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 516,
+          "y": 188,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 416,
+          "y": 228,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 443,
+          "y": 228,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 468,
+          "y": 228,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 491,
+          "y": 228,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 516,
+          "y": 228,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco water.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 584,
+          "y": 66,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 444,
+          "x": 612,
+          "y": 66,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 639,
+          "y": 66,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 671,
+          "y": 66,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 583,
+          "y": 107,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 607,
+          "y": 107,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 647,
+          "y": 107,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 671,
+          "y": 107,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 584,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -1165,10 +1212,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 470,
+          "x": 612,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -1177,10 +1225,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 502,
+          "x": 638,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -1189,10 +1238,24 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 414,
+          "x": 670,
+          "y": 148,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/costco mango.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 582,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1201,10 +1264,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 447,
+          "x": 615,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1213,10 +1277,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 487,
+          "x": 655,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1225,10 +1290,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 511,
+          "x": 679,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1237,10 +1303,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 414,
+          "x": 582,
           "y": 228,
           "scaleX": 1,
           "scaleY": 1,
@@ -1249,10 +1316,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 446,
+          "x": 614,
           "y": 228,
           "scaleX": 1,
           "scaleY": 1,
@@ -1261,10 +1329,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 471,
+          "x": 639,
           "y": 228,
           "scaleX": 1,
           "scaleY": 1,
@@ -1273,10 +1342,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 503,
+          "x": 671,
           "y": 228,
           "scaleX": 1,
           "scaleY": 1,
@@ -1285,10 +1355,11 @@
           "texture": "collectibles/key/costco mango.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 84,
+          "x": 252,
           "y": 227,
           "scaleX": 1,
           "scaleY": 1,
@@ -1297,10 +1368,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 116,
+          "x": 284,
           "y": 227,
           "scaleX": 1,
           "scaleY": 1,
@@ -1309,10 +1381,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 156,
+          "x": 324,
           "y": 227,
           "scaleX": 1,
           "scaleY": 1,
@@ -1321,10 +1394,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 186,
+          "x": 354,
           "y": 227,
           "scaleX": 1,
           "scaleY": 1,
@@ -1333,10 +1407,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 84,
+          "x": 252,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1345,10 +1420,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 114,
+          "x": 282,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1357,10 +1433,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 148,
+          "x": 316,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1369,10 +1446,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 183,
+          "x": 351,
           "y": 189,
           "scaleX": 1,
           "scaleY": 1,
@@ -1381,10 +1459,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 83,
+          "x": 251,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -1393,10 +1472,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 118,
+          "x": 286,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -1405,10 +1485,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 153,
+          "x": 321,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -1417,10 +1498,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 187,
+          "x": 355,
           "y": 148,
           "scaleX": 1,
           "scaleY": 1,
@@ -1429,10 +1511,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 82,
+          "x": 250,
           "y": 66,
           "scaleX": 1,
           "scaleY": 1,
@@ -1441,10 +1524,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 117,
+          "x": 285,
           "y": 66,
           "scaleX": 1,
           "scaleY": 1,
@@ -1453,10 +1537,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 151,
+          "x": 319,
           "y": 66,
           "scaleX": 1,
           "scaleY": 1,
@@ -1465,10 +1550,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 185,
+          "x": 353,
           "y": 66,
           "scaleX": 1,
           "scaleY": 1,
@@ -1477,10 +1563,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 83,
+          "x": 251,
           "y": 107,
           "scaleX": 1,
           "scaleY": 1,
@@ -1489,10 +1576,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 118,
+          "x": 286,
           "y": 107,
           "scaleX": 1,
           "scaleY": 1,
@@ -1501,10 +1589,11 @@
           "texture": "collectibles/key/costco paper towels.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 856,
+          "x": 1024,
           "y": 181,
           "scaleX": 1.03125,
           "scaleY": 0.0625,
@@ -1513,10 +1602,11 @@
           "texture": "shapes/square32.png",
           "originX": 0,
           "originY": 0,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 857,
+          "x": 1025,
           "y": 183,
           "scaleX": 1.03125,
           "scaleY": 1,
@@ -1525,10 +1615,11 @@
           "texture": "shapes/square32.png",
           "originX": 0,
           "originY": 0,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 829,
+          "x": 997,
           "y": 182,
           "scaleX": 1.03125,
           "scaleY": 1,
@@ -1537,10 +1628,11 @@
           "texture": "shapes/square32.png",
           "originX": 0,
           "originY": 0,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 817,
+          "x": 985,
           "y": 181,
           "scaleX": 1.03125,
           "scaleY": 1,
@@ -1549,7 +1641,8 @@
           "texture": "shapes/square32.png",
           "originX": 0,
           "originY": 0,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -1561,7 +1654,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": [
         {
@@ -1594,7 +1687,7 @@
           "name": "Block",
           "id": 3,
           "_eid": "93117141",
-          "x": 1384,
+          "x": 1552,
           "y": 24,
           "width": 32,
           "height": 216,
@@ -1607,7 +1700,7 @@
           "name": "Block",
           "id": 4,
           "_eid": "93117141",
-          "x": 1024,
+          "x": 1192,
           "y": 24,
           "width": 32,
           "height": 216,
@@ -1633,7 +1726,7 @@
           "name": "Pipe",
           "id": 7,
           "_eid": "95769929",
-          "x": 575,
+          "x": 743,
           "y": 228,
           "width": 146,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1642,7 +1735,7 @@
           "name": "Pipe",
           "id": 8,
           "_eid": "95769929",
-          "x": 60,
+          "x": 228,
           "y": 79,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1651,7 +1744,7 @@
           "name": "Pipe",
           "id": 9,
           "_eid": "95769929",
-          "x": 60,
+          "x": 228,
           "y": 120,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1660,7 +1753,7 @@
           "name": "Pipe",
           "id": 10,
           "_eid": "95769929",
-          "x": 60,
+          "x": 228,
           "y": 161,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1669,7 +1762,7 @@
           "name": "Pipe",
           "id": 11,
           "_eid": "95769929",
-          "x": 60,
+          "x": 228,
           "y": 202,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1678,7 +1771,7 @@
           "name": "Pipe",
           "id": 12,
           "_eid": "95769929",
-          "x": 224,
+          "x": 392,
           "y": 79,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1687,7 +1780,7 @@
           "name": "Pipe",
           "id": 13,
           "_eid": "95769929",
-          "x": 224,
+          "x": 392,
           "y": 120,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1696,7 +1789,7 @@
           "name": "Pipe",
           "id": 14,
           "_eid": "95769929",
-          "x": 224,
+          "x": 392,
           "y": 161,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1705,7 +1798,7 @@
           "name": "Pipe",
           "id": 15,
           "_eid": "95769929",
-          "x": 224,
+          "x": 392,
           "y": 202,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1714,7 +1807,7 @@
           "name": "Pipe",
           "id": 16,
           "_eid": "95769929",
-          "x": 388,
+          "x": 556,
           "y": 79,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1723,7 +1816,7 @@
           "name": "Pipe",
           "id": 17,
           "_eid": "95769929",
-          "x": 388,
+          "x": 556,
           "y": 120,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1732,7 +1825,7 @@
           "name": "Pipe",
           "id": 18,
           "_eid": "95769929",
-          "x": 388,
+          "x": 556,
           "y": 161,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1741,7 +1834,7 @@
           "name": "Pipe",
           "id": 19,
           "_eid": "95769929",
-          "x": 388,
+          "x": 556,
           "y": 202,
           "width": 148,
           "values": {"name": "", "visible": true, "depth": 0}
@@ -1755,14 +1848,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "entities": [
         {
           "name": "Sign",
           "id": 0,
           "_eid": "39046554",
-          "x": 849,
+          "x": 1017,
           "y": 187,
           "originX": 0,
           "originY": 26,
@@ -1777,11 +1870,11 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "decals": [
         {
-          "x": 576,
+          "x": 744,
           "y": 164,
           "scaleX": 4.5,
           "scaleY": 2,
@@ -1794,7 +1887,7 @@
           "groupName": null
         },
         {
-          "x": 718,
+          "x": 886,
           "y": 156,
           "scaleX": 3,
           "scaleY": 48,
@@ -1807,7 +1900,7 @@
           "groupName": null
         },
         {
-          "x": 575,
+          "x": 743,
           "y": -28,
           "scaleX": 4.5625,
           "scaleY": 6,
@@ -1820,7 +1913,7 @@
           "groupName": null
         },
         {
-          "x": 648,
+          "x": 816,
           "y": 96,
           "scaleX": 1,
           "scaleY": 1,
@@ -1833,7 +1926,7 @@
           "groupName": null
         },
         {
-          "x": 575,
+          "x": 743,
           "y": 160,
           "scaleX": 3,
           "scaleY": 48,
@@ -1846,7 +1939,7 @@
           "groupName": null
         },
         {
-          "x": 616,
+          "x": 784,
           "y": 216,
           "scaleX": 1,
           "scaleY": 1,
@@ -1859,7 +1952,7 @@
           "groupName": null
         },
         {
-          "x": 597,
+          "x": 765,
           "y": 184,
           "scaleX": 1,
           "scaleY": 1,
@@ -1872,7 +1965,7 @@
           "groupName": null
         },
         {
-          "x": 616,
+          "x": 784,
           "y": 206,
           "scaleX": 1,
           "scaleY": 1,
@@ -1885,7 +1978,7 @@
           "groupName": null
         },
         {
-          "x": 424,
+          "x": 592,
           "y": -32,
           "scaleX": 1,
           "scaleY": 1,
@@ -1894,10 +1987,11 @@
           "texture": "town/signage/costco.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 512,
+          "x": 680,
           "y": 72,
           "scaleX": 1,
           "scaleY": 1,
@@ -1906,10 +2000,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 488,
+          "x": 656,
           "y": 72,
           "scaleX": 1,
           "scaleY": 1,
@@ -1918,10 +2013,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 449,
+          "x": 617,
           "y": 112,
           "scaleX": 1,
           "scaleY": 1,
@@ -1930,10 +2026,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 513,
+          "x": 681,
           "y": 112,
           "scaleX": 1,
           "scaleY": 1,
@@ -1942,10 +2039,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 481,
+          "x": 649,
           "y": 154,
           "scaleX": 1,
           "scaleY": 1,
@@ -1954,10 +2052,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 513,
+          "x": 681,
           "y": 154,
           "scaleX": 1,
           "scaleY": 1,
@@ -1966,10 +2065,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 457,
+          "x": 625,
           "y": 194,
           "scaleX": 1,
           "scaleY": 1,
@@ -1978,10 +2078,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 425,
+          "x": 593,
           "y": 194,
           "scaleX": 1,
           "scaleY": 1,
@@ -1990,10 +2091,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 521,
+          "x": 689,
           "y": 194,
           "scaleX": 1,
           "scaleY": 1,
@@ -2002,10 +2104,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 489,
+          "x": 657,
           "y": 234,
           "scaleX": 1,
           "scaleY": 1,
@@ -2014,10 +2117,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 425,
+          "x": 593,
           "y": 234,
           "scaleX": 1,
           "scaleY": 1,
@@ -2026,10 +2130,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 513,
+          "x": 681,
           "y": 234,
           "scaleX": 1,
           "scaleY": 1,
@@ -2038,10 +2143,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 361,
+          "x": 529,
           "y": 234,
           "scaleX": 1,
           "scaleY": 1,
@@ -2050,10 +2156,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 361,
+          "x": 529,
           "y": 194,
           "scaleX": 1,
           "scaleY": 1,
@@ -2062,10 +2169,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 361,
+          "x": 529,
           "y": 154,
           "scaleX": 1,
           "scaleY": 1,
@@ -2074,10 +2182,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 361,
+          "x": 529,
           "y": 114,
           "scaleX": 1,
           "scaleY": 1,
@@ -2086,10 +2195,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 353,
+          "x": 521,
           "y": 74,
           "scaleX": 1,
           "scaleY": 1,
@@ -2098,10 +2208,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 257,
+          "x": 425,
           "y": 74,
           "scaleX": 1,
           "scaleY": 1,
@@ -2110,10 +2221,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 249,
+          "x": 417,
           "y": 66,
           "scaleX": 1,
           "scaleY": 1,
@@ -2122,10 +2234,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 129,
+          "x": 297,
           "y": 114,
           "scaleX": 1,
           "scaleY": 1,
@@ -2134,10 +2247,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 97,
+          "x": 265,
           "y": 114,
           "scaleX": 1,
           "scaleY": 1,
@@ -2146,10 +2260,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 97,
+          "x": 265,
           "y": 74,
           "scaleX": 1,
           "scaleY": 1,
@@ -2158,10 +2273,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 200,
+          "x": 368,
           "y": 74,
           "scaleX": 1,
           "scaleY": 1,
@@ -2170,10 +2286,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 104,
+          "x": 272,
           "y": 154,
           "scaleX": 1,
           "scaleY": 1,
@@ -2182,10 +2299,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 136,
+          "x": 304,
           "y": 154,
           "scaleX": 1,
           "scaleY": 1,
@@ -2194,10 +2312,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 200,
+          "x": 368,
           "y": 154,
           "scaleX": 1,
           "scaleY": 1,
@@ -2206,10 +2325,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 168,
+          "x": 336,
           "y": 194,
           "scaleX": 1,
           "scaleY": 1,
@@ -2218,10 +2338,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 200,
+          "x": 368,
           "y": 194,
           "scaleX": 1,
           "scaleY": 1,
@@ -2230,10 +2351,11 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 136,
+          "x": 304,
           "y": 234,
           "scaleX": 1,
           "scaleY": 1,
@@ -2242,16 +2364,66 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 200,
+          "x": 368,
           "y": 235,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#525252",
           "texture": "shapes/dither square16.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 64,
+          "y": 352,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 80,
+          "y": 368,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#7e7e7e",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 96,
+          "y": 384,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#979797",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 120,
+          "y": 176,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/signage/toilets.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""}
@@ -2266,7 +2438,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "decals": [],
       "folder": "../textures"
@@ -2278,7 +2450,7 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 177,
+      "gridCellsX": 198,
       "gridCellsY": 35,
       "decals": [],
       "folder": "../textures"

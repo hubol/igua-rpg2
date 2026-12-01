@@ -483,6 +483,17 @@ export namespace DataQuest {
                     ],
                 },
             },
+            "Ohio.Costco.Heatmeat": {
+                flags: null,
+                items: null,
+                reward: {
+                    kind: "single",
+                    countCompletions: "once",
+                    drop: [
+                        { kind: "key_item", id: "SoftwareHotDog" },
+                    ],
+                },
+            },
             __Fallback__: {
                 items: null,
                 flags: null,
