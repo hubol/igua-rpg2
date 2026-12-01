@@ -68,6 +68,9 @@ function startBattle(lvl: LvlType.OhioAngelHeatmeat, quest: RpgQuest<"Ohio.Costc
             yield objs[0].objAngelHeatmeat.playMessage("YouAreEvil");
             yield sleep(333);
             yield objs[1].objAngelHeatmeat.playMessage("AndYouMustBeDestroyed");
+            for (const obj of objs) {
+                obj.objAngelHeatmeat.isActive = true;
+            }
             objBossMusicPlayer({
                 bossObjs: [heatObj, meatObj],
                 mzkBattle,

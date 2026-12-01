@@ -192,6 +192,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
     const puppetObj = objPuppetHeatmeat(theme);
 
     const api = {
+        isActive: false,
         playMessage(messageId: objAngelHeatmeat.MessageId) {
             if (!puppetObj.objPuppetHeatmeat.mouthObj.destroyed) {
                 if (messageId === "Lament" || messageId === "OwMyBack") {
@@ -377,7 +378,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
         .step(self => {
             // TODO I think it's time to invent a knockback mixin or something...
             self.speed.x = approachLinear(self.speed.x, 0, self.isOnGround ? 0.4 : 0.067);
-            if (self.mxnDetectPlayer.isDetected && self.speed.x === 0 && !self.isOnGround) {
+            if (self.mxnDetectPlayer.isDetected && self.speed.x === 0 && !self.isOnGround && api.isActive) {
                 self.speed.x =
                     Math.sign((self.mxnDetectPlayer.position.x + aggressiveHorizontalDirection * -64) - self.x) * 0.6;
             }
