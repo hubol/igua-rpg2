@@ -1,4 +1,4 @@
-import { Graphics, Sprite } from "pixi.js";
+import { Graphics, Sprite, Texture } from "pixi.js";
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { Sound } from "../../../lib/game-engine/audio/sound";
@@ -11,6 +11,7 @@ import { vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { MapRgbFilter } from "../../../lib/pixi/filters/map-rgb-filter";
 import { Check } from "../../../lib/types/check";
+import { DataPotion } from "../../data/data-potion";
 import { scene } from "../../globals";
 import { mxnFxSpawnMany } from "../../mixins/effects/mxn-fx-spawn-many";
 import { mxnDestroyAfterSteps } from "../../mixins/mxn-destroy-after-steps";
@@ -25,6 +26,7 @@ import { mxnSparkling } from "../../mixins/mxn-sparkling";
 import { mxnVoiceActed } from "../../mixins/mxn-voice-acted";
 import { RpgAttack } from "../../rpg/rpg-attack";
 import { RpgEnemyRank } from "../../rpg/rpg-enemy-rank";
+import { RpgHotDogs } from "../../rpg/rpg-hot-dogs";
 import { RpgStatus } from "../../rpg/rpg-status";
 import { objFxFlameSmall } from "../effects/obj-fx-flame-small";
 import { objFxRipple } from "../effects/obj-fx-ripple";
@@ -134,7 +136,7 @@ const ranks = {
     }),
 };
 
-export type Feature = "overheat_retaliation" | "overheat_aura";
+export type Feature = "overheat_retaliation" | "overheat_aura" | "hot_dog_burial";
 
 const variants = {
     heat: {
@@ -146,7 +148,7 @@ const variants = {
     meat: {
         rank: ranks.meat,
         theme: themes.meat,
-        features: new Set<Feature>([]),
+        features: new Set<Feature>(["hot_dog_burial"]),
         aggressiveHorizontalDirection: -1,
     },
 };
@@ -375,6 +377,37 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                 yield sleep(5_000);
             }
         })
+        .coro(function* (self) {
+            const moveFeatures = new Array<Feature>("hot_dog_burial");
+            const thisMoveFeatures = [...features].filter(feature => moveFeatures.includes(feature));
+
+            if (thisMoveFeatures.length < 1) {
+                return;
+            }
+
+            while (true) {
+                for (const feature of Rng.shuffle([...thisMoveFeatures])) {
+                    yield () => self.mxnDetectPlayer.isDetected && api.isActive;
+                    const bounds = self.mxnEnemy.getProjectileOkBounds();
+                    if (!bounds) {
+                        yield sleep(1000);
+                        continue;
+                    }
+                    if (feature === "hot_dog_burial") {
+                        const hotDogTxs = getIncrementalHotDogTxs();
+                        for (let i = 0; i < hotDogTxs.length; i++) {
+                            const dx = Math.round(nlerp(-64, 64, i / (hotDogTxs.length - 1)));
+                            Sprite.from(hotDogTxs[i])
+                                .anchored(0.5, 0.5)
+                                .at(self.mxnDetectPlayer.position.x + dx, bounds.bottom + 32)
+                                .show();
+                            yield sleep(250);
+                        }
+                        yield sleep(5000);
+                    }
+                }
+            }
+        })
         .step(self => {
             // TODO I think it's time to invent a knockback mixin or something...
             self.speed.x = approachLinear(self.speed.x, 0, self.isOnGround ? 0.4 : 0.067);
@@ -392,6 +425,23 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
             puppetObj.objPuppetHeatmeat.isOnGround = self.isOnGround;
         })
         .merge({ objAngelHeatmeat: api });
+}
+
+function getIncrementalHotDogTxs() {
+    const condimentIds = Rng.shuffle(
+        new Array<RpgHotDogs.CondimentId>("ketchup", "mustard", "onion", "relish"),
+    );
+    const hotDogTxs = new Array<Texture>(Tx.Collectibles.Potion.HotDog);
+    let potionId: DataPotion.Id = "HotDog";
+    for (const condimentId of condimentIds) {
+        potionId = RpgHotDogs.getAppliedCondimentPotionId(potionId, condimentId);
+        const tx = DataPotion.getById(potionId).texture;
+        if (tx) {
+            hotDogTxs.push(tx);
+        }
+    }
+
+    return hotDogTxs;
 }
 
 const txsWallImpact = Tx.Enemy.Heatmeat.WallBurst.split({ count: 3 });

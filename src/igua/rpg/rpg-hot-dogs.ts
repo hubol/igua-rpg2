@@ -28,8 +28,7 @@ export namespace RpgHotDogs {
         for (const potionId of potionIds) {
             if (potions.count(potionId) >= 1) {
                 haveAnyHotDogs = true;
-                const condiments = getCondiments(potionId, condimentId);
-                const convertedPotionId = toPotionId(condiments);
+                const convertedPotionId = getAppliedCondimentPotionId(potionId, condimentId);
                 if (convertedPotionId !== potionId) {
                     return { isSuccess: true as const, removePotionId: potionId, receivePotionId: convertedPotionId };
                 }
@@ -37,6 +36,15 @@ export namespace RpgHotDogs {
         }
 
         return { isSuccess: false as const, haveAnyHotDogs };
+    }
+
+    export function getAppliedCondimentPotionId(potionId: DataPotion.Id, condimentId: CondimentId) {
+        if (!potionIds.has(potionId)) {
+            return potionId;
+        }
+
+        const condiments = getCondiments(potionId, condimentId);
+        return toPotionId(condiments);
     }
 
     function getCondiments(id: DataPotion.Id, appliedCondimentId: CondimentId): Condiments {
