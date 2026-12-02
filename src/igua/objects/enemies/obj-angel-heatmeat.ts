@@ -1,9 +1,9 @@
-import { Graphics, Sprite, Texture } from "pixi.js";
+import { DisplayObject, Graphics, Sprite, Texture } from "pixi.js";
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { Sound } from "../../../lib/game-engine/audio/sound";
 import { interp } from "../../../lib/game-engine/routines/interp";
-import { sleep } from "../../../lib/game-engine/routines/sleep";
+import { sleep, sleepf } from "../../../lib/game-engine/routines/sleep";
 import { approachLinear, nlerp } from "../../../lib/math/number";
 import { PolarInt } from "../../../lib/math/number-alias-types";
 import { Rng } from "../../../lib/math/rng";
@@ -15,10 +15,12 @@ import { DataPotion } from "../../data/data-potion";
 import { scene } from "../../globals";
 import { mxnFxSpawnMany } from "../../mixins/effects/mxn-fx-spawn-many";
 import { mxnDestroyAfterSteps } from "../../mixins/mxn-destroy-after-steps";
+import { mxnDestroyOnStatusDeath } from "../../mixins/mxn-destroy-on-status-death";
 import { mxnDetectPlayer } from "../../mixins/mxn-detect-player";
 import { mxnEnemy } from "../../mixins/mxn-enemy";
 import { mxnEnemyDeathBurst } from "../../mixins/mxn-enemy-death-burst";
 import { mxnFacingPivot } from "../../mixins/mxn-facing-pivot";
+import { mxnMotion } from "../../mixins/mxn-motion";
 import { mxnPhysics } from "../../mixins/mxn-physics";
 import { mxnRpgAttack } from "../../mixins/mxn-rpg-attack";
 import { mxnRpgStatusBodyPart } from "../../mixins/mxn-rpg-status-body-part";
@@ -176,6 +178,9 @@ const atks = {
                 damage: 25,
             },
         },
+    }),
+    burialHotDog: RpgAttack.create({
+        physical: 30,
     }),
 };
 
@@ -395,13 +400,36 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                     }
                     if (feature === "hot_dog_burial") {
                         const hotDogTxs = getIncrementalHotDogTxs();
+                        const variant = Rng.choose("instant", "gradual");
+                        const hotDogObjs = new Array<DisplayObject>();
+                        const playerX = self.mxnDetectPlayer.position.x;
+
                         for (let i = 0; i < hotDogTxs.length; i++) {
-                            const dx = Math.round(nlerp(-64, 64, i / (hotDogTxs.length - 1)));
-                            Sprite.from(hotDogTxs[i])
+                            const sign = variant === "gradual" ? 1 : -1;
+                            const dx = Math.round(nlerp(-64 * sign, 64 * sign, i / (hotDogTxs.length - 1)));
+                            const hotDogObj = Sprite.from(hotDogTxs[i])
                                 .anchored(0.5, 0.5)
-                                .at(self.mxnDetectPlayer.position.x + dx, bounds.bottom + 32)
+                                .at(playerX + dx, bounds.bottom + 32)
                                 .show();
+                            hotDogObjs.push(hotDogObj);
                             yield sleep(250);
+                        }
+                        for (const obj of hotDogObjs) {
+                            obj
+                                .mixin(mxnMotion)
+                                .mixin(mxnRpgAttack, { attack: atks.burialHotDog, attacker: self.status })
+                                .mixin(mxnDestroyAfterSteps, 180)
+                                .coro(function* (self) {
+                                    while (true) {
+                                        self.angle += 90;
+                                        yield sleepf(8);
+                                    }
+                                })
+                                .speed.y = variant === "instant" ? -6 : -8;
+
+                            if (variant === "gradual") {
+                                yield sleep(166);
+                            }
                         }
                         yield sleep(5000);
                     }
