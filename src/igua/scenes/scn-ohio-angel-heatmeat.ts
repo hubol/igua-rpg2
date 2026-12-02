@@ -1,7 +1,8 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
+import { Sfx } from "../../assets/sounds";
 import { factor, interpvr } from "../../lib/game-engine/routines/interp";
-import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
+import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { Jukebox } from "../core/igua-audio";
@@ -30,15 +31,19 @@ export function scnOhioAngelHeatmeat() {
         .coro(function* () {
             Jukebox.applyGainRamp(mzkPeace, 0, 2000);
             yield sleep(2000);
-            objFxFormativeBlob()
+            objFxFormativeBlob(0.75)
                 .tinted(0x305DFF)
                 .at(100, 100)
-                .show();
+                .show()
+                .play(Sfx.Enemy.Heatmeat.Appear.rate(1.3));
 
-            objFxFormativeBlob()
+            yield sleep(200);
+
+            objFxFormativeBlob(0.825)
                 .tinted(0x00DB19)
                 .at(400, 100)
-                .show();
+                .show()
+                .play(Sfx.Enemy.Heatmeat.Appear);
 
             yield sleep(500);
             startBattle(lvl, heatmeatQuest);
