@@ -10,7 +10,6 @@ import { Rng } from "../../../lib/math/rng";
 import { vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { MapRgbFilter } from "../../../lib/pixi/filters/map-rgb-filter";
-import { Check } from "../../../lib/types/check";
 import { DataPotion } from "../../data/data-potion";
 import { scene } from "../../globals";
 import { mxnFxSpawnMany } from "../../mixins/effects/mxn-fx-spawn-many";
@@ -38,7 +37,6 @@ import { objEphemeralSprite } from "../obj-ephemeral-sprite";
 import { playerObj } from "../obj-player";
 import { objProjectileFlameEmber } from "../projectiles/obj-projectile-flame-ember";
 import { objProjectileSaw } from "../projectiles/obj-projectile-saw";
-import { objIndexedSprite } from "../utils/obj-indexed-sprite";
 import { objRegionCopy } from "../utils/obj-region-copy";
 import { AngelThemeTemplate } from "./angel-theme-template";
 import { objAngelMouth } from "./obj-angel-mouth";
@@ -59,7 +57,7 @@ const [
     txTorsoAirborne,
 ] = Tx.Enemy.Heatmeat.Torso.split({ width: 56 });
 
-const txsArms = Tx.Enemy.Heatmeat.Arms.split({ width: 56 });
+const txsArmsRaised = Tx.Enemy.Heatmeat.Arms.split({ width: 56 });
 
 const themes = (() => {
     const heatTemplate = AngelThemeTemplate.create({
@@ -243,7 +241,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                 const poseRef = puppetObj.objPuppetHeatmeat.posePriorityList.add({
                     kind: "back_injury",
                     wallFacingPolar: dx,
-                }, 1);
+                }, 5);
 
                 objFxWallImpact()
                     .scaled(dx, 1)
@@ -398,6 +396,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                         continue;
                     }
                     if (feature === "hot_dog_burial") {
+                        const pose = puppetObj.objPuppetHeatmeat.armPosePriorityList.add({ kind: "summon" }, 1);
                         const hotDogTxs = getIncrementalHotDogTxs();
                         const variant = Rng.choose("instant", "gradual");
                         const hotDogObjs = new Array<DisplayObject>();
@@ -407,6 +406,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                             const sign = variant === "gradual" ? 1 : -1;
                             const dx = Math.round(nlerp(-64 * sign, 64 * sign, i / (hotDogTxs.length - 1)));
                             const hotDogObj = Sprite.from(hotDogTxs[i])
+                                .mixin(mxnDestroyOnStatusDeath, self.status)
                                 .anchored(0.5, 0.5)
                                 .at(playerX + dx, bounds.bottom + 32)
                                 .show();
@@ -430,6 +430,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                                 yield sleep(166);
                             }
                         }
+                        pose.remove();
                         yield sleep(5000);
                     }
                 }
@@ -498,7 +499,7 @@ function objPuppetHeatmeat(theme: themes.Type) {
         });
 
     let armsRaisedUnit = 0;
-    const armsObj = objIndexedSprite(txsArms);
+    const armsObj = Sprite.from(txsArmsRaised[0]);
 
     const flameObj = objFxFlameSmall()
         .at(27, 0)
@@ -507,7 +508,13 @@ function objPuppetHeatmeat(theme: themes.Type) {
             self.visible = api.flameVisibleUnit > 0;
         });
 
-    type PoseOverride = { kind: "back_injury"; wallFacingPolar: PolarInt };
+    type BodyPose = { kind: "back_injury"; wallFacingPolar: PolarInt };
+    type ArmPose = { kind: "summon" } | ArmPose_Raised;
+
+    interface ArmPose_Raised {
+        kind: "raised";
+        unit: number;
+    }
 
     const api = {
         mouthObj,
@@ -515,19 +522,37 @@ function objPuppetHeatmeat(theme: themes.Type) {
             return armsRaisedUnit;
         },
         set armsRaisedUnit(value) {
-            armsObj.textureIndex = value * txsArms.length;
             armsRaisedUnit = value;
         },
         isOnGround: false,
         flameVisibleUnit: 0,
         flameObj,
-        posePriorityList: new PriorityList<PoseOverride, { kind: "none" }>({ kind: "none" }),
+        posePriorityList: new PriorityList<BodyPose, { kind: "none" }>({ kind: "none" }),
+        armPosePriorityList: new PriorityList<ArmPose, ArmPose_Raised>({
+            kind: "raised",
+            get unit() {
+                return armsRaisedUnit;
+            },
+        }),
     };
 
     return container(
         container(
             container(
-                armsObj,
+                armsObj
+                    .step(self => {
+                        const pose = api.armPosePriorityList.value;
+                        if (pose.kind === "raised") {
+                            self.at(0, 0);
+                            self.texture = txsArmsRaised[
+                                Math.round(Math.max(0, Math.min(1, pose.unit)) * (txsArmsRaised.length - 1))
+                            ];
+                        }
+                        else {
+                            self.at(-10, 34);
+                            self.texture = Tx.Enemy.Heatmeat.ArmsSummon;
+                        }
+                    }),
                 Sprite.from(txTorsoAirborne).step(self => self.texture = api.isOnGround ? txTorso : txTorsoAirborne),
             )
                 .step(self => self.visible = api.posePriorityList.value.kind === "none"),
