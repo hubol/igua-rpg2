@@ -30,6 +30,7 @@ import { RpgAttack } from "../../rpg/rpg-attack";
 import { RpgEnemyRank } from "../../rpg/rpg-enemy-rank";
 import { RpgHotDogs } from "../../rpg/rpg-hot-dogs";
 import { RpgStatus } from "../../rpg/rpg-status";
+import { PriorityList } from "../../utils/priority-list";
 import { objFxFlameSmall } from "../effects/obj-fx-flame-small";
 import { objFxRipple } from "../effects/obj-fx-ripple";
 import { objFxSteamCloud } from "../effects/obj-fx-steam-cloud";
@@ -239,10 +240,10 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                 const dx = Math.sign(event.previousSpeed.x);
                 self.speed.x = -0.7 * event.previousSpeed.x;
 
-                const poseRef = puppetObj.objPuppetHeatmeat.poseOverride = {
+                const poseRef = puppetObj.objPuppetHeatmeat.posePriorityList.add({
                     kind: "back_injury",
                     wallFacingPolar: dx,
-                };
+                }, 1);
 
                 objFxWallImpact()
                     .scaled(dx, 1)
@@ -252,9 +253,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
 
                 self.coro(function* () {
                     yield sleep(500);
-                    if (puppetObj.objPuppetHeatmeat.poseOverride === poseRef) {
-                        puppetObj.objPuppetHeatmeat.poseOverride = { kind: "none" };
-                    }
+                    poseRef.remove();
                 });
 
                 if (state.wallHitsUntilFall <= 0) {
@@ -508,7 +507,7 @@ function objPuppetHeatmeat(theme: themes.Type) {
             self.visible = api.flameVisibleUnit > 0;
         });
 
-    type PoseOverride = { kind: "none" } | { kind: "back_injury"; wallFacingPolar: PolarInt };
+    type PoseOverride = { kind: "back_injury"; wallFacingPolar: PolarInt };
 
     const api = {
         mouthObj,
@@ -522,7 +521,7 @@ function objPuppetHeatmeat(theme: themes.Type) {
         isOnGround: false,
         flameVisibleUnit: 0,
         flameObj,
-        poseOverride: Check<PoseOverride>({ kind: "none" }),
+        posePriorityList: new PriorityList<PoseOverride, { kind: "none" }>({ kind: "none" }),
     };
 
     return container(
@@ -531,14 +530,14 @@ function objPuppetHeatmeat(theme: themes.Type) {
                 armsObj,
                 Sprite.from(txTorsoAirborne).step(self => self.texture = api.isOnGround ? txTorso : txTorsoAirborne),
             )
-                .step(self => self.visible = api.poseOverride.kind === "none"),
+                .step(self => self.visible = api.posePriorityList.value.kind === "none"),
             Sprite.from(Tx.Enemy.Heatmeat.BodyBackInjury)
                 .at(22, 42)
                 .pivoted(33, 0)
                 .step(self => {
-                    if (api.poseOverride.kind === "back_injury") {
+                    if (api.posePriorityList.value.kind === "back_injury") {
                         self.visible = true;
-                        self.scale.x = api.poseOverride.wallFacingPolar;
+                        self.scale.x = api.posePriorityList.value.wallFacingPolar;
                     }
                     else {
                         self.visible = false;
