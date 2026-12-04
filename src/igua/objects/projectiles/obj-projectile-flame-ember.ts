@@ -1,10 +1,14 @@
-import { DisplayObject, Graphics, LineStyle } from "pixi.js";
+import { DisplayObject, Graphics } from "pixi.js";
 import { blendColor } from "../../../lib/color/blend-color";
 import { Rng } from "../../../lib/math/rng";
+import { vnew } from "../../../lib/math/vector-type";
 import { CollisionShape } from "../../../lib/pixi/collision";
 import { container } from "../../../lib/pixi/container";
+import { scene } from "../../globals";
 import { mxnRpgStatus } from "../../mixins/mxn-rpg-status";
 import { mxnSparkling } from "../../mixins/mxn-sparkling";
+
+const v = vnew();
 
 export function objProjectileFlameEmber(targetObj: DisplayObject) {
     const collisionObj = new Graphics()
@@ -31,6 +35,11 @@ export function objProjectileFlameEmber(targetObj: DisplayObject) {
                 return;
             }
 
-            self.moveTowards(targetObj, api.speed);
+            v.at(targetObj);
+            v.add(
+                Math.round(Math.sin(scene.ticker.ticks / 15) * 15),
+                Math.round(Math.cos(scene.ticker.ticks / 12) * 15),
+            );
+            self.moveTowards(v, api.speed);
         });
 }

@@ -35,6 +35,7 @@ import { RpgStatus } from "../../rpg/rpg-status";
 import { PriorityList } from "../../utils/priority-list";
 import { objFxFlameSmall } from "../effects/obj-fx-flame-small";
 import { objFxRipple } from "../effects/obj-fx-ripple";
+import { objFxSmokeSmall } from "../effects/obj-fx-smoke-small";
 import { objFxSteamCloud } from "../effects/obj-fx-steam-cloud";
 import { objEphemeralSprite } from "../obj-ephemeral-sprite";
 import { playerObj } from "../obj-player";
@@ -473,6 +474,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
             }
             const sparkleFactor = (state.wallHitsUntilFall - 1) / (consts.wallHitsUntilFallStart - 1);
             self.sparklesPerFrame = state.isFlying ? nlerp(0.2, 0.1, sparkleFactor) : 0;
+            self.sparklesTint = state.wallHitsUntilFall === 1 ? 0x000000 : 0xffffff;
             puppetObj.objPuppetHeatmeat.armsRaisedUnit = approachLinear(
                 puppetObj.objPuppetHeatmeat.armsRaisedUnit,
                 (state.isFlying ? self.speed.y : Math.sin(scene.ticker.ticks / 30)) > 0 ? 2 : 0,
@@ -632,9 +634,23 @@ const messageSfxs: Record<objAngelHeatmeat.VariantId, Record<objAngelHeatmeat.Me
 };
 
 function objAngelHeatmeatRetaliationAttack(attacker: RpgStatus.Model) {
-    return objProjectileFlameEmber(playerObj)
+    const targetObj = playerObj;
+    return objProjectileFlameEmber(targetObj)
         .mixin(mxnRpgAttack, { attack: atks.retaliation, damageTargetsOnce: true, attacker })
-        .handles("mxnRpgAttack.hit", (self) => self.mixin(mxnDestroyAfterSteps, 15))
+        .handles("mxnRpgAttack.hit", (self) => {
+            self.play(Sfx.Enemy.Heatmeat.RetaliateLand.rate(0.8, 1.2));
+            const position = targetObj.getWorldCenter();
+
+            for (let i = 0; i < 2; i++) {
+                objFxSmokeSmall()
+                    .at(position)
+                    .add(Rng.intc(-8, 8), Rng.intc(-8, 8))
+                    .scaled(i === 0 ? 1 : -1, 1)
+                    .show();
+            }
+
+            self.destroy();
+        })
         .step(self => self.objProjectileFlameEmber.speed = approachLinear(self.objProjectileFlameEmber.speed, 12, 1))
         .coro(function* (self) {
             self.play(Sfx.Enemy.Heatmeat.Retaliate.rate(0.9, 1.1));

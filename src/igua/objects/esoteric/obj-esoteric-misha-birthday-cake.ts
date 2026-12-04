@@ -8,7 +8,7 @@ import { container } from "../../../lib/pixi/container";
 import { range } from "../../../lib/range";
 import { ZIndex } from "../../core/scene/z-index";
 import { objFxFlameSmall } from "../effects/obj-fx-flame-small";
-import { objEphemeralSprite } from "../obj-ephemeral-sprite";
+import { objFxSmokeSmall } from "../effects/obj-fx-smoke-small";
 
 const [
     txLayer0,
@@ -18,8 +18,6 @@ const [
     txIcingBack,
     txIcingFront,
 ] = Tx.Esoteric.MishaBirthday.Cake.split({ count: 6 });
-
-const txsCandleSmoke = Tx.Esoteric.MishaCandleSmoke.split({ width: 22 });
 
 const prng = new PseudoRng();
 
@@ -69,7 +67,7 @@ export function objEsotericMishaBirthdayCake(candlesCount: Integer) {
                         .coro(function* (self) {
                             yield () => api.isLit;
                             yield () => !api.isLit;
-                            objFxSmoke()
+                            objFxSmokeSmall()
                                 .at(self.getWorldPosition())
                                 .zIndexed(ZIndex.TerrainDecals)
                                 .show();
@@ -121,10 +119,4 @@ export function objEsotericMishaBirthdayCake(candlesCount: Integer) {
 
 function objMask() {
     return new Graphics().beginFill(0xff0000).drawRect(0, 0, 1, 1).scaled(86, 34);
-}
-
-function objFxSmoke() {
-    return objEphemeralSprite(txsCandleSmoke, Rng.float(13, 16) / 60)
-        .tinted(blendColor(0x505050, 0xa0a0a0, Rng.float()))
-        .pivoted(1, 30);
 }

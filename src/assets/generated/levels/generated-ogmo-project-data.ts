@@ -130,6 +130,7 @@ export namespace OgmoEntities {
       | "objFxPoisonCloud"
       | "objFxRerollNotification"
       | "objFxSmoke66Px"
+      | "objFxSmokeSmall"
       | "objFxSparkle24Px"
       | "objFxSparkle40Px"
       | "objFxSparkleMany"
