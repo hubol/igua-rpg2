@@ -15,6 +15,7 @@ import { DataPotion } from "../../data/data-potion";
 import { scene } from "../../globals";
 import { mxnFxSpawnMany } from "../../mixins/effects/mxn-fx-spawn-many";
 import { mxnDestroyAfterSteps } from "../../mixins/mxn-destroy-after-steps";
+import { mxnDestroyOnEmpty } from "../../mixins/mxn-destroy-on-empty";
 import { mxnDestroyOnStatusDeath } from "../../mixins/mxn-destroy-on-status-death";
 import { mxnDetectPlayer } from "../../mixins/mxn-detect-player";
 import { mxnEnemy } from "../../mixins/mxn-enemy";
@@ -398,12 +399,14 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                     }
                     if (feature === "hot_dog_burial") {
                         const pose = puppetObj.objPuppetHeatmeat.armPosePriorityList.add({ kind: "summon" }, 1);
+                        yield sleepf(30);
                         const hotDogTxs = getIncrementalHotDogTxs();
                         const variant = Rng.choose("instant", "gradual");
                         const playerX = self.mxnDetectPlayer.position.x;
 
                         const hotDogsObj = container()
                             .mixin(mxnDestroyOnStatusDeath, self.status)
+                            .mixin(mxnDestroyOnEmpty)
                             .at(playerX, bounds.bottom + 32)
                             .show();
 
