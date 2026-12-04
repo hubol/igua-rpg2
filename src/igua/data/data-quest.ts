@@ -490,7 +490,9 @@ export namespace DataQuest {
                     kind: "single",
                     countCompletions: "once",
                     drop: [
+                        { kind: "potion", id: "Fairy" },
                         { kind: "key_item", id: "SoftwareHotDog" },
+                        { kind: "key_item", id: "SuperEquipmentGlue" },
                     ],
                 },
             },
