@@ -29,23 +29,23 @@ export function scnOhioAngelHeatmeat() {
 
     container()
         .coro(function* () {
-            Jukebox.applyGainRamp(mzkPeace, 0, 2000);
-            yield sleep(2000);
-            objFxFormativeBlob(0.75)
-                .tinted(0x305DFF)
-                .at(100, 100)
-                .show()
-                .play(Sfx.Enemy.Heatmeat.Appear.rate(1.3));
+            // Jukebox.applyGainRamp(mzkPeace, 0, 2000);
+            // yield sleep(2000);
+            // objFxFormativeBlob(0.75)
+            //     .tinted(0x305DFF)
+            //     .at(100, 100)
+            //     .show()
+            //     .play(Sfx.Enemy.Heatmeat.Appear.rate(1.3));
 
-            yield sleep(200);
+            // yield sleep(200);
 
-            objFxFormativeBlob(0.825)
-                .tinted(0x00DB19)
-                .at(400, 100)
-                .show()
-                .play(Sfx.Enemy.Heatmeat.Appear);
+            // objFxFormativeBlob(0.825)
+            //     .tinted(0x00DB19)
+            //     .at(400, 100)
+            //     .show()
+            //     .play(Sfx.Enemy.Heatmeat.Appear);
 
-            yield sleep(500);
+            // yield sleep(500);
             startBattle(lvl, heatmeatQuest);
         })
         .show();
@@ -68,11 +68,11 @@ function startBattle(lvl: LvlType.OhioAngelHeatmeat, quest: RpgQuest<"Ohio.Costc
 
     container()
         .coro(function* () {
-            yield () => heatObj.mxnDetectPlayer.isDetected || meatObj.mxnDetectPlayer.isDetected;
+            // yield () => heatObj.mxnDetectPlayer.isDetected || meatObj.mxnDetectPlayer.isDetected;
             const objs = Rng.shuffle([heatObj, meatObj]);
-            yield objs[0].objAngelHeatmeat.playMessage("YouAreEvil");
-            yield sleep(333);
-            yield objs[1].objAngelHeatmeat.playMessage("AndYouMustBeDestroyed");
+            // yield objs[0].objAngelHeatmeat.playMessage("YouAreEvil");
+            // yield sleep(333);
+            // yield objs[1].objAngelHeatmeat.playMessage("AndYouMustBeDestroyed");
             for (const obj of objs) {
                 obj.objAngelHeatmeat.isActive = true;
             }

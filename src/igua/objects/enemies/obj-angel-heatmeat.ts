@@ -305,12 +305,12 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                     {
                         radius: 0,
                         stroke: 1,
-                        tint: 0xffffff,
+                        tint: 0x000000,
                     },
                     {
-                        radius: 55,
+                        radius: 47,
                         stroke: 2,
-                        tint: 0x9BC9FF,
+                        tint: 0x000000,
                     },
                 )
                     .mxnFxFactor
@@ -318,14 +318,16 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                     .at(position)
                     .show(self);
 
+                self.play(Sfx.Enemy.Heatmeat.SawLoad);
+
                 yield () => rippleObj.destroyed;
+                self.play(Sfx.Enemy.Heatmeat.SawAppear.rate(0.95, 1.05));
                 const sawObj = objProjectileSaw()
                     .mixin(mxnRpgAttack, { attack: atks.saw, attacker: self.status })
                     .at(position)
                     .show(self);
                 self.status.quirks.isImmuneToPlayerMeleeAttack = true;
                 yield sleep(1000);
-                // TODO jump or somethin
                 sawObj.destroy();
                 self.status.quirks.isImmuneToPlayerMeleeAttack = false;
                 state.isFlying = true;
