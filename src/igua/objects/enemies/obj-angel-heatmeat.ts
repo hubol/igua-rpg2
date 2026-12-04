@@ -1,4 +1,4 @@
-import { DisplayObject, Graphics, Sprite, Texture } from "pixi.js";
+import { Graphics, Sprite, Texture } from "pixi.js";
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { Sound } from "../../../lib/game-engine/audio/sound";
@@ -9,6 +9,7 @@ import { PolarInt } from "../../../lib/math/number-alias-types";
 import { Rng } from "../../../lib/math/rng";
 import { vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
+import { ForceTintFilter } from "../../../lib/pixi/filters/force-tint-filter";
 import { MapRgbFilter } from "../../../lib/pixi/filters/map-rgb-filter";
 import { DataPotion } from "../../data/data-potion";
 import { scene } from "../../globals";
@@ -399,21 +400,37 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                         const pose = puppetObj.objPuppetHeatmeat.armPosePriorityList.add({ kind: "summon" }, 1);
                         const hotDogTxs = getIncrementalHotDogTxs();
                         const variant = Rng.choose("instant", "gradual");
-                        const hotDogObjs = new Array<DisplayObject>();
                         const playerX = self.mxnDetectPlayer.position.x;
+
+                        const hotDogsObj = container()
+                            .mixin(mxnDestroyOnStatusDeath, self.status)
+                            .at(playerX, bounds.bottom + 32)
+                            .show();
 
                         for (let i = 0; i < hotDogTxs.length; i++) {
                             const sign = variant === "gradual" ? 1 : -1;
                             const dx = Math.round(nlerp(-64 * sign, 64 * sign, i / (hotDogTxs.length - 1)));
+                            const filter = new ForceTintFilter(0x00ff00, 1);
                             const hotDogObj = Sprite.from(hotDogTxs[i])
-                                .mixin(mxnDestroyOnStatusDeath, self.status)
                                 .anchored(0.5, 0.5)
-                                .at(playerX + dx, bounds.bottom + 32)
-                                .show();
-                            hotDogObjs.push(hotDogObj);
-                            yield sleep(250);
+                                .at(dx, 0)
+                                .filtered(filter)
+                                .show(hotDogsObj);
+                            hotDogObj.play(Sfx.Enemy.Heatmeat.SummonHotDog.rate(1 + i / 5));
+                            yield interp(filter, "factor").steps(3).to(0).over(250);
                         }
-                        for (const obj of hotDogObjs) {
+
+                        if (variant === "instant") {
+                            for (let i = 0; i < 4; i++) {
+                                hotDogsObj.x += (i % 2) * 2 - 1;
+                                hotDogsObj.play(Sfx.Enemy.Heatmeat.SummonHotDog.rate(2 + i / 4));
+                                yield sleepf(5);
+                            }
+                        }
+
+                        for (let i = 0; i < hotDogsObj.children.length; i++) {
+                            const obj = hotDogsObj.children[i];
+
                             obj
                                 .mixin(mxnMotion)
                                 .mixin(mxnRpgAttack, { attack: atks.burialHotDog, attacker: self.status })
@@ -421,10 +438,12 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                                 .coro(function* (self) {
                                     while (true) {
                                         self.angle += 90;
-                                        yield sleepf(8);
+                                        yield sleepf(5);
                                     }
                                 })
                                 .speed.y = variant === "instant" ? -6 : -8;
+
+                            obj.play(Sfx.Enemy.Heatmeat.HotDogLaunch.rate(0.5 + i * 0.2));
 
                             if (variant === "gradual") {
                                 yield sleep(166);
