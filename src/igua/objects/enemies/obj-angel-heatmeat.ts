@@ -170,7 +170,7 @@ const atks = {
         },
     }),
     saw: RpgAttack.create({
-        physical: 40,
+        physical: 75,
     }),
     retaliation: RpgAttack.create({
         conditions: {
