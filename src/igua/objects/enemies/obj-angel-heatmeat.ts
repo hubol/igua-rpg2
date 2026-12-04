@@ -32,7 +32,9 @@ import { RpgAttack } from "../../rpg/rpg-attack";
 import { RpgEnemyRank } from "../../rpg/rpg-enemy-rank";
 import { RpgHotDogs } from "../../rpg/rpg-hot-dogs";
 import { RpgStatus } from "../../rpg/rpg-status";
+import { CooldownSet } from "../../utils/cooldown-set";
 import { PriorityList } from "../../utils/priority-list";
+import { objCollectiblePotion } from "../collectibles/obj-collectible-potion";
 import { objFxFlameSmall } from "../effects/obj-fx-flame-small";
 import { objFxRipple } from "../effects/obj-fx-ripple";
 import { objFxSmokeSmall } from "../effects/obj-fx-smoke-small";
@@ -141,7 +143,7 @@ const ranks = {
     }),
 };
 
-export type Feature = "overheat_retaliation" | "overheat_aura" | "hot_dog_burial";
+export type Feature = "overheat_retaliation" | "overheat_aura" | "hot_dog_burial" | "trap_poison";
 
 const variants = {
     heat: {
@@ -153,7 +155,7 @@ const variants = {
     meat: {
         rank: ranks.meat,
         theme: themes.meat,
-        features: new Set<Feature>(["hot_dog_burial"]),
+        features: new Set<Feature>(["hot_dog_burial", "trap_poison"]),
         aggressiveHorizontalDirection: -1,
     },
 };
@@ -389,15 +391,23 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
             }
         })
         .coro(function* (self) {
-            const moveFeatures = new Array<Feature>("hot_dog_burial");
-            const thisMoveFeatures = [...features].filter(feature => moveFeatures.includes(feature));
+            const moveFeatures = ["hot_dog_burial", "trap_poison"] satisfies Array<Feature>;
+            type MoveFeature = typeof moveFeatures[number];
+
+            const thisMoveFeatures = moveFeatures.filter(feature => features.has(feature));
 
             if (thisMoveFeatures.length < 1) {
                 return;
             }
 
+            const movesCooldownSet = new CooldownSet<MoveFeature>(...thisMoveFeatures);
+            movesCooldownSet.consume("trap_poison", 60 * 8);
+
+            self.step(() => movesCooldownSet.tick());
+
             while (true) {
-                for (const feature of Rng.shuffle([...thisMoveFeatures])) {
+                yield () => movesCooldownSet.areAnyAvailable;
+                for (const feature of Rng.shuffle(movesCooldownSet.availableValues)) {
                     yield () => self.mxnDetectPlayer.isDetected && api.isActive;
                     const bounds = self.mxnEnemy.getProjectileOkBounds();
                     if (!bounds) {
@@ -460,7 +470,48 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                             }
                         }
                         pose.remove();
-                        yield sleep(5000);
+                        movesCooldownSet.consume("hot_dog_burial", 60 * 5);
+                        yield sleep(4000);
+                    }
+                    else if (feature === "trap_poison") {
+                        if (
+                            Instances(objCollectiblePotion).length > 0 || self.mxnDetectPlayer.isAirborneStepsCount > 60
+                        ) {
+                            yield sleep(250);
+                            continue;
+                        }
+
+                        const pose = puppetObj.objPuppetHeatmeat.armPosePriorityList.add({ kind: "summon" }, 1);
+                        const position = bounds.getCenter().vcpy();
+
+                        Sfx.Enemy.Heatmeat.PoisonTrap.play();
+
+                        const rippleObj = objFxRipple(
+                            {
+                                radius: 230,
+                                stroke: 1,
+                                tint: 0x00ff00,
+                            },
+                            {
+                                radius: 20,
+                                stroke: 3,
+                                tint: 0x00ff00,
+                            },
+                        )
+                            .mxnFxFactor
+                            .play(3000)
+                            .at(position)
+                            .show();
+
+                        yield () => rippleObj.destroyed;
+                        pose.remove();
+
+                        objCollectiblePotion("Poison")
+                            .at(position)
+                            .show();
+
+                        movesCooldownSet.consume("trap_poison", 60 * 21);
+                        yield sleep(4000);
                     }
                 }
             }

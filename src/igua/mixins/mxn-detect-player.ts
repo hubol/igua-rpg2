@@ -28,6 +28,8 @@ export function mxnDetectPlayer(obj: Container) {
         position: vnew(),
         relativePosition: vnew(),
         speed: vnew(),
+        isOnGroundStepsCount: 0,
+        isAirborneStepsCount: 0,
     } satisfies mxnDetectPlayer.Context;
 
     const polarOffset = vnew();
@@ -45,6 +47,8 @@ export function mxnDetectPlayer(obj: Container) {
         })
         .step(() => {
             if (!Rpg.character.status.isAlive) {
+                mxnDetectPlayer.isOnGroundStepsCount = 0;
+                mxnDetectPlayer.isAirborneStepsCount = 0;
                 mxnDetectPlayer.detectionScore = Math.min(-200, mxnDetectPlayer.detectionScore);
                 mxnDetectPlayer.facing = 0;
                 mxnDetectPlayer.speed.at(0, 0);
@@ -85,6 +89,15 @@ export function mxnDetectPlayer(obj: Container) {
                         self.speed.at(playerObj.speed);
                         self.at(playerObj).add(0, -self.physicsRadius);
                         playerTrackerObj.at(playerObj);
+
+                        if (playerObj.isOnGround) {
+                            mxnDetectPlayer.isOnGroundStepsCount++;
+                            mxnDetectPlayer.isAirborneStepsCount = 0;
+                        }
+                        else {
+                            mxnDetectPlayer.isOnGroundStepsCount = 0;
+                            mxnDetectPlayer.isAirborneStepsCount++;
+                        }
                     }
 
                     if (mxnDetectPlayer.debug) {
@@ -167,6 +180,8 @@ export namespace mxnDetectPlayer {
         position: VectorSimple;
         relativePosition: VectorSimple;
         speed: VectorSimple;
+        isOnGroundStepsCount: Integer;
+        isAirborneStepsCount: Integer;
     }
 }
 

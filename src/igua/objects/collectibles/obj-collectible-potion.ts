@@ -123,5 +123,6 @@ export function objCollectiblePotion(potionId: DataPotion.Id) {
             ]);
             self.destroy();
         })
+        .track(objCollectiblePotion)
         .step(() => maskObj.scale.y = lidSpr.y);
 }
