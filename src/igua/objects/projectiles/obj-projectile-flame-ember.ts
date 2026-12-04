@@ -3,6 +3,7 @@ import { blendColor } from "../../../lib/color/blend-color";
 import { Rng } from "../../../lib/math/rng";
 import { CollisionShape } from "../../../lib/pixi/collision";
 import { container } from "../../../lib/pixi/container";
+import { mxnRpgStatus } from "../../mixins/mxn-rpg-status";
 import { mxnSparkling } from "../../mixins/mxn-sparkling";
 
 export function objProjectileFlameEmber(targetObj: DisplayObject) {
@@ -25,7 +26,7 @@ export function objProjectileFlameEmber(targetObj: DisplayObject) {
             self.sparklesPerFrame = 1;
             self.sparklesTint = blendColor(0xa31b1b, 0xffd900, Rng.float());
 
-            if (targetObj.destroyed) {
+            if (targetObj.destroyed || (targetObj.is(mxnRpgStatus) && targetObj.status.health <= 0)) {
                 self.destroy();
                 return;
             }

@@ -2,6 +2,7 @@ import { Graphics, Sprite, Texture } from "pixi.js";
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { Sound } from "../../../lib/game-engine/audio/sound";
+import { Instances } from "../../../lib/game-engine/instances";
 import { interp } from "../../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../../lib/game-engine/routines/sleep";
 import { approachLinear, nlerp } from "../../../lib/math/number";
@@ -333,6 +334,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                 state.isFlying = true;
             }
         })
+        .track(objAngelHeatmeat)
         .coro(function* (self) {
             if (!features.has("overheat_retaliation")) {
                 return;
@@ -340,18 +342,20 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
 
             let stepsSinceDamaged = 9999;
 
-            self.handles("damaged", (_, event) => {
-                if (event.rejected || !state.canRetaliate) {
-                    return;
-                }
+            for (const heatmeatObj of Instances(objAngelHeatmeat)) {
+                heatmeatObj.handles("damaged", (_, event) => {
+                    if (event.rejected || !state.canRetaliate || self.destroyed) {
+                        return;
+                    }
 
-                objAngelHeatmeatRetaliationAttack(self.status)
-                    .at(puppetObj.objPuppetHeatmeat.flameObj.getWorldCenter())
-                    .show();
+                    objAngelHeatmeatRetaliationAttack(self.status)
+                        .at(puppetObj.objPuppetHeatmeat.flameObj.getWorldCenter())
+                        .show();
 
-                stepsSinceDamaged = 0;
-                puppetObj.objPuppetHeatmeat.flameVisibleUnit = 1;
-            });
+                    stepsSinceDamaged = 0;
+                    puppetObj.objPuppetHeatmeat.flameVisibleUnit = 1;
+                });
+            }
 
             self.step(() => {
                 stepsSinceDamaged++;
