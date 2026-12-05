@@ -450,7 +450,7 @@ function mxnShield(obj: DisplayObject) {
 }
 
 const atkAoe = RpgAttack.create({
-    emotional: 30,
+    emotional: 50,
 });
 
 const atks = {
