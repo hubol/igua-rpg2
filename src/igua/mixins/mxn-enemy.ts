@@ -1,4 +1,4 @@
-import { Container, DisplayObject } from "pixi.js";
+import { Container, DisplayObject, Rectangle } from "pixi.js";
 import { Sfx } from "../../assets/sounds";
 import { Instances } from "../../lib/game-engine/instances";
 import { Coro } from "../../lib/game-engine/routines/coro";
@@ -99,7 +99,7 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
         leftEyeInjuredStepsCount = Rng.intc(12, 20);
     }
 
-    function getProjectileOkBounds() {
+    function getProjectileOkBounds(): Rectangle | null {
         return Instances(
             objEnvironmentProjectileOkRegion,
             (regionObj) => regionObj.collides(obj),

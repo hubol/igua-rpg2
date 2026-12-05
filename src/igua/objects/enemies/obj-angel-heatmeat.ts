@@ -7,6 +7,7 @@ import { interp } from "../../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../../lib/game-engine/routines/sleep";
 import { approachLinear, nlerp } from "../../../lib/math/number";
 import { PolarInt } from "../../../lib/math/number-alias-types";
+import { rnew } from "../../../lib/math/rectangle";
 import { Rng } from "../../../lib/math/rng";
 import { vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
@@ -281,7 +282,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                     .step(() => {
                         const bounds = self.mxnEnemy.getProjectileOkBounds();
                         let offset = 0;
-                        if (self.y <= bounds.bottom - 96) {
+                        if (bounds && self.y <= bounds.bottom - 96) {
                             offset = 1;
                         }
                         const targetSpeedY = Math.sin(ticks++ / 14) * 0.3 + offset;
@@ -409,11 +410,14 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                 yield () => movesCooldownSet.areAnyAvailable;
                 for (const feature of Rng.shuffle(movesCooldownSet.availableValues)) {
                     yield () => self.mxnDetectPlayer.isDetected && api.isActive;
-                    const bounds = self.mxnEnemy.getProjectileOkBounds();
-                    if (!bounds) {
+                    const okBounds = self.mxnEnemy.getProjectileOkBounds();
+                    if (!okBounds) {
                         yield sleep(1000);
                         continue;
                     }
+
+                    const bounds = rnew(okBounds);
+
                     if (feature === "hot_dog_burial") {
                         const pose = puppetObj.objPuppetHeatmeat.armPosePriorityList.add({ kind: "summon" }, 1);
                         yield sleepf(30);
@@ -428,7 +432,7 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
                             .show();
 
                         for (let i = 0; i < hotDogTxs.length; i++) {
-                            const sign = variant === "gradual" ? 1 : -1;
+                            const sign = (variant === "gradual" ? 1 : -1) * aggressiveHorizontalDirection;
                             const dx = Math.round(nlerp(-64 * sign, 64 * sign, i / (hotDogTxs.length - 1)));
                             const filter = new ForceTintFilter(0x00ff00, 1);
                             const hotDogObj = Sprite.from(hotDogTxs[i])

@@ -1,3 +1,5 @@
+import { Rectangle } from "pixi.js";
+
 export interface IRectangle {
     x: number;
     y: number;
@@ -17,6 +19,10 @@ export function areRectanglesNotOverlapping(a: IRectangle, b: IRectangle) {
         || a.x > b.x + b.width
         || a.y + a.height < b.y
         || a.y > b.y + b.height;
+}
+
+export function rnew(rect: IRectangle) {
+    return new Rectangle(rect.x, rect.y, rect.width, rect.height);
 }
 
 export namespace IRectangle {
