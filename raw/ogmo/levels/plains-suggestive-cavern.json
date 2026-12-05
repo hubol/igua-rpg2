@@ -86,6 +86,19 @@
           "originY": 0,
           "tint": "#ff0000",
           "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "ProjectileOkRegion",
+          "id": 3,
+          "_eid": "79644130",
+          "x": 2520,
+          "y": 400,
+          "width": 500,
+          "height": 208,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#ffda00",
+          "values": {"name": "", "depth": 0}
         }
       ]
     },
@@ -2934,7 +2947,8 @@
           "texture": "shapes/square irregular 10.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1681,
@@ -3037,7 +3051,8 @@
           "texture": "shapes/square32.png",
           "originX": 0,
           "originY": 0,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1715,
@@ -3049,7 +3064,8 @@
           "texture": "town/ball/frame.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1692,
@@ -3061,7 +3077,8 @@
           "texture": "terrain/earth/crack 8px 12px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1740,
@@ -3073,7 +3090,8 @@
           "texture": "shapes/square irregular 10.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1735,
@@ -3085,7 +3103,8 @@
           "texture": "shapes/square irregular 10.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"

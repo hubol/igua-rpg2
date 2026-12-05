@@ -3,6 +3,7 @@ import { OgmoEntities } from "../../../assets/generated/levels/generated-ogmo-pr
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { OneOrTwo } from "../../../lib/array/one-or-two";
+import { Instances } from "../../../lib/game-engine/instances";
 import { Coro } from "../../../lib/game-engine/routines/coro";
 import { factor, interp, interpv, interpvr } from "../../../lib/game-engine/routines/interp";
 import { sleep } from "../../../lib/game-engine/routines/sleep";
@@ -27,6 +28,7 @@ import { RpgAttack } from "../../rpg/rpg-attack";
 import { RpgEnemyRank } from "../../rpg/rpg-enemy-rank";
 import { objFxEmoAura24px } from "../effects/obj-fx-emo-aura-24px";
 import { playerObj } from "../obj-player";
+import { objPipe } from "../obj-terrain";
 import { objProjectileCircle } from "../projectiles/obj-projectile-circle";
 import { objProjectileEvilSpirit } from "../projectiles/obj-projectile-evil-spirit";
 import { objProjectileSadCloud } from "../projectiles/obj-projectile-sad-cloud";
@@ -135,7 +137,8 @@ const ranks = {
     }),
 };
 
-type Feature = "shield" | "cry" | "vortex" | "evil_spirit";
+// TODO use pipe_poison
+type Feature = "shield" | "cry" | "vortex" | "evil_spirit" | "pipe_poison";
 
 type Theme = ValuesOf<typeof themes>;
 
@@ -227,6 +230,22 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
                 .add(0, -430)
                 .show();
             yield () => vortexObj.destroyed;
+            bodyObj.objAngelChillBody.armsRaised = false;
+        },
+        *poisonPipes() {
+            const okObj = enemyObj.mxnEnemy.getProjectileOkObj();
+            if (!okObj) {
+                yield sleep(250);
+                return;
+            }
+
+            const pipeObjs = [...okObj.collidesAll(Instances(objPipe))];
+            if (!pipeObjs.length) {
+                yield sleep(250);
+                return;
+            }
+
+            bodyObj.objAngelChillBody.armsRaised = true;
             bodyObj.objAngelChillBody.armsRaised = false;
         },
         *shieldWithWeakpoint() {

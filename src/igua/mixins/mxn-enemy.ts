@@ -99,11 +99,15 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
         leftEyeInjuredStepsCount = Rng.intc(12, 20);
     }
 
-    function getProjectileOkBounds(): Rectangle | null {
+    function getProjectileOkObj(): DisplayObject | null {
         return Instances(
             objEnvironmentProjectileOkRegion,
             (regionObj) => regionObj.collides(obj),
-        )[0]?.getWorldBounds() ?? null;
+        )[0] ?? null;
+    }
+
+    function getProjectileOkBounds(): Rectangle | null {
+        return getProjectileOkObj()?.getWorldBounds() ?? null;
     }
 
     let leftEyeInjuredStepsCount = -1;
@@ -145,6 +149,7 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
             mxnEnemy: {
                 dramaStagger,
                 getProjectileOkBounds,
+                getProjectileOkObj,
                 soulAnchorObj: args.soulAnchorObj ?? obj,
                 expressGeneralInjury,
             },

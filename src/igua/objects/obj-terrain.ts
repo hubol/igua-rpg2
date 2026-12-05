@@ -118,7 +118,9 @@ export function objSolidSlope() {
 }
 
 export function objPipe() {
-    return new PipeMesh().show(CtxTerrainObj.value);
+    return new PipeMesh()
+        .track(objPipe)
+        .show(CtxTerrainObj.value);
 }
 
 export function objPipeSlope() {
