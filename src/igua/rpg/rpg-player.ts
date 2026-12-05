@@ -163,7 +163,8 @@ export class RpgPlayer {
     }
 
     get isRecentlyRevived() {
-        const respawnConfigurationData = DataRespawnConfiguration.getById(this.attributes.respawnConfiguration);
+        const respawnConfigurationData = DataRespawnConfiguration
+            .getById(this.attributes.respawnConfigurations.currentId);
         return this.position.sceneName === respawnConfigurationData.sceneName
             && this.position.checkpointName === respawnConfigurationData.checkpointName;
     }
@@ -193,7 +194,8 @@ export class RpgPlayer {
         } satisfies Partial<Record<RpgRegion.Id, DataRespawnConfiguration.Id>>;
 
         this._state.startingRegionId = regionId;
-        this.attributes.respawnConfiguration = respawnConfigurations[regionId];
+        const configurationid = respawnConfigurations[regionId];
+        this.attributes.respawnConfigurations.unlockAndSet(configurationid);
     }
 
     receiveSpellEducation() {

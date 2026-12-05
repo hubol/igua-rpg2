@@ -1040,6 +1040,17 @@
           "originY": 39,
           "flippedX": false,
           "values": {"name": "fromOhioGhostTownRight", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 48,
+          "_eid": "19953026",
+          "x": 2968,
+          "y": 1544,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": true,
+          "values": {"name": "respawnIndiana", "depth": 0, "overrideFlipX": "retainFromPreviousScene"}
         }
       ]
     },
@@ -2080,7 +2091,8 @@
           "texture": "characters/cricket.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "CricketSon"}
+          "values": {"name": "CricketSon"},
+          "groupName": null
         },
         {
           "x": 3800,
@@ -2092,7 +2104,8 @@
           "texture": "characters/cricket.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "CricketBoyfriend"}
+          "values": {"name": "CricketBoyfriend"},
+          "groupName": null
         }
       ],
       "folder": "../textures"

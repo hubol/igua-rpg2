@@ -1,7 +1,7 @@
 import { Logger } from "../../lib/game-engine/logger";
 import { Integer } from "../../lib/math/number-alias-types";
-import { DataRespawnConfiguration } from "../data/data-respawn-configuration";
 import { RpgPlayerAggregatedBuffs } from "./rpg-player-aggregated-buffs";
+import { RpgPlayerRespawnConfigurations } from "./rpg-player-respawn-configurations";
 
 export class RpgPlayerAttributes {
     constructor(private readonly _state: RpgPlayerAttributes.State, private readonly _buffs: RpgPlayerAggregatedBuffs) {
@@ -23,26 +23,20 @@ export class RpgPlayerAttributes {
         return this._buffs.getAggregatedBuffs().esoteric.nightVisionLevel;
     }
 
-    get respawnConfiguration() {
-        return this._state.respawnConfiguration;
-    }
-
-    set respawnConfiguration(value) {
-        this._state.respawnConfiguration = value;
-    }
-
     update(attributeKey: RpgPlayerAttributes.Point, delta: Integer) {
         this._state[attributeKey] += delta;
     }
 
     readonly names = new RpgPlayerNames(this._state.names);
 
+    readonly respawnConfigurations = new RpgPlayerRespawnConfigurations(this._state.respawnConfigurations);
+
     static createState(): RpgPlayerAttributes.State {
         return {
             health: 1,
             intelligence: 0,
             strength: 1,
-            respawnConfiguration: "Indiana.University.Nurse",
+            respawnConfigurations: RpgPlayerRespawnConfigurations.createState(),
             names: RpgPlayerNames.createState(),
         };
     }
@@ -53,7 +47,7 @@ export namespace RpgPlayerAttributes {
         health: Integer;
         intelligence: Integer;
         strength: Integer;
-        respawnConfiguration: DataRespawnConfiguration.Id;
+        respawnConfigurations: RpgPlayerRespawnConfigurations.State;
         names: RpgPlayerNames.State;
     }
 

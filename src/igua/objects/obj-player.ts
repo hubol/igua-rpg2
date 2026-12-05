@@ -127,7 +127,8 @@ function objPlayer(looks: IguanaLooks.Serializable) {
             yield sleep(4000);
             Rpg.character.revive();
             layers.recreateOverlay();
-            DataRespawnConfiguration.getSceneChanger(Rpg.character.attributes.respawnConfiguration).changeScene();
+            const respawnConfigurationId = Rpg.character.attributes.respawnConfigurations.currentId;
+            DataRespawnConfiguration.getSceneChanger(respawnConfigurationId).changeScene();
             RpgSaveFiles.Current.save();
         }, { requiredPlayerIsAlive: false });
     };

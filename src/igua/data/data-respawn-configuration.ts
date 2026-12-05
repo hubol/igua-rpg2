@@ -15,7 +15,7 @@ export namespace DataRespawnConfiguration {
         {
             Indiana: {
                 sceneName: scnWorldMap.name,
-                checkpointName: "restart",
+                checkpointName: "respawnIndiana",
             },
             ["Indiana.University.Nurse"]: {
                 sceneName: scnIndianaUniversityNurse.name,

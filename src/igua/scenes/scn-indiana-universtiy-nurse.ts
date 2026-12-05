@@ -58,7 +58,7 @@ function enrichDoctorNpc(lvl: LvlType.IndianaUniversityNurse) {
                 "Can I help you?",
                 "About this",
                 "Trade",
-                Rpg.character.attributes.respawnConfiguration === "Indiana" ? null : "Respawn location",
+                Rpg.character.attributes.respawnConfigurations.currentId === "Indiana" ? null : "Respawn location",
             );
             if (result === 0) {
                 yield* show(
@@ -70,12 +70,14 @@ function enrichDoctorNpc(lvl: LvlType.IndianaUniversityNurse) {
                 yield* dramaShop("DoctorSprite", { tintPrimary: 0x21AA0D, tintSecondary: 0xEAEA1E });
             }
             else if (result === 2) {
-                if (
-                    yield* DramaWallet.askSpendValuables(
+                const isChangeRequested = Rpg.character.attributes.respawnConfigurations.isUnlocked("Indiana")
+                    ? yield* ask("You want to change where we bandage you up? We can do it in the field, if you want.")
+                    : yield* DramaWallet.askSpendValuables(
                         "You want to change where we bandage you up? We can do it in the field, if you want. There is a one-time fee of 999 valuables.",
                         999,
-                    )
-                ) {
+                    );
+
+                if (isChangeRequested) {
                     yield* show("Wow great!", "Nurse!");
                     lvl.NurseNpc.auto.facing = 1;
                     yield sleep(400);
@@ -90,7 +92,7 @@ function enrichDoctorNpc(lvl: LvlType.IndianaUniversityNurse) {
                     yield sleep(400);
                     yield* show("All done.");
                     Cutscene.setCurrentSpeaker(obj);
-                    Rpg.character.attributes.respawnConfiguration = "Indiana";
+                    Rpg.character.attributes.respawnConfigurations.unlockAndSet("Indiana");
                     yield* DramaPlayerAttributes.callName("Fucka");
                 }
             }
