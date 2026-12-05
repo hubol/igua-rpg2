@@ -6,14 +6,14 @@ import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { Rng } from "../../../lib/math/rng";
 import { ZIndex } from "../../core/scene/z-index";
 
-export function objFxPoisonCloud() {
+export function objFxPoisonCloud(rate = 1) {
     const sprite = Sprite.from(Rng.choose(Tx.Effects.PoisonCloud0, Tx.Effects.PoisonCloud1));
     sprite.alpha = 0;
 
     return sprite
         .anchored(0.5, 0.5)
         .coro(function* () {
-            const total = Rng.intc(2000, 4000);
+            const total = Rng.intc(2000, 4000) / rate;
             yield* Coro.all([
                 Coro.chain([
                     interp(sprite, "alpha").steps(4).to(1).over(total / 4),

@@ -2,14 +2,14 @@ import { DisplayObject, Graphics, Sprite, Texture } from "pixi.js";
 import { OgmoEntities } from "../../../assets/generated/levels/generated-ogmo-project-data";
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
-import { OneOrTwo } from "../../../lib/array/one-or-two";
 import { Instances } from "../../../lib/game-engine/instances";
 import { Coro } from "../../../lib/game-engine/routines/coro";
 import { factor, interp, interpv, interpvr } from "../../../lib/game-engine/routines/interp";
 import { sleep } from "../../../lib/game-engine/routines/sleep";
-import { RgbInt } from "../../../lib/math/number-alias-types";
+import { nlerp } from "../../../lib/math/number";
+import { rnew } from "../../../lib/math/rectangle";
 import { Rng } from "../../../lib/math/rng";
-import { vnew } from "../../../lib/math/vector-type";
+import { Vector, vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { MapRgbFilter } from "../../../lib/pixi/filters/map-rgb-filter";
 import { Null } from "../../../lib/types/null";
@@ -31,6 +31,7 @@ import { playerObj } from "../obj-player";
 import { objPipe } from "../obj-terrain";
 import { objProjectileCircle } from "../projectiles/obj-projectile-circle";
 import { objProjectileEvilSpirit } from "../projectiles/obj-projectile-evil-spirit";
+import { objProjectilePoisonSprite } from "../projectiles/obj-projectile-poison-sprite";
 import { objProjectileSadCloud } from "../projectiles/obj-projectile-sad-cloud";
 import { StepOrder } from "../step-order";
 import { AngelThemeTemplate } from "./angel-theme-template";
@@ -137,8 +138,7 @@ const ranks = {
     }),
 };
 
-// TODO use pipe_poison
-type Feature = "shield" | "cry" | "vortex" | "evil_spirit" | "pipe_poison";
+type Feature = "shield" | "cry" | "vortex" | "evil_spirit" | "surround_poison";
 
 type Theme = ValuesOf<typeof themes>;
 
@@ -146,7 +146,7 @@ const variants = {
     level0: {
         rank: ranks.level0,
         theme: themes.common,
-        features: new Set<Feature>(["shield", "evil_spirit"]),
+        features: new Set<Feature>(["shield", "evil_spirit", "surround_poison"]),
     },
     level1: {
         rank: ranks.level0,
@@ -164,6 +164,8 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
         new Graphics().beginFill(0xff0000).drawRect(-50, -32, 100, 42).invisible(),
         new Graphics().beginFill(0xffff00).drawRect(-32, 10, 64, 53).invisible(),
     ];
+
+    let surroundPoisonsPerformed = 0;
 
     const moves = {
         *summonEvilSpirit() {
@@ -232,21 +234,63 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
             yield () => vortexObj.destroyed;
             bodyObj.objAngelChillBody.armsRaised = false;
         },
-        *poisonPipes() {
-            const okObj = enemyObj.mxnEnemy.getProjectileOkObj();
-            if (!okObj) {
-                yield sleep(250);
-                return;
+        _getPoisonPositions(): Vector[] {
+            const okBounds = enemyObj.mxnEnemy.getProjectileOkBounds();
+
+            if (!okBounds) {
+                return [];
             }
 
-            const pipeObjs = [...okObj.collidesAll(Instances(objPipe))];
-            if (!pipeObjs.length) {
-                yield sleep(250);
-                return;
+            const bounds = rnew(okBounds);
+
+            if (enemyObj.mxnDetectPlayer.position.y < bounds.bottom - 8) {
+                return [
+                    ...(enemyObj.mxnEnemy.getProjectileOkObj()?.collidesAll(Instances(objPipe)) ?? [])
+                        .map(pipeObj => vnew(pipeObj).add(pipeObj.width / 2, -16).vround()),
+                    enemyObj.vcpy().add(0, -140),
+                ];
             }
+
+            const result = new Array<Vector>();
+
+            for (let x = enemyObj.x - 40; x >= bounds.x; x -= 80) {
+                result.push(vnew(x, bounds.bottom - 16));
+            }
+
+            for (let x = enemyObj.x + 40; x <= bounds.right; x += 80) {
+                result.push(vnew(x, bounds.bottom - 16));
+            }
+
+            return result;
+        },
+        *surroundPoison() {
+            const poisonPositions = moves._getPoisonPositions();
 
             bodyObj.objAngelChillBody.armsRaised = true;
+
+            let projectileObj = Null<DisplayObject>();
+
+            const surroundPoisonId = ++surroundPoisonsPerformed;
+            const isCancelled = () => surroundPoisonsPerformed !== surroundPoisonId;
+
+            for (const position of poisonPositions) {
+                const remainingHealthUnit = enemyObj.status.health / enemyObj.status.healthMax;
+                const pulsesCount = Math.round(nlerp(2, 4, remainingHealthUnit));
+                projectileObj = objProjectilePoisonSprite({
+                    rate: 1.8,
+                    pulsesCount,
+                    attack: atks.poisonCloud,
+                    isCancelled,
+                })
+                    .at(position)
+                    .show();
+            }
+
+            yield () => !projectileObj || projectileObj.destroyed;
+
             bodyObj.objAngelChillBody.armsRaised = false;
+
+            yield sleep(500);
         },
         *shieldWithWeakpoint() {
             const leftAoeObj = new Graphics()
@@ -357,6 +401,12 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
                     }
                     else if (feature === "shield") {
                         yield* moves.shieldWithWeakpoint();
+                    }
+                    else if (feature === "surround_poison" && previousFeature !== "surround_poison") {
+                        yield* moves.surroundPoison();
+                        if (remainingHealthUnit < 0.8 && Rng.bool()) {
+                            yield* moves.surroundPoison();
+                        }
                     }
                     previousFeature = feature;
                 }
@@ -484,5 +534,12 @@ const atks = {
     }),
     emoVortex: RpgAttack.create({
         emotional: 90,
+    }),
+    poisonCloud: RpgAttack.create({
+        conditions: {
+            poison: {
+                value: 3,
+            },
+        },
     }),
 };
