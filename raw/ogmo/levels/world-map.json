@@ -1051,6 +1051,17 @@
           "originY": 39,
           "flippedX": true,
           "values": {"name": "respawnIndiana", "depth": 0, "overrideFlipX": "retainFromPreviousScene"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 49,
+          "_eid": "19953026",
+          "x": 3824,
+          "y": 1352,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": true,
+          "values": {"name": "respawnOhio", "depth": 0, "overrideFlipX": "retainFromPreviousScene"}
         }
       ]
     },

@@ -6,8 +6,8 @@ import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Jukebox } from "../core/igua-audio";
 import { ZIndex } from "../core/scene/z-index";
 import { DramaPlayerAttributes } from "../drama/drama-player-attributes";
+import { DramaRespawnConfigurations } from "../drama/drama-respawn-configurations";
 import { dramaShop } from "../drama/drama-shop";
-import { DramaWallet } from "../drama/drama-wallet";
 import { ask, show } from "../drama/show";
 import { Cutscene } from "../globals";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
@@ -70,14 +70,14 @@ function enrichDoctorNpc(lvl: LvlType.IndianaUniversityNurse) {
                 yield* dramaShop("DoctorSprite", { tintPrimary: 0x21AA0D, tintSecondary: 0xEAEA1E });
             }
             else if (result === 2) {
-                const isChangeRequested = Rpg.character.attributes.respawnConfigurations.isUnlocked("Indiana")
-                    ? yield* ask("You want to change where we bandage you up? We can do it in the field, if you want.")
-                    : yield* DramaWallet.askSpendValuables(
-                        "You want to change where we bandage you up? We can do it in the field, if you want. There is a one-time fee of 999 valuables.",
-                        999,
-                    );
+                const price = Rpg.character.startingRegionId === "Indiana" ? 999 : 199;
 
-                if (isChangeRequested) {
+                const result = yield* DramaRespawnConfigurations.askToPurchaseAndSetRespawnConfiguration(
+                    "You want to change where we bandage you up? We can do it in the field, if you want.",
+                    { price, respawnConfigurationId: "Indiana" },
+                );
+
+                if (result.set) {
                     yield* show("Wow great!", "Nurse!");
                     lvl.NurseNpc.auto.facing = 1;
                     yield sleep(400);

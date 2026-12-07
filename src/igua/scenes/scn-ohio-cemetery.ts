@@ -3,6 +3,7 @@ import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data
 import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
 import { Coro } from "../../lib/game-engine/routines/coro";
+import { sleepf } from "../../lib/game-engine/routines/sleep";
 import { nlerp } from "../../lib/math/number";
 import { Integer, RgbInt } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
@@ -11,6 +12,7 @@ import { container } from "../../lib/pixi/container";
 import { Jukebox } from "../core/igua-audio";
 import { DataPocketItem } from "../data/data-pocket-item";
 import { DramaFacts } from "../drama/drama-facts";
+import { DramaRespawnConfigurations } from "../drama/drama-respawn-configurations";
 import { dramaShop } from "../drama/drama-shop";
 import { ask, show } from "../drama/show";
 import { scene } from "../globals";
@@ -58,6 +60,7 @@ function enrichTheOwl(lvl: LvlType.OhioCemetery) {
                 "About death",
                 "About mausoleum",
                 "About ectoplasm",
+                Rpg.character.attributes.respawnConfigurations.currentId === "Ohio" ? null : "Respawn location",
                 "Nothing, sorry",
             );
 
@@ -94,6 +97,24 @@ function enrichTheOwl(lvl: LvlType.OhioCemetery) {
                     "You can collect it by playing around with the headstones and stuff.",
                     "It is generally not a useful resource, but it can be transformed into additional spirit experience on death.",
                 );
+            }
+            else if (result === 4) {
+                const price = Rpg.character.startingRegionId === "Ohio" ? 1299 : 59;
+
+                const result = yield* DramaRespawnConfigurations.askToPurchaseAndSetRespawnConfiguration(
+                    "Do you want your body to wait for your spirit in the middle of Ohio?",
+                    { price, respawnConfigurationId: "Ohio" },
+                );
+
+                if (result.set) {
+                    Sfx.Cutscene.OminousWhirr.rate(0.9, 1.1).play();
+                    for (let i = 0; i < 12; i++) {
+                        owlObj.objCharacterTheOwl.wingsRaised = !owlObj.objCharacterTheOwl.wingsRaised;
+                        yield sleepf(11);
+                    }
+
+                    yield* show("It is done.");
+                }
             }
             else {
                 yield* show("That's all right.");
