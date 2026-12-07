@@ -3,7 +3,7 @@ import { txt } from "../../lib/pixi/txt";
 import { objFigureInputActionControl } from "../objects/figures/obj-figure-action-control";
 
 export namespace DataLibraryBook {
-    export type SubjectId = "combat";
+    export type SubjectId = "combat" | "spirit";
 
     export interface Catalog {
         locationSeed: Integer;
@@ -17,7 +17,7 @@ export namespace DataLibraryBook {
 
     export const catalogs: Record<SubjectId, Catalog> = {
         combat: {
-            locationSeed: 69,
+            locationSeed: 222222692,
             books: [
                 {
                     title: "On Defending Oneself",
@@ -76,6 +76,34 @@ export namespace DataLibraryBook {
                         "If your claws are the first to touch an enemy, you will deal a Claw Attack.",
                         "Otherwise, you will deal a Face Attack.",
                         "Face Attacks can deal less than 50% of Claw Attack physical damage.",
+                    ],
+                },
+            ],
+        },
+        spirit: {
+            locationSeed: 33333333999,
+            books: [
+                {
+                    title: "What Happens When I Die? A Practical Perspective",
+                    pages: [
+                        "In the reformed world that the Wizard of Emotion has carved out for us, dying is a routine thing.",
+                        "You run around, smiling as big as day, having a great time, etc...",
+                        "But then you hit a couple spikes, or get burned or something, and your spirit is ejected from your frigging body!!!",
+                        "Don't worry. This is normal. In fact, it may be desireable.",
+                        "When you die, your valuables and all pocket items will be lost and converted into spirit experience.",
+                        "Spirit experience can be traded for useful items at the Indiana University and Ohio Cemetery.",
+                        "Finally, your spirit reunites with your body at its respawn location.",
+                        "Once reunited, your HP will be replenished to maximum and your Poison level, if it was greater than 1, will be reduced to 1.",
+                    ],
+                },
+                {
+                    title: "Respawn Locations for Travelers",
+                    pages: [
+                        "Planning a trip? You may want to update your respawn location in case of emergencies.",
+                        "Below are a list of agents certified to modify your respawn location. Last updated 20XX",
+                        "1. Doctor Sprite - Indiana University Infirmary",
+                        "2. The Owl - Ohio Cemetery",
+                        "Please note that agents are entitled to charge a fee to modify respawn locations.",
                     ],
                 },
             ],

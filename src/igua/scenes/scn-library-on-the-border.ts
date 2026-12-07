@@ -5,7 +5,7 @@ import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { blendColor } from "../../lib/color/blend-color";
 import { sleep } from "../../lib/game-engine/routines/sleep";
-import { RgbInt } from "../../lib/math/number-alias-types";
+import { Integer, RgbInt } from "../../lib/math/number-alias-types";
 import { PseudoRng, Rng } from "../../lib/math/rng";
 import { Null } from "../../lib/types/null";
 import { Jukebox } from "../core/igua-audio";
@@ -94,9 +94,21 @@ export function scnLibraryOnTheBorder() {
                 "Is there anything I can help you with?",
                 "What is going on here?",
                 "I want to learn about fighting",
+                "I want to learn about my spirit",
                 // TODO these are unimplemented
-                "I want to learn about angels",
-                "I want to learn about shoes",
+                // "I want to learn about angels",
+                // "I want to learn about shoes",
+            );
+
+            interface BookSubjectResponse {
+                result: Integer;
+                interestedInText: string;
+                bookSubjectId: DataLibraryBook.SubjectId;
+            }
+
+            const responses = new Array<BookSubjectResponse>(
+                { result: 1, interestedInText: "combat", bookSubjectId: "combat" },
+                { result: 2, interestedInText: "your spirit", bookSubjectId: "spirit" },
             );
 
             if (result === 0) {
@@ -106,15 +118,18 @@ export function scnLibraryOnTheBorder() {
                     "Please leave the guys up there alone. It is not an easy job.",
                 );
             }
-            else if (result === 1) {
-                yield* show(
-                    "OK, give me one moment and I will highlight the books you should check out if you are interested in combat.",
-                );
-                librarianNpc.auto.facing = -librarianNpc.facing;
-                yield sleep(1000);
-                yield* dramaHighlightBooksOnSubject("combat");
-                librarianNpc.auto.facing = -librarianNpc.facing;
-                yield* show("OK, that should be all of them. Enjoy!");
+
+            for (const response of responses) {
+                if (result === response.result) {
+                    yield* show(
+                        `OK, give me one moment and I will highlight the books you should check out if you are interested in ${response.interestedInText}.`,
+                    );
+                    librarianNpc.auto.facing = -librarianNpc.facing;
+                    yield sleep(1000);
+                    yield* dramaHighlightBooksOnSubject(response.bookSubjectId);
+                    librarianNpc.auto.facing = -librarianNpc.facing;
+                    yield* show("OK, that should be all of them. Enjoy!");
+                }
             }
         });
 }
