@@ -73,6 +73,7 @@ export function scnLibraryOnTheBorder() {
                     yield () => self.isOnGround;
                     self.auto.facing = Math.sign(playerObj.x - self.x);
                     yield* show("You are not supposed to be up here!");
+                    Sfx.Esoteric.DarkEvilHoleEscape.rate(2, 2.1).play();
                     playerObj.speed.x = 16 * (self === lvl.BouncerNpc0 ? -1 : 1);
                     if (playerObj.isOnGround) {
                         playerObj.speed.y = -5;
