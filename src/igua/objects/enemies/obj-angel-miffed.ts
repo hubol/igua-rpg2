@@ -350,7 +350,13 @@ const ranks = {
     }),
     level5: RpgEnemyRank.create({
         loot: {
-            // TODO need loot
+            tier0: [
+                { kind: "valuables", max: 99, min: 66, deltaPride: -11 },
+            ],
+            tier1: [
+                { kind: "valuables", max: 66, min: 33, deltaPride: -11, weight: 50 },
+                { kind: "nothing", weight: 50 },
+            ],
         },
         status: {
             healthMax: 150,
