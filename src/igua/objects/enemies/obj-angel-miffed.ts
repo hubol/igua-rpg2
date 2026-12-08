@@ -317,31 +317,43 @@ const ranks = {
     }),
 } satisfies Record<string, RpgEnemyRank.Model>;
 
-type Feature = "homing_magic_poison" | "homing_magic_flame" | "flame_spray" | "hell_snake";
+type Feature =
+    | "homing_magic_poison"
+    | "homing_magic_flame"
+    | "flame_spray"
+    | "hell_snake"
+    | "flee"
+    | "fist_slam"
+    | "dive";
 
 const variants = {
     level0: {
-        features: new Set<Feature>(["homing_magic_poison"]),
+        features: new Set<Feature>(["homing_magic_poison", "fist_slam", "dive"]),
         rank: ranks.level0,
         theme: themes.common,
     },
     level1: {
-        features: new Set<Feature>(["homing_magic_poison", "flame_spray"]),
+        features: new Set<Feature>(["homing_magic_poison", "flame_spray", "fist_slam", "dive"]),
         rank: ranks.level1,
         theme: themes.freakish,
     },
     level2: {
-        features: new Set<Feature>(["homing_magic_poison"]),
+        features: new Set<Feature>(["homing_magic_poison", "fist_slam", "dive"]),
         rank: ranks.level2,
         theme: themes.moldyLemon,
     },
     level3: {
-        features: new Set<Feature>(["homing_magic_flame", "flame_spray"]),
+        features: new Set<Feature>(["homing_magic_flame", "flame_spray", "fist_slam", "dive"]),
         rank: ranks.level3,
         theme: themes.zombieNudist,
     },
     level4: {
-        features: new Set<Feature>(["hell_snake"]),
+        features: new Set<Feature>(["hell_snake", "fist_slam", "dive"]),
+        rank: ranks.level4,
+        theme: themes.dreamer,
+    },
+    level5: {
+        features: new Set<Feature>(["flee", "homing_magic_flame", "homing_magic_poison"]),
         rank: ranks.level4,
         theme: themes.dreamer,
     },
@@ -593,6 +605,36 @@ export function objAngelMiffed(variantId: VariantId) {
             eyeRollerObj.destroy();
             headObj.objects.faceObj.objects.mouthObj.controls.frowning = false;
         },
+        *flee() {
+            const bounds = obj.mxnEnemy.getProjectileOkBounds();
+            let direction = -Math.sign(obj.mxnDetectPlayer.relativePosition.x) || Rng.intp();
+            const xDiff = Math.abs(obj.mxnDetectPlayer.relativePosition.x);
+            const startHealth = obj.status.health;
+
+            for (let i = 0; i < 5; i++) {
+                const isSpecial = i === 4;
+                const vspeed = isSpecial ? -3 : -2;
+                const distance = isSpecial ? 72 : 55;
+
+                if (bounds && ((obj.x - distance) < bounds.left || (obj.x + distance) > bounds.right)) {
+                    direction *= -1;
+                }
+                if (
+                    Math.abs(obj.mxnDetectPlayer.relativePosition.x) < xDiff / 2
+                    || obj.status.health < startHealth - 10
+                ) {
+                    return;
+                }
+                obj.speed.at(4 * direction, vspeed);
+                const frictionObj = container()
+                    .step(() => obj.speed.x = approachLinear(obj.speed.x, 0, 0.1))
+                    .show(obj);
+                yield () => obj.speed.y >= 0 && obj.isOnGround;
+                frictionObj.destroy();
+                obj.speed.x = 0;
+                yield sleepf(1);
+            }
+        },
     };
 
     return obj
@@ -625,17 +667,19 @@ export function objAngelMiffed(variantId: VariantId) {
                     yield* moves.sprayFlamesAndBackstep();
                 }
 
-                let fistObjs = [slammingFistLeftObj, slammingFistRightObj];
+                if (features.has("fist_slam")) {
+                    let fistObjs = [slammingFistLeftObj, slammingFistRightObj];
 
-                const distanceFromStartPosition = self.x - startPosition.x;
-                if (Math.abs(distanceFromStartPosition) > 100) {
-                    fistObjs = distanceFromStartPosition > 0
-                        ? [slammingFistLeftObj, slammingFistLeftObj]
-                        : [slammingFistRightObj, slammingFistRightObj];
-                }
+                    const distanceFromStartPosition = self.x - startPosition.x;
+                    if (Math.abs(distanceFromStartPosition) > 100) {
+                        fistObjs = distanceFromStartPosition > 0
+                            ? [slammingFistLeftObj, slammingFistLeftObj]
+                            : [slammingFistRightObj, slammingFistRightObj];
+                    }
 
-                for (const fistObj of fistObjs) {
-                    yield* moves.slamFist(fistObj);
+                    for (const fistObj of fistObjs) {
+                        yield* moves.slamFist(fistObj);
+                    }
                 }
 
                 if (
@@ -647,7 +691,14 @@ export function objAngelMiffed(variantId: VariantId) {
                     usedHellSnakeFeature = true;
                 }
 
-                yield* moves.dive(obj.status.health / obj.status.healthMax < 0.67 ? "flame_column" : "default");
+                if (features.has("dive")) {
+                    yield* moves.dive(obj.status.health / obj.status.healthMax < 0.67 ? "flame_column" : "default");
+                }
+
+                if (features.has("flee")) {
+                    yield* moves.flee();
+                }
+
                 iterationsCount++;
             }
         });
