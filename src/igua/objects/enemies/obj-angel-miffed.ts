@@ -371,7 +371,8 @@ type Feature =
     | "hell_snake"
     | "flee"
     | "fist_slam"
-    | "dive";
+    | "dive"
+    | "arrow";
 
 const variants = {
     level0: {
@@ -684,6 +685,9 @@ export function objAngelMiffed(variantId: VariantId) {
                 yield sleepf(1);
             }
         },
+        *shootArrow() {
+            // if ()
+        },
     };
 
     return obj
@@ -747,6 +751,14 @@ export function objAngelMiffed(variantId: VariantId) {
                 if (features.has("flee")) {
                     yield* moves.flee();
                 }
+
+                // if (
+                //     features.has("arrow")
+                //     || (Math.abs(obj.mxnDetectPlayer.relativePosition.x) < 40
+                //         || (obj.mxnDetectPlayer.relativePosition.y < -100 && obj.mxnDetectPlayer.speed.y < 0))
+                // ) {
+                //     yield* moves.shootArrow();
+                // }
 
                 iterationsCount++;
             }
