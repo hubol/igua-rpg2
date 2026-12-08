@@ -193,6 +193,39 @@ const themes = (function () {
                 },
             },
         ),
+        raptor: template.createTheme(
+            {
+                eyes: {
+                    gap: 15,
+                    pupilsTx: Tx.Enemy.Miffed.Pupil0,
+                    scleraTx: Tx.Enemy.Miffed.Sclera0,
+                    defaultEyelidRestingPosition: 5,
+                    eyelidsTint: 0x0000c0,
+                },
+                mouth: {
+                    txs: objAngelMouth.txs.rounded14b,
+                    teethCount: 2,
+                },
+                sprites: {
+                    leg: Tx.Enemy.Miffed.Leg2,
+                    noggin: Tx.Enemy.Miffed.Noggin3,
+                    torso: Tx.Enemy.Miffed.Torso4,
+                },
+                tints: {
+                    map: [0xffc400, 0x17924a, 0xac1111],
+                },
+            },
+            {
+                eyes: (obj) => obj.at(0, 0),
+                mouth: (obj) => obj.at(0, 3),
+                sprites: {
+                    faceAbove: (obj) => obj.add(-30, -16),
+                    faceBehind: (obj) => obj.add(-30, -16),
+                    noggin: (obj) => obj.pivoted(9, 2),
+                    torso: (obj) => obj.add(-10, -4),
+                },
+            },
+        ),
     };
 })();
 
@@ -315,6 +348,14 @@ const ranks = {
             healthMax: 150,
         },
     }),
+    level5: RpgEnemyRank.create({
+        loot: {
+            // TODO need loot
+        },
+        status: {
+            healthMax: 150,
+        },
+    }),
 } satisfies Record<string, RpgEnemyRank.Model>;
 
 type Feature =
@@ -354,8 +395,8 @@ const variants = {
     },
     level5: {
         features: new Set<Feature>(["flee", "homing_magic_flame", "homing_magic_poison"]),
-        rank: ranks.level4,
-        theme: themes.dreamer,
+        rank: ranks.level5,
+        theme: themes.raptor,
     },
 };
 
@@ -614,7 +655,7 @@ export function objAngelMiffed(variantId: VariantId) {
             for (let i = 0; i < 5; i++) {
                 const isSpecial = i === 4;
                 const vspeed = isSpecial ? -3 : -2;
-                const distance = isSpecial ? 72 : 55;
+                const distance = isSpecial ? 77 : 60;
 
                 if (bounds && ((obj.x - distance) < bounds.left || (obj.x + distance) > bounds.right)) {
                     direction *= -1;

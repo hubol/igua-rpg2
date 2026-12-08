@@ -189,6 +189,19 @@
           "originY": 0,
           "tint": "#858585",
           "values": {"speakerName": "Statue", "speakerTintSecondary": "#373737", "name": "", "depth": 0, "messages": "For some reason he is here."}
+        },
+        {
+          "name": "ProjectileOkRegion",
+          "id": 4,
+          "_eid": "79644130",
+          "x": 384,
+          "y": 8,
+          "width": 544,
+          "height": 240,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#ffda00",
+          "values": {"name": "", "depth": 0}
         }
       ]
     },
@@ -672,6 +685,17 @@
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnOhioCostco", "checkpointName": "fromPlateau", "name": "", "depth": 0}
+        },
+        {
+          "name": "EnemyMiffed",
+          "id": 16,
+          "_eid": "43434686",
+          "x": 840,
+          "y": 248,
+          "originX": 22,
+          "originY": 41,
+          "uid": 179668993116500,
+          "values": {"name": "", "depth": 0, "variant": "level5"}
         }
       ]
     },
