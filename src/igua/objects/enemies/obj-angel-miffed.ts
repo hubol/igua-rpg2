@@ -625,6 +625,8 @@ export function objAngelMiffed(variantId: VariantId) {
                 ) {
                     return;
                 }
+
+                obj.play(Sfx.Enemy.Miffed[isSpecial ? "FleeSpecial" : "Flee"].rate(0.95, 1.05));
                 obj.speed.at(4 * direction, vspeed);
                 const frictionObj = container()
                     .step(() => obj.speed.x = approachLinear(obj.speed.x, 0, 0.1))
