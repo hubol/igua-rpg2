@@ -490,7 +490,7 @@ export function objAngelMiffed(variantId: VariantId) {
     for (const fistObj of [slammingFistLeftObj, slammingFistRightObj]) {
         fistObj.mixin(
             mxnRpgAttack,
-            { attacker: obj.status, attack: atkFistSwing },
+            { attacker: obj.status, attack: atks.fistSwing },
         );
     }
 
@@ -536,7 +536,7 @@ export function objAngelMiffed(variantId: VariantId) {
                 .at(fistObj.state.slamFistWorldPosition)
                 .mixin(
                     mxnRpgAttack,
-                    { attacker: obj.status, attack: atkSlamStarburst },
+                    { attacker: obj.status, attack: atks.slamStarburst },
                 )
                 .show()
                 .play(Sfx.Enemy.Miffed.PunchLand.rate(0.9, 1.1));
@@ -554,7 +554,7 @@ export function objAngelMiffed(variantId: VariantId) {
             obj.play(Sfx.Enemy.Miffed.Pause.rate(0.9, 1.1));
             const attackObj = objAngelMiffedSlamAttack().mixin(
                 mxnRpgAttack,
-                { attacker: obj.status, attack: atkBodySlamStarburst },
+                { attacker: obj.status, attack: atks.bodySlamStarburst },
             ).zIndexed(-1).show(obj);
             obj.gravity = 0;
             obj.status.quirks.isImmuneToPlayerMeleeAttack = true;
@@ -633,7 +633,7 @@ export function objAngelMiffed(variantId: VariantId) {
                 firstTime ? 1 : Math.max(Rng.float(0.5, 0.7), obj.status.health / obj.status.healthMax),
             )
                 .at(detectedPositionX, Math.max(obj.mxnDetectPlayer.position.y, obj.y) + 104)
-                .mixin(mxnRpgAttack, { attacker: obj.status, attack: atkHellSnake })
+                .mixin(mxnRpgAttack, { attacker: obj.status, attack: atks.hellSnake })
                 .show();
 
             objFxFormativeBurst(0xff0000)
@@ -923,45 +923,37 @@ function objAngelMiffedSlamAttack() {
         .collisionShape(CollisionShape.DisplayObjects, [shape]);
 }
 
-const atkFistSwing = RpgAttack.create({
-    physical: 25,
-});
-
-const atkSlamStarburst = RpgAttack.create({
-    physical: 40,
-});
-
-const atkBodySlamStarburst = RpgAttack.create({
-    physical: 40,
-});
-
-const atkFlameColumn = RpgAttack.create({
-    physical: 30,
-});
-
-const atkPoisonBox = RpgAttack.create({
-    conditions: {
-        poison: {
-            value: 5,
-        },
-    },
-});
-
-const atkFlameBox = RpgAttack.create({
-    physical: 30,
-});
-
-const atkSweepOrb = RpgAttack.create({
-    physical: 40,
-});
-
-const atkHellSnake = RpgAttack.create({
-    physical: 90,
-});
-
 const atks = {
     arrow: RpgAttack.create({
         physical: 55,
+    }),
+    bodySlamStarburst: RpgAttack.create({
+        physical: 40,
+    }),
+    fistSwing: RpgAttack.create({
+        physical: 25,
+    }),
+    flameBox: RpgAttack.create({
+        physical: 30,
+    }),
+    flameColumn: RpgAttack.create({
+        physical: 30,
+    }),
+    hellSnake: RpgAttack.create({
+        physical: 90,
+    }),
+    poisonBox: RpgAttack.create({
+        conditions: {
+            poison: {
+                value: 5,
+            },
+        },
+    }),
+    slamStarburst: RpgAttack.create({
+        physical: 40,
+    }),
+    sweepOrb: RpgAttack.create({
+        physical: 40,
     }),
 };
 
@@ -976,7 +968,7 @@ function objAngelMiffedHomingBox(attacker: MxnRpgStatus & MxnDetectPlayer, varia
     const bright0Tint = variant === "poison" ? 0xffffff : 0xffd92e;
     const bright1Tint = variant === "poison" ? 0x9ae95a : 0xff5e00;
     const burstTint = variant === "poison" ? 0x6DAF36 : 0xc20000;
-    const attack = variant === "poison" ? atkPoisonBox : atkFlameBox;
+    const attack = variant === "poison" ? atks.poisonBox : atks.flameBox;
 
     return objProjectileIndicatedBox(80, 64)
         .mixin(mxnRpgAttack, { attack, attacker: attacker.status })
@@ -1011,7 +1003,7 @@ namespace objAngelMiffedHomingBox {
 function objAngelMiffedFlameColumnTrail(attacker: MxnRpgStatus, signX: PolarInt) {
     return objGroundSpawner({
         objFactory: () =>
-            objProjectileFlameColumn().mixin(mxnRpgAttack, { attack: atkFlameColumn, attacker: attacker.status }),
+            objProjectileFlameColumn().mixin(mxnRpgAttack, { attack: atks.flameColumn, attacker: attacker.status }),
         maxDistance: 100,
         speedX: 20 * signX,
     });
@@ -1033,7 +1025,7 @@ function objAngelMiffedFlameSprayAttack(attacker: MxnRpgStatus, signX: PolarInt)
                     blendColor(tintStart, tintEnd, tintBlend),
                     blendColor(fizzleTintStart, fizzleTintEnd, tintBlend),
                 )
-                    .mixin(mxnRpgAttack, { attacker: attacker.status, attack: atkSweepOrb })
+                    .mixin(mxnRpgAttack, { attacker: attacker.status, attack: atks.sweepOrb })
                     .at(self.getWorldPosition())
                     .show();
 
