@@ -6,8 +6,8 @@ import { Coro } from "../../../lib/game-engine/routines/coro";
 import { factor, interp, interpc, interpv, interpvr } from "../../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../../lib/game-engine/routines/sleep";
 import { vrad } from "../../../lib/math/angle";
-import { approachLinear } from "../../../lib/math/number";
-import { PolarInt } from "../../../lib/math/number-alias-types";
+import { approachLinear, nlerp } from "../../../lib/math/number";
+import { Integer, PolarInt } from "../../../lib/math/number-alias-types";
 import { IRectangle } from "../../../lib/math/rectangle";
 import { Rng } from "../../../lib/math/rng";
 import { vnew } from "../../../lib/math/vector-type";
@@ -35,6 +35,7 @@ import { objFxHeart } from "../effects/obj-fx-heart";
 import { objFxSpiritualRelease } from "../effects/obj-fx-spiritual-release";
 import { objFxStarburst54 } from "../effects/obj-fx-startburst-54";
 import { objGroundSpawner } from "../obj-ground-spawner";
+import { objProjectileArrow } from "../projectiles/obj-projectile-arrow";
 import { objProjectileFlameColumn } from "../projectiles/obj-projectile-flame-column";
 import { objProjectileFlameOrb } from "../projectiles/obj-projectile-flame-orb";
 import { objProjectileHellSnake } from "../projectiles/obj-projectile-hell-snake";
@@ -372,7 +373,7 @@ type Feature =
     | "flee"
     | "fist_slam"
     | "dive"
-    | "arrow";
+    | "shoot_arrow";
 
 const variants = {
     level0: {
@@ -401,7 +402,7 @@ const variants = {
         theme: themes.dreamer,
     },
     level5: {
-        features: new Set<Feature>(["flee", "homing_magic_flame", "homing_magic_poison"]),
+        features: new Set<Feature>(["flee", "homing_magic_flame", "homing_magic_poison", "shoot_arrow"]),
         rank: ranks.level5,
         theme: themes.raptor,
     },
@@ -685,8 +686,37 @@ export function objAngelMiffed(variantId: VariantId) {
                 yield sleepf(1);
             }
         },
-        *shootArrow() {
-            // if ()
+        *shootArrow(maximumShotsCount: Integer) {
+            for (let i = 0; i < maximumShotsCount; i++) {
+                const dx = Math.sign(obj.mxnDetectPlayer.relativePosition.x) || Rng.intp();
+                objProjectileArrow({
+                    rate: 2,
+                    speed: vnew(dx * 10, 0),
+                    facing: dx,
+                    attack: atks.arrow,
+                    attacker: obj.status,
+                })
+                    .at(obj)
+                    .add(dx * 15, -20)
+                    .show();
+
+                yield sleep(500);
+
+                obj.mxnEnemy.expressGeneralInjury();
+
+                yield sleep(500);
+
+                if (!conscience.isTargetInShootArrowRange()) {
+                    break;
+                }
+            }
+        },
+    };
+
+    const conscience = {
+        isTargetInShootArrowRange() {
+            return Math.abs(obj.mxnDetectPlayer.relativePosition.x) > 70
+                && !(obj.mxnDetectPlayer.relativePosition.y < -100 && obj.mxnDetectPlayer.speed.y < 0);
         },
     };
 
@@ -748,17 +778,16 @@ export function objAngelMiffed(variantId: VariantId) {
                     yield* moves.dive(obj.status.health / obj.status.healthMax < 0.67 ? "flame_column" : "default");
                 }
 
+                if (
+                    features.has("shoot_arrow") && conscience.isTargetInShootArrowRange()
+                ) {
+                    const maximumShotsCount = Math.round(nlerp(3, 1, obj.status.health / obj.status.healthMax));
+                    yield* moves.shootArrow(maximumShotsCount);
+                }
+
                 if (features.has("flee")) {
                     yield* moves.flee();
                 }
-
-                // if (
-                //     features.has("arrow")
-                //     || (Math.abs(obj.mxnDetectPlayer.relativePosition.x) < 40
-                //         || (obj.mxnDetectPlayer.relativePosition.y < -100 && obj.mxnDetectPlayer.speed.y < 0))
-                // ) {
-                //     yield* moves.shootArrow();
-                // }
 
                 iterationsCount++;
             }
@@ -929,6 +958,12 @@ const atkSweepOrb = RpgAttack.create({
 const atkHellSnake = RpgAttack.create({
     physical: 90,
 });
+
+const atks = {
+    arrow: RpgAttack.create({
+        physical: 55,
+    }),
+};
 
 const getPoisonBoxTargetPosition = function () {
     const v = vnew();
