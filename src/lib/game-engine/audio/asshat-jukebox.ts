@@ -71,14 +71,15 @@ export class AsshatJukebox {
     private _latestPlayRequest: MusicTrack | null = null;
 
     async playAsync(track: MusicTrack, fadeOutMs: Milliseconds = 1000) {
+        if (this._nowPlaying?.track === track) {
+            this._latestPlayRequest = track;
+            this._nowPlaying.instance.linearRamp("gain", 1, 1);
+        }
+
         if (this._latestPlayRequest === track) {
             return;
         }
         this._latestPlayRequest = track;
-        if (this._nowPlaying?.track === track) {
-            this._nowPlaying.instance.linearRamp("gain", 1, 1);
-            return;
-        }
 
         if (this._nowPlaying) {
             this._nowPlaying.instance.linearRamp("gain", 0, fadeOutMs / 1000);
