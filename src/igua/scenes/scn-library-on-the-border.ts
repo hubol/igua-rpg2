@@ -96,6 +96,8 @@ export function scnLibraryOnTheBorder() {
                 "What is going on here?",
                 "I want to learn about fighting",
                 "I want to learn about my spirit",
+                // TODO referred to by wizard, unimplemented
+                // "I want to learn about spells",
                 // TODO these are unimplemented
                 // "I want to learn about angels",
                 // "I want to learn about shoes",

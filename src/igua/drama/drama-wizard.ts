@@ -31,6 +31,7 @@ function* provideSpellEducation() {
         "Good work. Maybe I'm getting somewhere with you.",
         txt`In case you were wondering,
 ${objFigureInputActionControl("CastSpell")} ... Cast Spell`,
+        "I'll send some books about spells to the library on the border.",
         "That's all for now.",
     );
 
