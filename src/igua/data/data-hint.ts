@@ -75,7 +75,7 @@ export namespace DataHint {
             "Ohio.MagicKey1": {
                 kind: "quest",
                 messages: [
-                    `One is held by a powerful foe in the Intelligence Tower.`,
+                    `One is held by an iguana beyond a powerful foe's room in the Intelligence Tower.`,
                 ],
                 questId: "IntelligenceTower.DefeatMidboss0",
             },
