@@ -186,8 +186,20 @@ Intelligence: ${Rpg.character.attributes.intelligence}
 Strength: ${Rpg.character.attributes.strength}
 ---- Stats ----
 HP: ${Rpg.character.status.health} / ${Rpg.character.status.healthMax}
-Face Phys ATK: ${Rpg.character.meleeFaceAttack.physical}
-Claw Phys ATK: ${Rpg.character.meleeClawAttack.physical}
+${
+                [
+                    `Face Phys ATK: ${Rpg.character.meleeFaceAttack.physical}`,
+                    Rpg.character.meleeFaceAttack.emotional
+                        ? `Face Emo ATK: ${Rpg.character.meleeFaceAttack.emotional}`
+                        : "",
+                    `Claw Phys ATK: ${Rpg.character.meleeClawAttack.physical}`,
+                    Rpg.character.meleeClawAttack.emotional
+                        ? `Claw Emo ATK: ${Rpg.character.meleeClawAttack.emotional}`
+                        : "",
+                ]
+                    .filter(text => text)
+                    .join("\n")
+            }
 Fact Capacity: ${Rpg.character.facts.usedSlots} / ${Rpg.character.facts.totalSlots}`;
         })
         .show(pageObj);
