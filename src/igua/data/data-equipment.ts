@@ -511,19 +511,17 @@ export namespace DataEquipment {
                 },
                 SpellHealSmall: {
                     name: "Snail",
-                    texture: null,
-                    description: "Tiny friend. Enables healing while risking a pocket item.",
+                    texture: Tx.Collectibles.Equipment.Snail,
+                    description: "Hello, snail! Enables extremely meager healing.",
                     buffs: (model, bonus) => {
-                        model.combat.spells.equipped.Heal += 1 + bonus;
-                        model.combat.spells.maxPower += Math.max(60, 120 - bonus * 10);
-                        model.combat.spells.requirements.minPocketItemsCount += 1;
-                        model.combat.spells.cost.pocketItemChance += Math.max(5, 50 - bonus * 5);
+                        model.combat.spells.equipped.Heal += 1;
+                        model.combat.spells.maxPower += Math.max(60, 240 - bonus * 20);
                     },
                     flags: flags(),
                 },
                 MeleeEmoRedirect: {
                     name: "Lovely Sock",
-                    texture: null,
+                    texture: Tx.Collectibles.Equipment.EmoSock,
                     description: "Converts melee physical damage into increased non-fatal emotional damage. Lovely!",
                     buffs: (() => {
                         const factors = [110, 117, 122, 125, 127, 129];
