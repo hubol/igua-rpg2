@@ -47,8 +47,31 @@ export class RpgPlayer {
         };
     })();
 
+    private _createMeleeDamageProvider(args: {
+        physicalDamageProvider: () => Integer;
+    }) {
+        return (type: "physical" | "emotional") => {
+            if (type === "physical") {
+                return this.buffs.combat.melee.physicalToEmotionalFactor > 0 ? 0 : args.physicalDamageProvider();
+            }
+            return this.buffs.combat.melee.physicalToEmotionalFactor <= 0
+                ? 0
+                : Math.ceil(
+                    args.physicalDamageProvider() * (this.buffs.combat.melee.physicalToEmotionalFactor / 100),
+                );
+        };
+    }
+
     readonly meleeFaceAttack = (() => {
         const player = this;
+        const damageProvider = this._createMeleeDamageProvider({
+            physicalDamageProvider: () =>
+                Math.max(
+                    1,
+                    Math.max(0, 3 + player.attributes.strength * 2)
+                        + player.buffs.combat.melee.faceAttack.physical,
+                ),
+        });
 
         return RpgAttack.create({
             conditions: {
@@ -59,13 +82,11 @@ export class RpgPlayer {
                     return player.buffs.combat.melee.conditions.poison;
                 },
             },
-            emotional: 0,
+            get emotional() {
+                return damageProvider("emotional");
+            },
             get physical() {
-                return Math.max(
-                    1,
-                    Math.max(0, 3 + player.attributes.strength * 2)
-                        + player.buffs.combat.melee.faceAttack.physical,
-                );
+                return damageProvider("physical");
             },
             versus: "enemy",
             quirks: {
@@ -74,8 +95,18 @@ export class RpgPlayer {
         });
     })();
 
+    private _meleeClawAttackPhysicalDamageProvider = () =>
+        Math.max(
+            1,
+            Math.max(0, 5 + this.attributes.strength * 5)
+                + this.buffs.combat.melee.clawAttack.physical,
+        );
+
     readonly meleeClawAttack = (() => {
         const player = this;
+        const damageProvider = this._createMeleeDamageProvider({
+            physicalDamageProvider: this._meleeClawAttackPhysicalDamageProvider,
+        });
 
         return RpgAttack.create({
             conditions: {
@@ -86,13 +117,11 @@ export class RpgPlayer {
                     return player.buffs.combat.melee.conditions.poison;
                 },
             },
-            emotional: 0,
+            get emotional() {
+                return damageProvider("emotional");
+            },
             get physical() {
-                return Math.max(
-                    1,
-                    Math.max(0, 5 + player.attributes.strength * 5)
-                        + player.buffs.combat.melee.clawAttack.physical,
-                );
+                return damageProvider("physical");
             },
             versus: "enemy",
             quirks: {
@@ -104,6 +133,13 @@ export class RpgPlayer {
 
     readonly meleeClawWellTimedAttack = (() => {
         const player = this;
+        const damageProvider = this._createMeleeDamageProvider({
+            physicalDamageProvider: () => {
+                const base = this._meleeClawAttackPhysicalDamageProvider();
+                const bonus = Math.max(3, Math.ceil(base * 0.3));
+                return Math.max(2, base + bonus);
+            },
+        });
 
         return RpgAttack.create({
             conditions: {
@@ -114,11 +150,11 @@ export class RpgPlayer {
                     return player.meleeClawAttack.conditions.poison;
                 },
             },
-            emotional: 0,
+            get emotional() {
+                return damageProvider("emotional");
+            },
             get physical() {
-                const base = player.meleeClawAttack.physical;
-                const bonus = Math.max(3, Math.ceil(base * 0.3));
-                return Math.max(2, base + bonus);
+                return damageProvider("physical");
             },
             versus: "enemy",
             quirks: {

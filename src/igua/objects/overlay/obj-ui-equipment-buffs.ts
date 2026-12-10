@@ -246,6 +246,12 @@ const getBuffInformations = (function () {
             "integer",
             "benefit_when_positive",
         ),
+        buff(
+            "combat.melee.physicalToEmotionalFactor",
+            "Melee Phys ATK -> Emo ATK",
+            "percent",
+            "benefit_when_positive",
+        ),
         buff("combat.spells.maxPower", "Max EmoP", "integer", "benefit_when_negative"),
         ...DataSpell.Ids.map(spellId => spellBuff(spellId)),
         buff(

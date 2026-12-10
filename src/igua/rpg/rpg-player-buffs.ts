@@ -45,6 +45,7 @@ export namespace RpgPlayerBuffs {
                         },
                         physical: 0,
                     },
+                    physicalToEmotionalFactor: <PercentInt> 0,
                 },
                 spells: {
                     equipped: {
