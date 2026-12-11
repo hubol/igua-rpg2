@@ -43,6 +43,7 @@ async function createNoAtlasTx(tx: typeof Tx) {
                 AbstractBlack: await wrap(tx.Terrain.Pipe.AbstractBlack),
                 BlackSolidLine2px: await wrap(tx.Terrain.Pipe.BlackSolidLine2px),
                 Brick: await wrap(tx.Terrain.Pipe.Brick),
+                BrickGray: await wrap(tx.Terrain.Pipe.BrickGray),
                 Cloud0: await wrap(tx.Terrain.Pipe.Cloud0),
                 Grate: await wrap(tx.Terrain.Pipe.Grate),
                 Gray: await wrap(tx.Terrain.Pipe.Gray),
