@@ -137,7 +137,7 @@ class RpgPlayerSpell {
         private readonly _buffs: RpgPlayerAggregatedBuffs,
     ) {
         this._attackLevelRef = { level: 0 };
-        this._attack = DataSpell.getById(this._spellId).attackProvider(this._attackLevelRef);
+        this._attack = DataSpell.getById(this._spellId).attackProvider(this._attackLevelRef, this._buffs);
     }
 
     private readonly _attackLevelRef: RpgPlayerSpell.LevelRef;

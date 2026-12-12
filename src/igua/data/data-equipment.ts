@@ -533,6 +533,15 @@ export namespace DataEquipment {
                     })(),
                     flags: flags(),
                 },
+                SpellMeowEmotionalAttack: {
+                    name: "Kitten's Amplifier",
+                    texture: null,
+                    description: "Precious! Adds emotional attack power to iguana meows.",
+                    buffs: (model, bonus) => {
+                        model.combat.spells.esoteric.meowEmotionalAttack += 5 + bonus * 3;
+                    },
+                    flags: flags(),
+                },
                 __Fallback__: {
                     name: "???",
                     texture: null,

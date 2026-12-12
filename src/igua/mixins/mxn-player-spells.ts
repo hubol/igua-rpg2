@@ -115,6 +115,11 @@ export function mxnPlayerSpells(obj: ObjIguanaLocomotive, rpgPlayerSpells: RpgPl
                     .anchored(0.5, 0.5)
                     .at(position)
                     .mixin(mxnMotion)
+                    .mixin(mxnRpgAttack, {
+                        attack: spells.Meow.attack,
+                        attacker,
+                        damageTargetsOnce: true,
+                    })
                     .step(self => self.speed.x = approachLinear(self.speed.x, 0, 0.05))
                     .coro(function* (self) {
                         yield sleepf(40);

@@ -55,6 +55,9 @@ export namespace RpgPlayerBuffs {
                         Meow: 0,
                         OpenFlopBlindBoxes: 0,
                     } satisfies Record<DataSpell.Id, Integer>,
+                    esoteric: {
+                        meowEmotionalAttack: 0,
+                    },
                     requirements: {
                         minPocketItemsCount: 0,
                     },

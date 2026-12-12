@@ -266,6 +266,12 @@ const getBuffInformations = (function () {
             "percent",
             "benefit_when_negative",
         ),
+        buff(
+            "combat.spells.esoteric.meowEmotionalAttack",
+            "Meow Emo ATK",
+            "integer",
+            "benefit_when_positive",
+        ),
         buff("loot.pocket.bonusChance", "Pocket Bonus Chance", "percent", "benefit_when_positive"),
         buff(
             "loot.specialEvents.replaceItemsWithForestSpritChance",

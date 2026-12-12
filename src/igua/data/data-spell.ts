@@ -1,6 +1,6 @@
 import { Integer } from "../../lib/math/number-alias-types";
 import { RpgAttack } from "../rpg/rpg-attack";
-import { RpgFaction } from "../rpg/rpg-faction";
+import { RpgPlayerAggregatedBuffs } from "../rpg/rpg-player-aggregated-buffs";
 import { DataLib } from "./data-lib";
 
 export namespace DataSpell {
@@ -8,8 +8,10 @@ export namespace DataSpell {
 
     export interface Model {
         name: string;
-        attackProvider: (levelRef: LevelRef) => RpgAttack.Model;
+        attackProvider: (levelRef: LevelRef, buffs: RpgPlayerAggregatedBuffs) => RpgAttack.Model;
     }
+
+    export type Id = "HotPineCone" | "OpenFlopBlindBoxes" | "Meow" | "Fairy" | "Heal";
 
     export const { manifest, getById, ids: Ids } = DataLib.create(
         "DataSpell",
@@ -49,7 +51,13 @@ export namespace DataSpell {
             },
             Meow: {
                 name: "Meow",
-                attackProvider: () => RpgAttack.create({}),
+                attackProvider: (_, buffs) =>
+                    RpgAttack.create({
+                        versus: "enemy",
+                        get emotional() {
+                            return buffs.getAggregatedBuffs().combat.spells.esoteric.meowEmotionalAttack;
+                        },
+                    }),
             },
             Fairy: {
                 name: "Summon Firefly",
@@ -63,8 +71,6 @@ export namespace DataSpell {
                 name: "???",
                 attackProvider: () => RpgAttack.create({}),
             },
-        } satisfies Record<string, Model>,
+        } satisfies Record<Id | "__Fallback__", Model>,
     );
-
-    export type Id = DataLib.Id<typeof manifest>;
 }
