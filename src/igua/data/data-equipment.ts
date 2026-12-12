@@ -535,7 +535,7 @@ export namespace DataEquipment {
                 },
                 SpellMeowEmotionalAttack: {
                     name: "Kitten's Amplifier",
-                    texture: null,
+                    texture: Tx.Collectibles.Equipment.CatBell,
                     description: "Precious! Adds emotional attack power to iguana meows.",
                     buffs: (model, bonus) => {
                         model.combat.spells.esoteric.meowEmotionalAttack += 5 + bonus * 3;

@@ -765,6 +765,29 @@ export namespace DataShop {
                     },
                 ],
             },
+            Intelligencia0: {
+                stocks: [
+                    {
+                        product: { kind: "equipment", id: "SpellHealSmall", level: 1 },
+                        initialQuantity: 3,
+                        price: { currency: "social", initial: 199, deltaSold: 29 },
+                    },
+                    {
+                        product: { kind: "equipment", id: "MeleeEmoRedirect", level: 1 },
+                        initialQuantity: 2,
+                        price: { currency: "social", initial: 899, deltaSold: -300 },
+                    },
+                ],
+            },
+            Intelligencia1: {
+                stocks: [
+                    {
+                        product: { kind: "equipment", id: "SpellMeowEmotionalAttack", level: 1 },
+                        initialQuantity: 2,
+                        price: { currency: "social", initial: 99, deltaSold: 29 },
+                    },
+                ],
+            },
             __Fallback__: { stocks: [] },
         } satisfies Record<string, Model>,
     );

@@ -114,6 +114,8 @@ export namespace DataNpcPersona {
             DungeonExplorer: { job: "Explorer", name: "Trench", looksId: "Cyclops" },
             CostcoGreeter: { job: "Greeter", name: "Munnie", looksId: "Jester" },
             CostcoHotdogger: { job: "Cashier", name: "Chunge", looksId: "HatWearer" },
+            Intelligencia0: { job: "Intelligencia", name: "Winston", looksId: "SweetHog" },
+            Intelligencia1: { job: "Intelligencia", name: "Fitzgerald", looksId: "GrapeFan" },
             __Fallback__: { job: "???", name: "???", looksId: "MintyJourney" },
         } satisfies Record<string, Model>,
     );

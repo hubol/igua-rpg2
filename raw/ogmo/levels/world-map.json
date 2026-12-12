@@ -1072,7 +1072,18 @@
           "originX": 22,
           "originY": 39,
           "flippedX": false,
-          "values": {"name": "fromIntelligenceTowerUpper", "depth": 0, "overrideFlipX": "none"}
+          "values": {"name": "fromIntelligenceTowerUpperRight", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 51,
+          "_eid": "19953026",
+          "x": 3512,
+          "y": 1248,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": true,
+          "values": {"name": "fromIntelligenceTowerUpperLeft", "depth": 0, "overrideFlipX": "none"}
         }
       ]
     },
