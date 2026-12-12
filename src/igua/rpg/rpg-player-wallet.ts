@@ -16,14 +16,24 @@ export class RpgPlayerWallet {
     constructor(private readonly _state: RpgPlayerWallet.State, private readonly _experience: RpgExperience) {
     }
 
-    private _update(id: RpgEconomy.Currency.Id, delta: Integer) {
+    private _update(id: RpgEconomy.Currency.Id, delta: Integer, reason: RpgPlayerWallet.EarnReason) {
         if (RpgExperience.isId(id)) {
+            if (reason === "quest_reward") {
+                this._experience.earnFromQuestReward(id, Math.abs(delta));
+                return;
+            }
+
             if (delta > 0) {
-                // TODO it probably should be possible to do this for gambling though!
-                Logger.logContractViolationError("RpgPlayerWallet", new Error("The wallet may only spend experience"), {
-                    id,
-                    delta,
-                });
+                // TODO Can you gain XP from gambling?
+                Logger.logContractViolationError(
+                    "RpgPlayerWallet",
+                    new Error("The wallet may only earn experience from quest rewards"),
+                    {
+                        id,
+                        delta,
+                        reason,
+                    },
+                );
                 return;
             }
             this._experience.spend(id, Math.abs(delta));
@@ -57,7 +67,7 @@ export class RpgPlayerWallet {
 
     earn(id: RpgEconomy.Currency.Id, amount: Integer, reason: RpgPlayerWallet.EarnReason = "default") {
         amount = Math.abs(amount);
-        this._update(id, amount);
+        this._update(id, amount, reason);
 
         if (reason === "gambling") {
             this._experience.reward.gambling.onWinPrize(amount);
@@ -70,7 +80,7 @@ export class RpgPlayerWallet {
 
     spend(id: RpgEconomy.Currency.Id, amount: Integer, reason: RpgPlayerWallet.SpendReason = "default") {
         amount = Math.abs(amount);
-        this._update(id, -amount);
+        this._update(id, -amount, reason);
 
         if (reason === "gambling") {
             this._experience.reward.gambling.onPlaceBet(amount);
@@ -100,5 +110,5 @@ export namespace RpgPlayerWallet {
     }
 
     export type SpendReason = "default" | "gambling";
-    export type EarnReason = "default" | "gambling";
+    export type EarnReason = "default" | "gambling" | "quest_reward";
 }

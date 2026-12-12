@@ -1,5 +1,4 @@
 import { Integer } from "../../lib/math/number-alias-types";
-import { Check } from "../../lib/types/check";
 import { Null } from "../../lib/types/null";
 import { RpgEconomy } from "../rpg/rpg-economy";
 import { RpgFoodOrder } from "../rpg/rpg-food-order";
@@ -133,7 +132,10 @@ export namespace DataQuest {
                 reward: {
                     countCompletions: "once",
                     kind: "single",
-                    drop: { kind: "equipment", id: "IqIndicator", level: 1 },
+                    drop: [
+                        { kind: "equipment", id: "IqIndicator", level: 1 },
+                        { kind: "currency", id: "social", count: 40 },
+                    ],
                 },
             },
             "GreatTower.EfficientHome.Snail.Defeated": {
@@ -261,7 +263,10 @@ export namespace DataQuest {
                 reward: {
                     countCompletions: "once",
                     kind: "single",
-                    drop: { kind: "equipment", id: "IqIndicator", level: 1 },
+                    drop: [
+                        { kind: "equipment", id: "IqIndicator", level: 1 },
+                        { kind: "currency", id: "computer", count: 25 },
+                    ],
                 },
             },
             "MishaHouse.WarmedWaterHeater": {
@@ -289,7 +294,10 @@ export namespace DataQuest {
                 reward: {
                     kind: "single",
                     countCompletions: "once",
-                    drop: { kind: "potion", id: "AttributeStrengthUp" },
+                    drop: [
+                        { kind: "potion", id: "AttributeStrengthUp" },
+                        { kind: "currency", id: "social", count: 150 },
+                    ],
                 },
             },
             "MountFlop.Flower": {
@@ -480,6 +488,7 @@ export namespace DataQuest {
                     drop: [
                         { kind: "equipment", id: "HealthUp", level: 1 },
                         { kind: "equipment", id: "HealthUp", level: 1 },
+                        { kind: "currency", id: "social", count: 40 },
                     ],
                 },
             },
