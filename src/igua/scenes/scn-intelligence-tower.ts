@@ -1,18 +1,22 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
+import { NoAtlasTx } from "../../assets/no-atlas-textures";
 import { Instances } from "../../lib/game-engine/instances";
-import { factor, interpvr } from "../../lib/game-engine/routines/interp";
+import { factor, interp, interpvr } from "../../lib/game-engine/routines/interp";
 import { Rng } from "../../lib/math/rng";
 import { DramaQuests } from "../drama/drama-quests";
 import { show } from "../drama/show";
 import { scene } from "../globals";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
+import { mxnSparkling } from "../mixins/mxn-sparkling";
 import { objBossMusicPlayer } from "../objects/obj-boss-music-player";
 import { ObjDoor, objDoor } from "../objects/obj-door";
 import { playerObj } from "../objects/obj-player";
+import { CtxTerrainPipe } from "../objects/obj-terrain";
 import { Rpg } from "../rpg/rpg";
 
 export function scnIntelligenceTower() {
+    CtxTerrainPipe.value.texture = NoAtlasTx.Terrain.Pipe.BrickGray;
     const lvl = Lvl.IntelligenceTower();
 
     enrichCheckTime(lvl);
@@ -88,11 +92,21 @@ function enrichMidboss0(lvl: LvlType.IntelligenceTower) {
         .forEach((obj, i) => {
             const unit = i / 4;
             const fadeUnit = unit + 0.05;
-            obj.step(self => {
-                const remainingTicksUnit = dialObj.objEsotericDial.remainingTicksUnit;
-                self.alpha = remainingTicksUnit < fadeUnit ? 0.5 : 1;
-                self.visible = self.enabled = remainingTicksUnit > unit;
-            });
+            obj
+                .mixin(mxnSparkling)
+                .step(self => {
+                    self.sparklesTint = 0xc0c0c0;
+                    const remainingTicksUnit = dialObj.objEsotericDial.remainingTicksUnit;
+                    self.alpha = remainingTicksUnit < fadeUnit ? 0.5 : 1;
+                    const previousVisible = self.visible;
+                    self.visible = self.enabled = remainingTicksUnit > unit;
+                    if (self.visible && !previousVisible) {
+                        self.sparklesPerFrame = 0.5;
+                        self.coro(function* () {
+                            yield interp(self, "sparklesPerFrame").to(0).over(500);
+                        });
+                    }
+                });
         });
 
     if (playerObj.y < lvl.EnemyChill.y) {
