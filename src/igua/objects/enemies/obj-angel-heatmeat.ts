@@ -24,6 +24,7 @@ import { mxnEnemy } from "../../mixins/mxn-enemy";
 import { mxnEnemyDeathBurst } from "../../mixins/mxn-enemy-death-burst";
 import { mxnFacingPivot } from "../../mixins/mxn-facing-pivot";
 import { mxnMotion } from "../../mixins/mxn-motion";
+import { mxnMouthVoiceActed } from "../../mixins/mxn-mouth-voice-acted";
 import { mxnPhysics } from "../../mixins/mxn-physics";
 import { mxnRpgAttack } from "../../mixins/mxn-rpg-attack";
 import { mxnRpgStatusBodyPart } from "../../mixins/mxn-rpg-status-body-part";
@@ -207,13 +208,20 @@ export function objAngelHeatmeat(variantId: objAngelHeatmeat.VariantId) {
     const api = {
         isActive: false,
         playMessage(messageId: objAngelHeatmeat.MessageId) {
+            const sfx = messageSfxs[variantId][messageId];
+            const playResult = puppetObj.objPuppetHeatmeat.mouthObj.mxnVoiceActed.play(sfx);
+
             if (!puppetObj.objPuppetHeatmeat.mouthObj.destroyed) {
                 if (messageId === "Lament" || messageId === "OwMyBack") {
                     puppetObj.objPuppetHeatmeat.mouthObj.controls.frowning = true;
+                    puppetObj.coro(function* () {
+                        yield playResult;
+                        puppetObj.objPuppetHeatmeat.mouthObj.controls.frowning = false;
+                    });
                 }
             }
-            const sfx = messageSfxs[variantId][messageId];
-            return puppetObj.objPuppetHeatmeat.mouthObj.mxnVoiceActed.play(sfx);
+
+            return playResult;
         },
     };
 
@@ -566,22 +574,7 @@ function objFxWallImpact() {
 
 function objPuppetHeatmeat(theme: themes.Type) {
     const mouthObj = theme.createMouthObj()
-        .mixin(mxnVoiceActed)
-        .coro(function* (self) {
-            while (true) {
-                yield () => self.mxnVoiceActed.isPlaying;
-                const manipulateObj = container()
-                    .step(() => {
-                        const target = nlerp(0.1, 1, (Math.sin(scene.ticker.ticks / 3) + 1) / 2);
-                        self.controls.agapeUnit = approachLinear(self.controls.agapeUnit, target, 0.1);
-                    })
-                    .show(self);
-                yield () => !self.mxnVoiceActed.isPlaying;
-                manipulateObj.destroy();
-                yield interp(self.controls, "agapeUnit").to(0).over(150);
-                mouthObj.controls.frowning = false;
-            }
-        });
+        .mixin(mxnMouthVoiceActed);
 
     let armsRaisedUnit = 0;
     const armsObj = Sprite.from(txsArmsRaised[0]);

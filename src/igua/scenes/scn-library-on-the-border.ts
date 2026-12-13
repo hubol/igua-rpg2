@@ -205,6 +205,7 @@ function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
                 yield sleep(1000);
                 scene.camera.mode = "controlled";
                 yield interpvr(scene.camera).to(lvl.RepairCameraRegion).over(2000);
+                Jukebox.applyGainRamp(Mzk.RedBoots, 0, 3000);
                 const repairmanObjs = [
                     lvl.OhioHandymanMarker,
                     lvl.IndianaHandymanMarker,
@@ -228,6 +229,8 @@ function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
                 for (const obj of repairmanObjs) {
                     obj.objCharacterHardhat.isItemVisible = false;
                 }
+                Sfx.Cutscene.OminousWhirr.play();
+                yield sleep(2000);
                 yield* DramaQuests.complete(libraryRepairQuest);
                 yield* DramaScene.change(SceneChanger.create(Rpg.character.position));
             }
@@ -259,9 +262,17 @@ namespace Repair {
 
         export interface Gradual {
             kind: "gradual";
-            repairmanObjs: DisplayObject[];
+            repairmanObjs: objCharacterHardhat.Type[];
         }
     }
+
+    const moogSfxs = Object.values(Sfx.Character.Hardhat.Moog);
+
+    const voxSfxs = [
+        Sfx.Character.Hardhat.Vox.Lets,
+        Sfx.Character.Hardhat.Vox.Fix,
+        Sfx.Character.Hardhat.Vox.Library,
+    ];
 
     export function* coroApply(
         operations: Operation[],
@@ -269,16 +280,54 @@ namespace Repair {
     ): Coro.Type<void> {
         const isRepair = config.kind !== "immediate_inverse";
 
+        let mzkIndex = 0;
+        let voxIndex = 0;
+
         for (const { kind, objs } of operations) {
             for (const obj of objs) {
                 const wasVisible = obj.visible;
 
                 if (!obj.destroyed && config.kind === "gradual") {
                     const closestRepairmanObj = Search.findClosest(obj.getWorldPosition(), config.repairmanObjs)!;
-                    yield interpvr(closestRepairmanObj).to(obj.getWorldCenter().x, closestRepairmanObj.y).over(100);
+
+                    const step8 = mzkIndex % 8;
+                    if (step8 === 0) {
+                        Sfx.Character.Hardhat.Drum.Kick.rate(0.8, 1.1).play();
+                    }
+                    if (step8 === 2) {
+                        Sfx.Character.Hardhat.Drum.Stick.rate(0.8, 1.1).play();
+                    }
+                    if (step8 === 4) {
+                        Sfx.Character.Hardhat.Drum.Snare.rate(0.8, 1.1).play();
+                    }
+                    if (step8 === 6) {
+                        Sfx.Character.Hardhat.Drum.Stick.rate(0.8, 1.1).play();
+                    }
+
+                    if (step8 % 2 === 1 && Rng.float() > 0.8) {
+                        Sfx.Character.Hardhat.Drum.Stick.rate(0.5, 2).play();
+                    }
+
+                    if (step8 % 4 === 0 && Rng.float() > 0.3) {
+                        Rng.item(moogSfxs).rate(0.5, 1).play();
+                    }
+
+                    if (step8 % 3 === 0 && Rng.float() > 0.8) {
+                        Rng.item(moogSfxs).rate(0.25, 0.5).play();
+                    }
+
+                    if (mzkIndex % 8 === 0 && mzkIndex > 0 && voxIndex < 3) {
+                        const characterObj = config.repairmanObjs[voxIndex % config.repairmanObjs.length];
+                        characterObj.objCharacterHardhat.mouthObj
+                            .mxnVoiceActed
+                            .play(voxSfxs[voxIndex++ % voxSfxs.length].rate(0.95, 1.05));
+                    }
+
+                    yield interpvr(closestRepairmanObj).to(obj.getWorldCenter().x, closestRepairmanObj.y).over(125);
                     objFxHeart()
                         .at(obj.getWorldCenter())
                         .show();
+                    mzkIndex++;
                 }
 
                 if (kind === "destroy") {
@@ -291,10 +340,6 @@ namespace Repair {
                 }
                 else {
                     obj.visible = isRepair;
-                }
-
-                if (config.kind === "gradual") {
-                    yield sleepf(10);
                 }
             }
         }

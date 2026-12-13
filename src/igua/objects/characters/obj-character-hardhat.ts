@@ -6,6 +6,7 @@ import { container } from "../../../lib/pixi/container";
 import { ZIndex } from "../../core/scene/z-index";
 import { mxnDetectPlayer } from "../../mixins/mxn-detect-player";
 import { mxnFacingPivot } from "../../mixins/mxn-facing-pivot";
+import { mxnMouthVoiceActed } from "../../mixins/mxn-mouth-voice-acted";
 import { mxnPedometer } from "../../mixins/mxn-pedometer";
 import { mxnShadowFloor } from "../../mixins/mxn-shadow-floor";
 import { mxnSpeaker } from "../../mixins/mxn-speaker";
@@ -15,8 +16,17 @@ import { objAngelMouth } from "../enemies/obj-angel-mouth";
 const [txFeet, txTorso, txNoggin, txNose, txFaceDemo, txArm] = Tx.Characters.Hardhat.Layers.split({ width: 62 });
 
 export function objCharacterHardhat(name: string) {
+    const mouthObj = objAngelMouth({
+        txs: objAngelMouth.txs.rounded11weight2,
+        negativeSpaceTint: 0x000000,
+        teethCount: 1,
+        toothGapWidth: 1,
+    })
+        .mixin(mxnMouthVoiceActed);
+
     const api = {
         isItemVisible: false,
+        mouthObj,
     };
 
     let previousStepSfxAngle = 0;
@@ -62,12 +72,7 @@ export function objCharacterHardhat(name: string) {
                     }
                 }),
             container(
-                objAngelMouth({
-                    txs: objAngelMouth.txs.rounded11weight2,
-                    negativeSpaceTint: 0x000000,
-                    teethCount: 1,
-                    toothGapWidth: 1,
-                })
+                mouthObj
                     .at(36, 33),
                 objAngelEyes({
                     eyelidsTint: 0x2BAE8D,
@@ -98,4 +103,8 @@ export function objCharacterHardhat(name: string) {
         .mixin(mxnSpeaker, { name, tintPrimary: 0xFFD900, tintSecondary: 0x2BCE8D })
         .mixin(mxnDetectPlayer)
         .zIndexed(ZIndex.CharacterEntities);
+}
+
+export namespace objCharacterHardhat {
+    export type Type = ReturnType<typeof objCharacterHardhat>;
 }
