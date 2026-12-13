@@ -195,10 +195,10 @@ function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
 
     container()
         .coro(function* () {
-            if (false && state === "repaired") {
+            if (state === "repaired") {
                 yield* Repair.coroApply(repairOperations, { kind: "immediate" });
             }
-            else if (true || state === "repairing") {
+            else if (state === "repairing") {
                 yield* Repair.coroApply(repairOperations, { kind: "immediate_inverse" });
                 lvl.BouncerNpc0.destroy();
                 lvl.BouncerNpc1.destroy();

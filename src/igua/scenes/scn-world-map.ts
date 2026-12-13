@@ -76,42 +76,56 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
     const isOneHallCompleted = Rpg.quest("Ohio.HallOfDoors").everCompleted
         || Rpg.quest("Indiana.HallOfDoors").everCompleted;
     const libraryRepairQuest = Rpg.quest("LibraryOnTheBorder.Repaired");
+
+    lvl.RepairedLibraryGroup.visible = libraryRepairQuest.everCompleted;
+
     if (!isOneHallCompleted || libraryRepairQuest.everCompleted || libraryRepairQuest.flags.purchasedResources) {
         return;
     }
 
-    const characterObjs = [
-        objCharacterHardhat("Hardhat Joe")
-            .at(lvl.OhioHardhatJoeMarker),
-        objCharacterHardhat("Hardhat John")
-            .at(lvl.IndianaHardhatJoeMarker),
-    ];
+    interface Config {
+        obj: DisplayObject;
+        gateObj: DisplayObject;
+        resourceObj: DisplayObject;
+    }
 
-    characterObjs
-        .forEach(obj =>
+    const configs = [
+        {
+            obj: objCharacterHardhat("Hardhat Joe")
+                .at(lvl.OhioHardhatJoeMarker),
+            gateObj: lvl.LibraryOhioGate,
+            resourceObj: lvl.OhioJoeResourceMarker,
+        },
+        {
+            obj: objCharacterHardhat("Hardhat John")
+                .at(lvl.IndianaHardhatJoeMarker),
+            gateObj: lvl.LibraryIndianaGate,
+            resourceObj: lvl.IndianaJoeResourceMarker,
+        },
+    ] satisfies Array<Config>;
+
+    configs
+        .forEach(({ obj, gateObj, resourceObj }) =>
             obj
                 .mixin(mxnCutscene, function* () {
                     yield* show(
-                        "I'm taking over the library repair project.",
-                        "But I gotta be honest with ya, I'm totally clueless.",
-                        "Yep. No way around it. I don't have the takstein nor lumber we need to fix this up.",
-                        "And I can't ask the library for more valuables. That would be bad business.",
-                        "So I need a donation.",
+                        "My bro and I are taking over the library repair project.",
+                        "But I gotta be honest with ya, we're totally clueless.",
+                        "Yep. No way around it. We don't have the takstein nor lumber we need to fix this up.",
+                        "And we can't ask the library for more valuables. That would be bad business.",
+                        "So we need a donation.",
                     );
 
                     if (
                         yield* DramaWallet.askSpendValuables(
-                            "Can you help me finish this project? I need 500 valuables.",
+                            "Can you help us finish this project? We need 500 valuables.",
                             1, // TODO
                         )
                     ) {
                         libraryRepairQuest.flags.purchasedResources = true;
                         yield* show("Excellent!!! Let me go grab the materials.");
-                        const targetObj = obj === characterObjs[0]
-                            ? lvl.OhioJoeResourceMarker
-                            : lvl.IndianaJoeResourceMarker;
                         const position = vnew(obj);
-                        yield interpvr(obj).to(targetObj).over(3000);
+                        yield interpvr(obj).to(resourceObj).over(3000);
                         yield sleep(1000);
                         obj.play(Sfx.Cutscene.HardhatCollectItem, false);
                         yield sleep(4000);
@@ -120,10 +134,9 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
                         yield* ask("Ta-da!!!!", "Where did you get those?");
                         yield* show(
                             "Sorry, not at liberty to discuss this.",
-                            "I'm ready to work my magic!!",
+                            "Let's do this thing, bro!!!!",
                         );
-                        // TODO pick one
-                        yield* DramaScene.change(lvl.LibraryOhioGate.objWorldMapGate.sceneChanger);
+                        yield* DramaScene.change(gateObj.objWorldMapGate.sceneChanger);
                     }
                     else {
                         yield* show("Okay... Awkward...");
