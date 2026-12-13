@@ -16,13 +16,13 @@ import { DataPocketItem } from "../data/data-pocket-item";
 import { DramaInventory } from "../drama/drama-inventory";
 import { DramaQuests } from "../drama/drama-quests";
 import { dramaQuizComputerScience } from "../drama/drama-quiz-computer-science";
+import { DramaScene } from "../drama/drama-scene";
 import { DramaWallet } from "../drama/drama-wallet";
 import { ask, show } from "../drama/show";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
 import { mxnCharacterCricket } from "../mixins/mxn-character-cricket";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnIguanaShopkeeper } from "../mixins/mxn-iguana-shopkeeper";
-import { mxnShadowFloor } from "../mixins/mxn-shadow-floor";
 import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { mxnSpeaker } from "../mixins/mxn-speaker";
 import { objFallenBot } from "../objects/characters/obj-character-fallen-bot";
@@ -76,7 +76,7 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
     const isOneHallCompleted = Rpg.quest("Ohio.HallOfDoors").everCompleted
         || Rpg.quest("Indiana.HallOfDoors").everCompleted;
     const libraryRepairQuest = Rpg.quest("LibraryOnTheBorder.Repaired");
-    if (!isOneHallCompleted || libraryRepairQuest.everCompleted) {
+    if (!isOneHallCompleted || libraryRepairQuest.everCompleted || libraryRepairQuest.flags.purchasedResources) {
         return;
     }
 
@@ -105,6 +105,7 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
                             1, // TODO
                         )
                     ) {
+                        libraryRepairQuest.flags.purchasedResources = true;
                         yield* show("Excellent!!! Let me go grab the materials.");
                         const targetObj = obj === characterObjs[0]
                             ? lvl.OhioJoeResourceMarker
@@ -117,7 +118,12 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
                         obj.objCharacterHardhat.isItemVisible = true;
                         yield interpvr(obj).to(position).over(3000);
                         yield* ask("Ta-da!!!!", "Where did you get those?");
-                        yield* show("Sorry, not at liberty to discuss this.");
+                        yield* show(
+                            "Sorry, not at liberty to discuss this.",
+                            "I'm ready to work my magic!!",
+                        );
+                        // TODO pick one
+                        yield* DramaScene.change(lvl.LibraryOhioGate.objWorldMapGate.sceneChanger);
                     }
                     else {
                         yield* show("Okay... Awkward...");

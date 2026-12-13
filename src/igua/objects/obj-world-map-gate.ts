@@ -13,12 +13,15 @@ import { objFxAsterisk16Px } from "./effects/obj-fx-asterisk-16px";
 import { playerObj } from "./obj-player";
 
 export function objWorldMapGate(ogmo: OgmoEntities.GateMap) {
-    const sceneChanger = SceneChanger.create(ogmo.values);
+    const api = {
+        sceneChanger: SceneChanger.create(ogmo.values),
+    };
 
     return Sprite.from(Tx.WorldMap.Gate)
+        .merge({ objWorldMapGate: api })
         .anchored(0.5, 0.5)
         .mixin(mxnInteract, () => {
-            sceneChanger.changeScene();
+            api.sceneChanger.changeScene();
         })
         .coro(function* (self) {
             if (Math.abs(45 - Math.abs(self.angle % 90)) < 1) {

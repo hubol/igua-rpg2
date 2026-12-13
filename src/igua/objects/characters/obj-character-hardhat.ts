@@ -31,14 +31,15 @@ export function objCharacterHardhat(name: string) {
                     self.angle = 0;
                 }
                 else {
-                    self.angle = 15 * Math.sin(Math.ceil(self.mxnPedometer.value / 20));
+                    self.angle = 15 * Math.sin(Math.ceil(self.mxnPedometer.value / 10));
                 }
 
                 if (
-                    Math.abs(self.angle - previousStepSfxAngle) > 10
+                    Math.abs(self.angle - previousStepSfxAngle) > 13
                     && Math.sign(self.angle) !== Math.sign(previousStepSfxAngle)
                 ) {
-                    self.play(Sfx.Character.HardhatStep.rate(0.8, 1.2));
+                    self.play(Sfx.Character.HardhatStep.rate(0.5, 1.2));
+                    previousStepSfxAngle = self.angle;
                 }
             }),
         Sprite.from(txTorso)

@@ -1,21 +1,26 @@
-import { Sprite, Texture } from "pixi.js";
-import { Lvl } from "../../assets/generated/levels/generated-level-data";
+import { DisplayObject, Sprite, Texture } from "pixi.js";
+import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { blendColor } from "../../lib/color/blend-color";
-import { sleep } from "../../lib/game-engine/routines/sleep";
+import { Coro } from "../../lib/game-engine/routines/coro";
+import { interpvr } from "../../lib/game-engine/routines/interp";
+import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { Integer, RgbInt } from "../../lib/math/number-alias-types";
 import { PseudoRng, Rng } from "../../lib/math/rng";
+import { container } from "../../lib/pixi/container";
 import { Null } from "../../lib/types/null";
 import { Jukebox } from "../core/igua-audio";
 import { DataLibraryBook } from "../data/data-library-book";
+import { DramaQuests } from "../drama/drama-quests";
 import { ask, show } from "../drama/show";
 import { Cutscene, scene } from "../globals";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { mxnSparkling } from "../mixins/mxn-sparkling";
 import { mxnSpeaker } from "../mixins/mxn-speaker";
+import { objCharacterHardhat } from "../objects/characters/obj-character-hardhat";
 import { playerObj } from "../objects/obj-player";
 import { Rpg } from "../rpg/rpg";
 
@@ -84,6 +89,8 @@ export function scnLibraryOnTheBorder() {
             }
         });
 
+    const repairState = enrichRepairs(lvl);
+
     librarianNpc
         .mixin(mxnCutscene, function* () {
             yield* show(
@@ -117,9 +124,14 @@ export function scnLibraryOnTheBorder() {
             if (result === 0) {
                 yield* show(
                     "This is the library between Indiana and Ohio.",
-                    "Right now there is a leak on the roof and we are attempting to make repairs.",
-                    "Please leave the guys up there alone. It is not an easy job.",
                 );
+
+                if (repairState !== "repaired") {
+                    yield* show(
+                        "Right now there is a leak on the roof and we are attempting to make repairs.",
+                        "Please leave the guys up there alone. It is not an easy job.",
+                    );
+                }
             }
 
             for (const response of responses) {
@@ -135,6 +147,130 @@ export function scnLibraryOnTheBorder() {
                 }
             }
         });
+}
+
+function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
+    const libraryRepairQuest = Rpg.quest("LibraryOnTheBorder.Repaired");
+    type State = "not_repaired" | "repairing" | "repaired";
+
+    let state: State = "not_repaired";
+
+    if (libraryRepairQuest.everCompleted) {
+        state = "repaired";
+    }
+    else if (libraryRepairQuest.flags.purchasedResources) {
+        state = "repairing";
+    }
+
+    const repairOperations: Repair.Operation[] = [
+        {
+            kind: "destroy",
+            objs: [
+                lvl.BouncerNpc0,
+                lvl.BouncerNpc1,
+                lvl.PuddleUpper,
+                lvl.WaterDripSource,
+                lvl.WaterDripSource_1,
+                lvl.WaterDripSource_2,
+                lvl.Puddle,
+            ],
+        },
+        {
+            kind: "make_visible",
+            objs: lvl.BuildingRepairsGroup.children,
+        },
+        {
+            kind: "destroy",
+            objs: [
+                lvl.InvisibleBlock,
+                lvl.ColumnBlock,
+                lvl.EnemyBrick,
+            ],
+        },
+    ];
+
+    container()
+        .coro(function* () {
+            let mode: Repair.Mode = "immediate_inverse";
+            if (state === "repaired") {
+                mode = "immediate";
+            }
+            else if (state === "repairing") {
+                yield* Repair.coroApply(repairOperations, "immediate_inverse");
+                lvl.BouncerNpc0.destroy();
+                lvl.BouncerNpc1.destroy();
+                yield sleep(1000);
+                scene.camera.mode = "controlled";
+                yield interpvr(scene.camera).to(lvl.RepairCameraRegion).over(2000);
+                const handymanObjs = [
+                    lvl.OhioHandymanMarker,
+                    lvl.IndianaHandymanMarker,
+                ]
+                    .map(pos =>
+                        objCharacterHardhat("Hardhat Joe")
+                            .coro(function* (self) {
+                                self.objCharacterHardhat.isItemVisible = true;
+                            })
+                            .at(pos)
+                            .show()
+                    );
+
+                lvl.InvisibleBlock.destroy();
+
+                yield* Coro.all([
+                    interpvr(handymanObjs[0]).to(lvl.OhioHandymanEndMarker).over(3000),
+                    interpvr(handymanObjs[1]).to(lvl.IndianaHandymanEndMarker).over(3000),
+                ]);
+                mode = "gradual";
+            }
+
+            yield* Repair.coroApply(repairOperations, mode);
+            scene.camera.mode = "follow_player";
+            if (state === "repairing") {
+                yield* DramaQuests.complete(libraryRepairQuest);
+            }
+        })
+        .show();
+
+    return state;
+}
+
+namespace Repair {
+    export interface Operation {
+        kind: "destroy" | "make_visible";
+        objs: DisplayObject[];
+    }
+
+    export type Mode = "immediate" | "immediate_inverse" | "gradual";
+
+    export function* coroApply(
+        operations: Operation[],
+        mode: Mode,
+    ): Coro.Type<void> {
+        const isRepair = mode !== "immediate_inverse";
+
+        for (const { kind, objs } of operations) {
+            for (const obj of objs) {
+                const wasVisible = obj.visible;
+
+                if (kind === "destroy") {
+                    if (isRepair && !obj.destroyed) {
+                        obj.destroy();
+                    }
+                    if (!wasVisible) {
+                        continue;
+                    }
+                }
+                else {
+                    obj.visible = isRepair;
+                }
+
+                if (mode === "gradual") {
+                    yield sleepf(10);
+                }
+            }
+        }
+    }
 }
 
 const bookTints = new Map<Texture, [RgbInt, RgbInt]>([

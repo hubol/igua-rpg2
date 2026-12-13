@@ -506,7 +506,9 @@ export namespace DataQuest {
                 },
             },
             "LibraryOnTheBorder.Repaired": {
-                flags: null,
+                flags: {
+                    purchasedResources: false,
+                },
                 items: null,
                 reward: {
                     kind: "nothing",

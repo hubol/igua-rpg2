@@ -441,7 +441,7 @@
           "rotation": 0,
           "uid": 178750890084021,
           "tint": "#ffffff",
-          "values": {"sceneName": "scnLibraryOnTheBorder", "checkpointName": "fromIndiana", "name": "", "depth": 0, "visible": true}
+          "values": {"sceneName": "scnLibraryOnTheBorder", "checkpointName": "fromIndiana", "name": "LibraryIndianaGate", "depth": 0, "visible": true}
         },
         {
           "name": "GateMap",
@@ -454,7 +454,7 @@
           "rotation": 180,
           "uid": 178750890084022,
           "tint": "#ffffff",
-          "values": {"sceneName": "scnLibraryOnTheBorder", "checkpointName": "fromOhio", "name": "", "depth": 0, "visible": true}
+          "values": {"sceneName": "scnLibraryOnTheBorder", "checkpointName": "fromOhio", "name": "LibraryOhioGate", "depth": 0, "visible": true}
         },
         {
           "name": "GateMap",

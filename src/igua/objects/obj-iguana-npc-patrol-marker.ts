@@ -28,6 +28,12 @@ export function objIguanaNpcPatrolMarker(entity: OgmoEntities.IguanaNpcPatrolMar
 
             iguanaNpcObj.walkingTopSpeed = entity.values.speed;
 
+            self.step(() => {
+                if (iguanaNpcObj.destroyed) {
+                    self.destroy();
+                }
+            });
+
             while (true) {
                 yield () => !isIguanaSpeaking();
 

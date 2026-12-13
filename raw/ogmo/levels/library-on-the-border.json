@@ -44,6 +44,50 @@
             {"x": 656, "y": 80}
           ],
           "values": {"speed": 1.3, "delayMin": 333, "delayMax": 3000, "name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 2,
+          "_eid": "73148747",
+          "x": 352,
+          "y": 80,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#00ff00",
+          "values": {"name": "IndianaHandymanMarker", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 3,
+          "_eid": "73148747",
+          "x": 960,
+          "y": 240,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#00ff00",
+          "values": {"name": "OhioHandymanMarker", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 4,
+          "_eid": "73148747",
+          "x": 712,
+          "y": 80,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#00ff00",
+          "values": {"name": "IndianaHandymanEndMarker", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 5,
+          "_eid": "73148747",
+          "x": 728,
+          "y": 240,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#00ff00",
+          "values": {"name": "OhioHandymanEndMarker", "depth": 0}
         }
       ]
     },
@@ -93,6 +137,19 @@
           "originY": 0,
           "flippedX": false,
           "values": {"sceneName": "scnWorldMap", "checkpointName": "fromLibraryOhio", "name": "", "depth": 0}
+        },
+        {
+          "name": "Region",
+          "id": 3,
+          "_eid": "11908607",
+          "x": 408,
+          "y": 0,
+          "width": 500,
+          "height": 280,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#858585",
+          "values": {"name": "RepairCameraRegion", "depth": 0}
         }
       ]
     },
@@ -140,7 +197,7 @@
           "originX": 0,
           "originY": 1,
           "tint": "#68a8d0",
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "PuddleUpper", "depth": 0}
         }
       ]
     },
@@ -243,7 +300,411 @@
       "gridCellHeight": 8,
       "gridCellsX": 152,
       "gridCellsY": 39,
-      "decals": [],
+      "decals": [
+        {
+          "x": 686,
+          "y": 104,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 640,
+          "y": 91,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#ac84c4",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 654,
+          "y": 88,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#ac84c4",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 672,
+          "y": 79,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#ac84c4",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 664,
+          "y": 86,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#ac84c4",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 676,
+          "y": 88,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#ac84c4",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 656,
+          "y": 79,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#ac84c4",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 632,
+          "y": 106,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 640,
+          "y": 104,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 648,
+          "y": 105,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 656,
+          "y": 104,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 672,
+          "y": 111,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 672,
+          "y": 104,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 632,
+          "y": 105,
+          "scaleX": 0.125,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 624,
+          "y": 224,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 640,
+          "y": 216,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 640,
+          "y": 224,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 656,
+          "y": 216,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 656,
+          "y": 224,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 672,
+          "y": 216,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 689,
+          "y": 225,
+          "scaleX": 0.5,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 672,
+          "y": 225,
+          "scaleX": 0.625,
+          "scaleY": 0.5,
+          "rotation": 0,
+          "tint": "#d3b3e6",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 696,
+          "y": 86,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 680,
+          "y": 86,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 692,
+          "y": 100,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 664,
+          "y": 86,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 676,
+          "y": 100,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 648,
+          "y": 86,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 660,
+          "y": 100,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 632,
+          "y": 86,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        },
+        {
+          "x": 644,
+          "y": 100,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "town/roof/takstein single.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "BuildingRepairsGroup"
+        }
+      ],
       "folder": "../textures"
     },
     {
@@ -267,7 +728,7 @@
           "originX": 0,
           "originY": 0,
           "uid": 178708257247000,
-          "values": {"variant": "level1", "name": "", "depth": 0}
+          "values": {"variant": "level1", "name": "EnemyBrick", "depth": 0}
         },
         {
           "name": "WaterDripSource",
@@ -2112,7 +2573,7 @@
           "originX": 0,
           "originY": 0,
           "tint": "#ac84c4",
-          "values": {"name": "", "depth": 0, "visible": true}
+          "values": {"name": "ColumnBlock", "depth": 0, "visible": true}
         },
         {
           "name": "Block",
@@ -2125,7 +2586,7 @@
           "originX": 0,
           "originY": 0,
           "tint": "#ff0000",
-          "values": {"name": "", "depth": 0, "visible": false}
+          "values": {"name": "InvisibleBlock", "depth": 0, "visible": false}
         },
         {
           "name": "Block",
@@ -2263,6 +2724,19 @@
           "y": 213,
           "width": 229,
           "values": {"name": "", "visible": false, "depth": 0}
+        },
+        {
+          "name": "Block",
+          "id": 23,
+          "_eid": "93117141",
+          "x": -56,
+          "y": -192,
+          "width": 1304,
+          "height": 176,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#ac84c4",
+          "values": {"name": "", "depth": 0, "visible": true}
         }
       ]
     },
