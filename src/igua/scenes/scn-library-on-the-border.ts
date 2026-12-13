@@ -6,7 +6,7 @@ import { Tx } from "../../assets/textures";
 import { blendColor } from "../../lib/color/blend-color";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { interpvr } from "../../lib/game-engine/routines/interp";
-import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
+import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Integer, RgbInt } from "../../lib/math/number-alias-types";
 import { PseudoRng, Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
@@ -42,19 +42,35 @@ export function scnLibraryOnTheBorder() {
 
     const playerCameFromIndiana = playerObj.x < scene.level.width / 2;
     const patrollerNpc = playerCameFromIndiana ? lvl.BouncerNpc0 : lvl.BouncerNpc1;
-    const librarianNpc = playerCameFromIndiana ? lvl.IndianaLibrarianNpc : lvl.OhioLibrarianNpc;
-    const bookObjs = (playerCameFromIndiana ? lvl.SpecialBookIndianaGroup : lvl.SpecialBookOhioGroup)
-        .children
-        .map(obj => obj.mixin(mxnLibraryBook));
 
-    function* dramaHighlightBooksOnSubject(subject: DataLibraryBook.SubjectId) {
-        for (const book of bookObjs) {
+    interface LibrarianConfig {
+        npcObj: DisplayObject;
+        bookObjs: mxnLibraryBook.Type[];
+    }
+
+    const librarianConfigs = [
+        {
+            npcObj: lvl.IndianaLibrarianNpc,
+            bookObjs: lvl.SpecialBookIndianaGroup
+                .children
+                .map(obj => obj.mixin(mxnLibraryBook)),
+        },
+        {
+            npcObj: lvl.OhioLibrarianNpc,
+            bookObjs: lvl.SpecialBookOhioGroup
+                .children
+                .map(obj => obj.mixin(mxnLibraryBook)),
+        },
+    ] satisfies Array<LibrarianConfig>;
+
+    function* dramaHighlightBooksOnSubject(config: LibrarianConfig, subject: DataLibraryBook.SubjectId) {
+        for (const book of config.bookObjs) {
             book.mxnLibraryBook.clear();
         }
 
         const catalog = DataLibraryBook.catalogs[subject];
         prng.seed = catalog.locationSeed;
-        const shuffledBookObjs = prng.shuffle([...bookObjs]);
+        const shuffledBookObjs = prng.shuffle([...config.bookObjs]);
         const baseSfxRate = prng.float(0.5, 1);
 
         for (let i = 0; i < Math.min(shuffledBookObjs.length, catalog.books.length); i++) {
@@ -95,62 +111,64 @@ export function scnLibraryOnTheBorder() {
 
     const repairState = enrichRepairs(lvl);
 
-    librarianNpc
-        .mixin(mxnCutscene, function* () {
-            yield* show(
-                "Welcome to the library on the border!",
-                "Please have a look around.",
-            );
-
-            const result = yield* ask(
-                "Is there anything I can help you with?",
-                "What is going on here?",
-                "I want to learn about fighting",
-                "I want to learn about my spirit",
-                // TODO referred to by wizard, unimplemented
-                // "I want to learn about spells",
-                // TODO these are unimplemented
-                // "I want to learn about angels",
-                // "I want to learn about shoes",
-            );
-
-            interface BookSubjectResponse {
-                result: Integer;
-                interestedInText: string;
-                bookSubjectId: DataLibraryBook.SubjectId;
-            }
-
-            const responses = new Array<BookSubjectResponse>(
-                { result: 1, interestedInText: "combat", bookSubjectId: "combat" },
-                { result: 2, interestedInText: "your spirit", bookSubjectId: "spirit" },
-            );
-
-            if (result === 0) {
+    for (const config of librarianConfigs) {
+        config.npcObj
+            .mixin(mxnCutscene, function* () {
                 yield* show(
-                    "This is the library between Indiana and Ohio.",
+                    "Welcome to the library on the border!",
+                    "Please have a look around.",
                 );
 
-                if (repairState !== "repaired") {
-                    yield* show(
-                        "Right now there is a leak on the roof and we are attempting to make repairs.",
-                        "Please leave the guys up there alone. It is not an easy job.",
-                    );
-                }
-            }
+                const result = yield* ask(
+                    "Is there anything I can help you with?",
+                    "What is going on here?",
+                    "I want to learn about fighting",
+                    "I want to learn about my spirit",
+                    // TODO referred to by wizard, unimplemented
+                    // "I want to learn about spells",
+                    // TODO these are unimplemented
+                    // "I want to learn about angels",
+                    // "I want to learn about shoes",
+                );
 
-            for (const response of responses) {
-                if (result === response.result) {
-                    yield* show(
-                        `OK, give me one moment and I will highlight the books you should check out if you are interested in ${response.interestedInText}.`,
-                    );
-                    librarianNpc.auto.facing = -librarianNpc.facing;
-                    yield sleep(1000);
-                    yield* dramaHighlightBooksOnSubject(response.bookSubjectId);
-                    librarianNpc.auto.facing = -librarianNpc.facing;
-                    yield* show("OK, that should be all of them. Enjoy!");
+                interface BookSubjectResponse {
+                    result: Integer;
+                    interestedInText: string;
+                    bookSubjectId: DataLibraryBook.SubjectId;
                 }
-            }
-        });
+
+                const responses = new Array<BookSubjectResponse>(
+                    { result: 1, interestedInText: "combat", bookSubjectId: "combat" },
+                    { result: 2, interestedInText: "your spirit", bookSubjectId: "spirit" },
+                );
+
+                if (result === 0) {
+                    yield* show(
+                        "This is the library between Indiana and Ohio.",
+                    );
+
+                    if (repairState !== "repaired") {
+                        yield* show(
+                            "Right now there is a leak on the roof and we are attempting to make repairs.",
+                            "Please leave the guys up there alone. It is not an easy job.",
+                        );
+                    }
+                }
+
+                for (const response of responses) {
+                    if (result === response.result) {
+                        yield* show(
+                            `OK, give me one moment and I will highlight the books you should check out if you are interested in ${response.interestedInText}.`,
+                        );
+                        config.npcObj.auto.facing = -config.npcObj.facing;
+                        yield sleep(1000);
+                        yield* dramaHighlightBooksOnSubject(config, response.bookSubjectId);
+                        config.npcObj.auto.facing = -config.npcObj.facing;
+                        yield* show("OK, that should be all of them. Enjoy!");
+                    }
+                }
+            });
+    }
 }
 
 function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
@@ -394,4 +412,8 @@ function mxnLibraryBook(obj: Sprite) {
             self.sparklesTint = Rng.bool() ? sparkleTint : 0xffffff;
             self.sparklesPerFrame = self.interact.enabled ? 0.075 : 0;
         });
+}
+
+namespace mxnLibraryBook {
+    export type Type = ReturnType<typeof mxnLibraryBook>;
 }
