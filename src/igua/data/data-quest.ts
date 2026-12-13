@@ -505,6 +505,14 @@ export namespace DataQuest {
                     ],
                 },
             },
+            "LibraryOnTheBorder.Repaired": {
+                flags: null,
+                items: null,
+                reward: {
+                    kind: "nothing",
+                    countCompletions: "once",
+                },
+            },
             __Fallback__: {
                 items: null,
                 flags: null,

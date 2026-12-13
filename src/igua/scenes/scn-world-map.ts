@@ -4,9 +4,10 @@ import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data
 import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
-import { interpv } from "../../lib/game-engine/routines/interp";
+import { interpv, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
+import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { txt } from "../../lib/pixi/txt";
 import { Jukebox } from "../core/igua-audio";
@@ -21,9 +22,11 @@ import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
 import { mxnCharacterCricket } from "../mixins/mxn-character-cricket";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnIguanaShopkeeper } from "../mixins/mxn-iguana-shopkeeper";
+import { mxnShadowFloor } from "../mixins/mxn-shadow-floor";
 import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { mxnSpeaker } from "../mixins/mxn-speaker";
 import { objFallenBot } from "../objects/characters/obj-character-fallen-bot";
+import { objCharacterHardhat } from "../objects/characters/obj-character-hardhat";
 import { objCharacterMrIndiana } from "../objects/characters/obj-character-mr-indiana";
 import { objCharacterNutcase } from "../objects/characters/obj-character-nutcase";
 import { objEsotericHotDogCondimentDispenser } from "../objects/esoteric/obj-esoteric-hot-dog-condiment-dispenser";
@@ -66,6 +69,62 @@ export function scnWorldMap() {
     maybePanicUpdatePlayerPosition(lvl);
     enrichStrengthShopkeeperNpcs(lvl);
     enrichCrickets(lvl);
+    enrichHardhatJoes(lvl);
+}
+
+function enrichHardhatJoes(lvl: LvlType.WorldMap) {
+    const isOneHallCompleted = Rpg.quest("Ohio.HallOfDoors").everCompleted
+        || Rpg.quest("Indiana.HallOfDoors").everCompleted;
+    const libraryRepairQuest = Rpg.quest("LibraryOnTheBorder.Repaired");
+    if (!isOneHallCompleted || libraryRepairQuest.everCompleted) {
+        return;
+    }
+
+    const characterObjs = [
+        objCharacterHardhat("Hardhat Joe")
+            .at(lvl.OhioHardhatJoeMarker),
+        objCharacterHardhat("Hardhat John")
+            .at(lvl.IndianaHardhatJoeMarker),
+    ];
+
+    characterObjs
+        .forEach(obj =>
+            obj
+                .mixin(mxnCutscene, function* () {
+                    yield* show(
+                        "I'm taking over the library repair project.",
+                        "But I gotta be honest with ya, I'm totally clueless.",
+                        "Yep. No way around it. I don't have the takstein nor lumber we need to fix this up.",
+                        "And I can't ask the library for more valuables. That would be bad business.",
+                        "So I need a donation.",
+                    );
+
+                    if (
+                        yield* DramaWallet.askSpendValuables(
+                            "Can you help me finish this project? I need 500 valuables.",
+                            1, // TODO
+                        )
+                    ) {
+                        yield* show("Excellent!!! Let me go grab the materials.");
+                        const targetObj = obj === characterObjs[0]
+                            ? lvl.OhioJoeResourceMarker
+                            : lvl.IndianaJoeResourceMarker;
+                        const position = vnew(obj);
+                        yield interpvr(obj).to(targetObj).over(3000);
+                        yield sleep(1000);
+                        obj.play(Sfx.Cutscene.HardhatCollectItem, false);
+                        yield sleep(4000);
+                        obj.objCharacterHardhat.isItemVisible = true;
+                        yield interpvr(obj).to(position).over(3000);
+                        yield* ask("Ta-da!!!!", "Where did you get those?");
+                        yield* show("Sorry, not at liberty to discuss this.");
+                    }
+                    else {
+                        yield* show("Okay... Awkward...");
+                    }
+                })
+                .show()
+        );
 }
 
 function enrichCrickets(lvl: LvlType.WorldMap) {

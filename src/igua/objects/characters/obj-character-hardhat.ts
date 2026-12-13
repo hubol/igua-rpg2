@@ -1,10 +1,12 @@
 import { Sprite } from "pixi.js";
+import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
 import { ZIndex } from "../../core/scene/z-index";
 import { mxnDetectPlayer } from "../../mixins/mxn-detect-player";
 import { mxnFacingPivot } from "../../mixins/mxn-facing-pivot";
+import { mxnPedometer } from "../../mixins/mxn-pedometer";
 import { mxnShadowFloor } from "../../mixins/mxn-shadow-floor";
 import { mxnSpeaker } from "../../mixins/mxn-speaker";
 import { objAngelEyes } from "../enemies/obj-angel-eyes";
@@ -13,12 +15,50 @@ import { objAngelMouth } from "../enemies/obj-angel-mouth";
 const [txFeet, txTorso, txNoggin, txNose, txFaceDemo, txArm] = Tx.Characters.Hardhat.Layers.split({ width: 62 });
 
 export function objCharacterHardhat(name: string) {
+    const api = {
+        isItemVisible: false,
+    };
+
+    let previousStepSfxAngle = 0;
+
     return container(
-        Sprite.from(txFeet),
+        Sprite.from(txFeet)
+            .pivoted(41, 53)
+            .at(41, 53)
+            .mixin(mxnPedometer)
+            .step(self => {
+                if (self.mxnPedometer.value === 0) {
+                    self.angle = 0;
+                }
+                else {
+                    self.angle = 15 * Math.sin(Math.ceil(self.mxnPedometer.value / 20));
+                }
+
+                if (
+                    Math.abs(self.angle - previousStepSfxAngle) > 10
+                    && Math.sign(self.angle) !== Math.sign(previousStepSfxAngle)
+                ) {
+                    self.play(Sfx.Character.HardhatStep.rate(0.8, 1.2));
+                }
+            }),
         Sprite.from(txTorso)
             .mixin(mxnFacingPivot, { left: -1, right: 1, down: 0, up: 0 }),
         container(
             Sprite.from(txNoggin),
+            container()
+                .coro(function* (self) {
+                    while (true) {
+                        yield () => api.isItemVisible;
+
+                        Sprite.from(Tx.Characters.Hardhat.Item)
+                            .at(15, -53)
+                            .show(self);
+
+                        yield () => !api.isItemVisible;
+
+                        self.removeAllChildren();
+                    }
+                }),
             container(
                 objAngelMouth({
                     txs: objAngelMouth.txs.rounded11weight2,
@@ -50,6 +90,7 @@ export function objCharacterHardhat(name: string) {
             .pivoted(30, 44)
             .at(30, 44),
     )
+        .merge({ objCharacterHardhat: api })
         .pivoted(40, 52)
         .mixin(mxnShadowFloor, { offset: vnew(0, 3) })
         .mixin(mxnSpeaker, { name, tintPrimary: 0xFFD900, tintSecondary: 0x2BCE8D })
