@@ -8,11 +8,13 @@ import { container } from "../../../lib/pixi/container";
 import { Null } from "../../../lib/types/null";
 import { ZIndex } from "../../core/scene/z-index";
 import statisticsJson from "../../dev/data/statistics.json";
+import { layers } from "../../globals";
 import { mxnHudModifiers } from "../../mixins/mxn-hud-modifiers";
 import { playerObj } from "../../objects/obj-player";
 import { StepOrder } from "../../objects/step-order";
 
 const oneMonthMilliseconds = 1000 * 60 * 60 * 24 * 30;
+const v = vnew();
 
 export function scnDevQuality() {
     Lvl.DevStatistics();
@@ -23,11 +25,33 @@ export function scnDevQuality() {
     let firstTime = Null<Integer>();
     let lastTime = -1;
 
-    objText.Large("Quality", { align: "center" })
+    container(
+        objText.Large("Quality", { align: "center" })
+            .anchored(0.5, 0),
+        new Graphics().lineStyle(1, 0xa0a0a0).moveTo(0, 18).lineTo(0, 280),
+    )
         .step(self => self.at(playerObj.x, 6), StepOrder.BeforeCamera)
-        .anchored(0.5, 0)
         .zIndexed(ZIndex.BackgroundEntities - 50)
         .show();
+
+    objText.Medium("")
+        .step(self => {
+            let text = "";
+            for (const key of Object.keys(currentValues).sort()) {
+                text += `${key}: ${currentValues[key]}\n`;
+            }
+            self.text = text;
+        })
+        .at(0, 16)
+        .show(layers.overlay.messages);
+
+    const currentValues: Record<string, Integer> = {};
+
+    obj.step(() => {
+        for (const key in currentValues) {
+            currentValues[key] = 0;
+        }
+    });
 
     for (const [dateString, sliceData] of Object.entries(statisticsJson)) {
         const time = new Date(dateString).getTime();
@@ -40,6 +64,11 @@ export function scnDevQuality() {
             lineGraphObjs[entityId] ??= objLineGraph(metadata[entityId].tint).show(obj);
             const y = -Math.round(entityCount * .8);
             lineGraphObjs[entityId].objLineGraph.addPoint(x, y);
+            obj.step(() => {
+                if (playerObj.x >= obj.localTransform.apply(v.at(x, y)).x) {
+                    currentValues[entityId] = entityCount;
+                }
+            });
         }
     }
 
