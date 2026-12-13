@@ -1,5 +1,6 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
+import { Sfx } from "../../assets/sounds";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Jukebox } from "../core/igua-audio";
 import { DramaCobbler } from "../drama/drama-cobbler";
@@ -11,7 +12,6 @@ import { Cutscene } from "../globals";
 import { mxnCharacterCricket } from "../mixins/mxn-character-cricket";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnIguanaShopkeeper } from "../mixins/mxn-iguana-shopkeeper";
-import { mxnSpeaker } from "../mixins/mxn-speaker";
 import { objFxHeart } from "../objects/effects/obj-fx-heart";
 import { playerObj } from "../objects/obj-player";
 import { Rpg } from "../rpg/rpg";
@@ -89,7 +89,7 @@ function enrichCricket(lvl: LvlType.OpenMarket) {
                     "He is just relaxing by the sea with his boyfriend.",
                     "He wanted me to tell you that he is happy.",
                 );
-                // TODO sfx
+                lvl.Cricket.play(Sfx.Cutscene.Pleased);
                 objFxHeart.objBurst(10, 10)
                     .at(lvl.Cricket)
                     .show();

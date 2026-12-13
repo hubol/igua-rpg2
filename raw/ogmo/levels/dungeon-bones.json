@@ -1200,6 +1200,16 @@
           "originY": 6,
           "uid": 179064759785620,
           "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "IntelligenceSign",
+          "id": 79,
+          "_eid": "61823517",
+          "x": 1808,
+          "y": 1008,
+          "originX": 0,
+          "originY": 26,
+          "values": {"title": "Staircase", "message": "Climb the stairs", "min": 2, "max": 0, "name": "", "depth": 0}
         }
       ]
     },
