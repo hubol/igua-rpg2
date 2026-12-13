@@ -653,17 +653,17 @@ export namespace DataShop {
                 stocks: [
                     {
                         product: { kind: "equipment", id: "MeleeOverheat", level: 1 },
-                        initialQuantity: 1,
+                        initialQuantity: 2,
                         price: { currency: "homunculus_bucks", initial: 1, deltaSold: 0 },
                     },
                     {
                         product: { kind: "equipment", id: "SpellFairy", level: 1 },
-                        initialQuantity: 1,
+                        initialQuantity: 2,
                         price: { currency: "homunculus_bucks", initial: 1, deltaSold: 0 },
                     },
                     {
                         product: { kind: "equipment", id: "SpellHotPineCone", level: 1 },
-                        initialQuantity: 1,
+                        initialQuantity: 2,
                         price: { currency: "homunculus_bucks", initial: 1, deltaSold: 0 },
                     },
                     {
@@ -686,7 +686,7 @@ export namespace DataShop {
                 stocks: [
                     {
                         product: { kind: "equipment", id: "DoubleJump", level: 1 },
-                        initialQuantity: 1,
+                        initialQuantity: 2,
                         price: { currency: "homunculus_bucks", initial: 1, deltaSold: 0 },
                     },
                     {
@@ -700,7 +700,7 @@ export namespace DataShop {
                 stocks: [
                     {
                         product: { kind: "equipment", id: "NightVision", level: 1 },
-                        initialQuantity: 1,
+                        initialQuantity: 2,
                         price: { currency: "homunculus_bucks", initial: 1, deltaSold: 0 },
                     },
                     {

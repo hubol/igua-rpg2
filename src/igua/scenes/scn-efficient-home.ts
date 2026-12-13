@@ -490,7 +490,7 @@ function enrichRoom6(lvl: LvlType.EfficientHome) {
             const result = yield* ask(
                 "I'm a nerd. Can I help in some way?",
                 "Wind energy?",
-                Rpg.inventory.pocket.has("EssenceWind", 1) ? "I have Wind Essence" : null,
+                Rpg.inventory.pocket.has("EssenceWind", 1) ? "I have Essence of the Skies" : null,
                 "Trade",
                 "Practice quiz",
                 "No, you can't",
@@ -512,7 +512,7 @@ function enrichRoom6(lvl: LvlType.EfficientHome) {
                 nerdCosm.addWindEssence(count);
 
                 if (nerdCosm.isTerminalEnabled) {
-                    yield* show("This wind essence will be put to good use!");
+                    yield* show("This essence will be put to good use!");
                 }
             }
             else if (result === 2) {

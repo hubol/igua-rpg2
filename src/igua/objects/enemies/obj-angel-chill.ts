@@ -136,6 +136,16 @@ const ranks = {
             ],
         },
     }),
+    level1: RpgEnemyRank.create({
+        status: {
+            healthMax: 999,
+        },
+        loot: {
+            tier0: [
+                { kind: "valuables", min: 150, max: 255, deltaPride: -10 },
+            ],
+        },
+    }),
 };
 
 type Feature = "shield" | "cry" | "vortex" | "evil_spirit" | "surround_poison";
@@ -149,7 +159,7 @@ const variants = {
         features: new Set<Feature>(["shield", "evil_spirit", "surround_poison"]),
     },
     level1: {
-        rank: ranks.level0,
+        rank: ranks.level1,
         theme: themes.elderGay,
         features: new Set<Feature>(["cry", "vortex", "evil_spirit"]),
     },

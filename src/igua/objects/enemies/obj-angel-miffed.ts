@@ -245,7 +245,8 @@ const ranks = {
                 { kind: "equipment", id: "FactionDefenseMiner", weight: 10 },
                 { kind: "flop", count: 2, min: 15, max: 19, weight: 5 },
                 { kind: "valuables", deltaPride: -1, max: 25, min: 1, weight: 4 },
-                { kind: "nothing", weight: 35 },
+                { kind: "equipment", id: "FunCharm", weight: 1 },
+                { kind: "nothing", weight: 34 },
             ],
         },
         status: {
@@ -269,7 +270,8 @@ const ranks = {
                 { kind: "key_item", id: "UninflatedBallon", count: 5, weight: 30 },
                 { kind: "key_item", id: "UninflatedBallon", count: 8, weight: 5 },
                 { kind: "flop", count: 2, min: 20, max: 24, weight: 15 },
-                { kind: "nothing", weight: 40 },
+                { kind: "equipment", id: "FunCharm", weight: 3 },
+                { kind: "nothing", weight: 37 },
             ],
         },
         status: {
@@ -295,9 +297,9 @@ const ranks = {
                 { kind: "equipment", id: "NailFile", weight: 5 },
             ],
             tier1: [
-                // TODO
                 { kind: "valuables", deltaPride: -5, max: 70, min: 15, weight: 50 },
-                { kind: "nothing", weight: 50 },
+                { kind: "equipment", id: "FunCharm", weight: 3 },
+                { kind: "nothing", weight: 47 },
             ],
         },
         status: {
@@ -356,7 +358,8 @@ const ranks = {
             ],
             tier1: [
                 { kind: "valuables", max: 66, min: 33, deltaPride: -11, weight: 50 },
-                { kind: "nothing", weight: 50 },
+                { kind: "equipment", id: "FunCharm", weight: 20 },
+                { kind: "nothing", weight: 30 },
             ],
         },
         status: {

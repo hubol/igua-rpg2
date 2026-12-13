@@ -107,13 +107,14 @@ export namespace DataQuest {
                 reward: {
                     kind: "in_order",
                     drops: [
-                        { kind: "equipment", id: "StrengthUp", level: 1 },
-                        { kind: "equipment", id: "DefensePhysicalAndPerfectBonus", level: 2 },
-                        { kind: "potion", id: "AttributeStrengthUp" },
+                        [
+                            { kind: "equipment", id: "DoubleJump", level: 1 },
+                            { kind: "equipment", id: "StrengthUp", level: 1 },
+                        ],
                     ],
                     extend: {
                         kind: "repeat",
-                        drop: { kind: "potion", id: "RestoreHealth", count: 2 },
+                        drop: { kind: "currency", id: "valuables", count: 199 },
                     },
                 },
             },
@@ -381,7 +382,7 @@ export namespace DataQuest {
                 reward: {
                     kind: "single",
                     countCompletions: "once",
-                    drop: { kind: "currency", id: "homunculus_bucks", count: 1 },
+                    drop: { kind: "currency", id: "homunculus_bucks", count: 4 },
                 },
             },
             "DungeonBones.Researcher": {

@@ -59,7 +59,7 @@ function enrichEnemyHearts(lvl: LvlType.GreatTower) {
     lvl.EnemyHeartLeft.mixin(mxnEnemyHeart, { enemyObj: lvl.MiffedLeft, lvl });
     lvl.EnemyHeartRight.mixin(mxnEnemyHeart, { enemyObj: lvl.MiffedRight, lvl });
     lvl.EnemyHeartLarge
-        .mixin(mxnSpeaker, { name: "Heart of Wind", tintPrimary: 0x487723, tintSecondary: 0xD0E840 })
+        .mixin(mxnSpeaker, { name: "Heart of the Skies", tintPrimary: 0x487723, tintSecondary: 0xD0E840 })
         .coro(function* (self) {
             self.scaled(0.5, 0.5);
             yield holdf(() => lvl.EnemyHeartLeft.collides(lvl.EnemyHeartRight), 3);

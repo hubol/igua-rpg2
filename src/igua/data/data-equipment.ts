@@ -242,7 +242,6 @@ export namespace DataEquipment {
                     buffs: (model, bonus) => {
                         model.esoteric.lgbtFactor += 50 + bonus * 25;
                         model.attributes.strength -= 5 + bonus;
-                        model.esoteric.funHouseWinChance += Math.min(95, Math.pow(2, bonus));
 
                         if (bonus === 0) {
                             model.motion.jump.atMaxHealthMidairCount += 1;
@@ -331,7 +330,7 @@ export namespace DataEquipment {
 
                         return (model, bonus) => {
                             model.attributes.health += (healthValues[bonus] ?? healthValues.last)
-                                + Math.max(0, bonus - healthValues.length) * 2;
+                                + Math.max(0, bonus - healthValues.length + 1) * 2;
                             model.attributes.strength += strengthValues[bonus] ?? strengthValues.last;
                         };
                     })(),
@@ -359,9 +358,9 @@ export namespace DataEquipment {
 
                         return (model, bonus) => {
                             model.combat.melee.conditions.overheat.value += (values[bonus] ?? values.last)
-                                + Math.max(0, bonus - values.length) * 3;
+                                + Math.max(0, bonus - values.length + 1) * 3;
                             model.combat.melee.conditions.overheat.damage += (damages[bonus] ?? damages.last)
-                                + Math.max(0, bonus - damages.length) * 10;
+                                + Math.max(0, bonus - damages.length + 1) * 10;
                         };
                     })(),
                     flags: flags(),
@@ -528,7 +527,7 @@ export namespace DataEquipment {
 
                         return (model, bonus) => {
                             model.combat.melee.physicalToEmotionalFactor += (factors[bonus] ?? factors.last)
-                                + Math.max(0, (bonus + 1) - factors.length);
+                                + Math.max(0, bonus - factors.length + 1);
                         };
                     })(),
                     flags: flags(),
@@ -539,6 +538,15 @@ export namespace DataEquipment {
                     description: "Precious! Adds emotional attack power to iguana meows.",
                     buffs: (model, bonus) => {
                         model.combat.spells.esoteric.meowEmotionalAttack += 5 + bonus * 3;
+                    },
+                    flags: flags(),
+                },
+                FunCharm: {
+                    name: "Pleasant Charm",
+                    texture: Tx.Collectibles.Equipment.FlowerCharm,
+                    description: "Improves odds at the fun house. Whatever that means.",
+                    buffs: (model, bonus) => {
+                        model.esoteric.funHouseWinChance += Math.min(95, Math.pow(2, bonus));
                     },
                     flags: flags(),
                 },

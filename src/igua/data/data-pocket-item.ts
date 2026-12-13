@@ -18,7 +18,7 @@ export namespace DataPocketItem {
             Beet: { name: "Bittered Beet", texture: Tx.Collectibles.Pocket.Beet },
             EmoBallistaBolt: { name: "Emo Ballista Bolt", texture: Tx.Collectibles.Pocket.EmoBallistaBolt },
             EssenceForest: { name: "Essence of Forest (Pocket Ver.)", texture: Tx.Collectibles.Pocket.EssenceForest },
-            EssenceWind: { name: "Essence of Wind", texture: Tx.Collectibles.Pocket.EssenceWind },
+            EssenceWind: { name: "Essence of the Skies", texture: Tx.Collectibles.Pocket.EssenceWind },
             CactusFruitTypeA: { name: "Cactus Fruit (Type A)", texture: Tx.Collectibles.Pocket.CactusFruitA },
             CactusFruitTypeB: { name: "Cactus Fruit (Type B)", texture: Tx.Collectibles.Pocket.CactusFruitB },
             RobotHair: { name: "Robot Hair Clump Chakra", texture: Tx.Collectibles.Pocket.RobotHair },
