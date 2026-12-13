@@ -213,7 +213,7 @@ function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
                     .map(pos =>
                         objCharacterHardhat("Hardhat Joe")
                             .coro(function* (self) {
-                                self.objCharacterHardhat.isItemVisible = true;
+                                self.objCharacterHardhat.hasItemUnit = 1;
                             })
                             .at(pos)
                             .show()
@@ -227,7 +227,7 @@ function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
                 ]);
                 yield* Repair.coroApply(repairOperations, { kind: "gradual", repairmanObjs });
                 for (const obj of repairmanObjs) {
-                    obj.objCharacterHardhat.isItemVisible = false;
+                    obj.objCharacterHardhat.hasItemUnit = 0;
                 }
                 Sfx.Cutscene.OminousWhirr.play();
                 yield sleep(2000);
@@ -289,6 +289,7 @@ namespace Repair {
 
                 if (!obj.destroyed && config.kind === "gradual") {
                     const closestRepairmanObj = Search.findClosest(obj.getWorldPosition(), config.repairmanObjs)!;
+                    closestRepairmanObj.objCharacterHardhat.hasItemUnit *= 0.975;
 
                     const step8 = mzkIndex % 8;
                     if (step8 === 0) {

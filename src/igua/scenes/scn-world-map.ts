@@ -115,7 +115,7 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
                         yield sleep(1000);
                         obj.play(Sfx.Cutscene.HardhatCollectItem, false);
                         yield sleep(4000);
-                        obj.objCharacterHardhat.isItemVisible = true;
+                        obj.objCharacterHardhat.hasItemUnit = 1;
                         yield interpvr(obj).to(position).over(3000);
                         yield* ask("Ta-da!!!!", "Where did you get those?");
                         yield* show(

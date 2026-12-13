@@ -25,7 +25,7 @@ export function objCharacterHardhat(name: string) {
         .mixin(mxnMouthVoiceActed);
 
     const api = {
-        isItemVisible: false,
+        hasItemUnit: 0,
         mouthObj,
     };
 
@@ -60,13 +60,15 @@ export function objCharacterHardhat(name: string) {
             container()
                 .coro(function* (self) {
                     while (true) {
-                        yield () => api.isItemVisible;
+                        yield () => api.hasItemUnit > 0;
 
                         Sprite.from(Tx.Characters.Hardhat.Item)
-                            .at(15, -53)
+                            .pivoted(27, 62)
+                            .at(15 + 27, -53 + 62)
+                            .step(self => self.scale.set(api.hasItemUnit))
                             .show(self);
 
-                        yield () => !api.isItemVisible;
+                        yield () => api.hasItemUnit <= 0;
 
                         self.removeAllChildren();
                     }
