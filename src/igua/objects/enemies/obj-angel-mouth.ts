@@ -111,6 +111,7 @@ objAngelMouth.txs = {
     horizontal3: Tx.Enemy.Common.Mouths.Horizontal1px3.split({ width: 4 }),
     perturbed20: Tx.Enemy.Common.Mouths.Perturbed20.split({ width: 20 }),
     rounded11: Tx.Enemy.Common.Mouths.Rounded11.split({ width: 11 }),
+    rounded11weight2: Tx.Enemy.Common.Mouths.Rounded2px11.split({ width: 12 }),
     rounded14: Tx.Enemy.Common.Mouths.Rounded14.split({ width: 14 }),
     rounded14b: Tx.Enemy.Common.Mouths.Rounded14B.split({ width: 14 }),
     rounded16weight3: Tx.Enemy.Common.Mouths.Rounded16Weight3.split({ width: 16 }),
