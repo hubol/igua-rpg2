@@ -23,7 +23,7 @@ export namespace Search {
         return Instances(objRegion).filter(obj => obj.tint === tint);
     }
 
-    export function findClosest<TObj extends DisplayObject>(obj: DisplayObject, targetObjs: TObj[]): TObj | null {
+    export function findClosest<TObj extends DisplayObject>(obj: VectorSimple, targetObjs: TObj[]): TObj | null {
         let minimumDistance = Number.MAX_SAFE_INTEGER;
         let closestObj = Null<TObj>();
 

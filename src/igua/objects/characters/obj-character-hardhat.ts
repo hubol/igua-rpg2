@@ -35,8 +35,9 @@ export function objCharacterHardhat(name: string) {
                 }
 
                 if (
-                    Math.abs(self.angle - previousStepSfxAngle) > 13
-                    && Math.sign(self.angle) !== Math.sign(previousStepSfxAngle)
+                    (Math.abs(self.angle - previousStepSfxAngle) > 13
+                        && Math.sign(self.angle) !== Math.sign(previousStepSfxAngle))
+                    || (self.angle === 0 && Math.sign(previousStepSfxAngle) !== 0)
                 ) {
                     self.play(Sfx.Character.HardhatStep.rate(0.5, 1.2));
                     previousStepSfxAngle = self.angle;

@@ -14,6 +14,7 @@ import { Null } from "../../lib/types/null";
 import { Jukebox } from "../core/igua-audio";
 import { DataLibraryBook } from "../data/data-library-book";
 import { DramaQuests } from "../drama/drama-quests";
+import { DramaScene } from "../drama/drama-scene";
 import { ask, show } from "../drama/show";
 import { Cutscene, scene } from "../globals";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
@@ -21,8 +22,11 @@ import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { mxnSparkling } from "../mixins/mxn-sparkling";
 import { mxnSpeaker } from "../mixins/mxn-speaker";
 import { objCharacterHardhat } from "../objects/characters/obj-character-hardhat";
+import { objFxHeart } from "../objects/effects/obj-fx-heart";
 import { playerObj } from "../objects/obj-player";
 import { Rpg } from "../rpg/rpg";
+import { SceneChanger } from "../systems/scene-changer";
+import { Search } from "../utils/search";
 
 const prng = new PseudoRng();
 
@@ -191,18 +195,17 @@ function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
 
     container()
         .coro(function* () {
-            let mode: Repair.Mode = "immediate_inverse";
-            if (state === "repaired") {
-                mode = "immediate";
+            if (false && state === "repaired") {
+                yield* Repair.coroApply(repairOperations, { kind: "immediate" });
             }
-            else if (state === "repairing") {
-                yield* Repair.coroApply(repairOperations, "immediate_inverse");
+            else if (true || state === "repairing") {
+                yield* Repair.coroApply(repairOperations, { kind: "immediate_inverse" });
                 lvl.BouncerNpc0.destroy();
                 lvl.BouncerNpc1.destroy();
                 yield sleep(1000);
                 scene.camera.mode = "controlled";
                 yield interpvr(scene.camera).to(lvl.RepairCameraRegion).over(2000);
-                const handymanObjs = [
+                const repairmanObjs = [
                     lvl.OhioHandymanMarker,
                     lvl.IndianaHandymanMarker,
                 ]
@@ -218,16 +221,18 @@ function enrichRepairs(lvl: LvlType.LibraryOnTheBorder) {
                 lvl.InvisibleBlock.destroy();
 
                 yield* Coro.all([
-                    interpvr(handymanObjs[0]).to(lvl.OhioHandymanEndMarker).over(3000),
-                    interpvr(handymanObjs[1]).to(lvl.IndianaHandymanEndMarker).over(3000),
+                    interpvr(repairmanObjs[0]).to(lvl.OhioHandymanEndMarker).over(3000),
+                    interpvr(repairmanObjs[1]).to(lvl.IndianaHandymanEndMarker).over(3000),
                 ]);
-                mode = "gradual";
-            }
-
-            yield* Repair.coroApply(repairOperations, mode);
-            scene.camera.mode = "follow_player";
-            if (state === "repairing") {
+                yield* Repair.coroApply(repairOperations, { kind: "gradual", repairmanObjs });
+                for (const obj of repairmanObjs) {
+                    obj.objCharacterHardhat.isItemVisible = false;
+                }
                 yield* DramaQuests.complete(libraryRepairQuest);
+                yield* DramaScene.change(SceneChanger.create(Rpg.character.position));
+            }
+            else {
+                yield* Repair.coroApply(repairOperations, { kind: "immediate_inverse" });
             }
         })
         .show();
@@ -241,17 +246,40 @@ namespace Repair {
         objs: DisplayObject[];
     }
 
-    export type Mode = "immediate" | "immediate_inverse" | "gradual";
+    export type Config = Config.Immediate | Config.ImmediateInverse | Config.Gradual;
+
+    namespace Config {
+        export interface Immediate {
+            kind: "immediate";
+        }
+
+        export interface ImmediateInverse {
+            kind: "immediate_inverse";
+        }
+
+        export interface Gradual {
+            kind: "gradual";
+            repairmanObjs: DisplayObject[];
+        }
+    }
 
     export function* coroApply(
         operations: Operation[],
-        mode: Mode,
+        config: Config,
     ): Coro.Type<void> {
-        const isRepair = mode !== "immediate_inverse";
+        const isRepair = config.kind !== "immediate_inverse";
 
         for (const { kind, objs } of operations) {
             for (const obj of objs) {
                 const wasVisible = obj.visible;
+
+                if (!obj.destroyed && config.kind === "gradual") {
+                    const closestRepairmanObj = Search.findClosest(obj.getWorldPosition(), config.repairmanObjs)!;
+                    yield interpvr(closestRepairmanObj).to(obj.getWorldCenter().x, closestRepairmanObj.y).over(100);
+                    objFxHeart()
+                        .at(obj.getWorldCenter())
+                        .show();
+                }
 
                 if (kind === "destroy") {
                     if (isRepair && !obj.destroyed) {
@@ -265,7 +293,7 @@ namespace Repair {
                     obj.visible = isRepair;
                 }
 
-                if (mode === "gradual") {
+                if (config.kind === "gradual") {
                     yield sleepf(10);
                 }
             }
