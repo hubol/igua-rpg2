@@ -521,7 +521,7 @@ export namespace DataEquipment {
                 MeleeEmoRedirect: {
                     name: "Lovely Sock",
                     texture: Tx.Collectibles.Equipment.EmoSock,
-                    description: "Converts melee physical damage into increased non-fatal emotional damage. Lovely!",
+                    description: "Converts melee physical damage into increased non-fatal emotional damage.",
                     buffs: (() => {
                         const factors = [110, 117, 122, 125, 127, 129];
 
