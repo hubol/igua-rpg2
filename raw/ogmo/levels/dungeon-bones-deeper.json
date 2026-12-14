@@ -1,7 +1,7 @@
 {
   "ogmoVersion": "3.4.0-hubol",
   "width": 976,
-  "height": 896,
+  "height": 1016,
   "offsetX": 0,
   "offsetY": 0,
   "values": {"Terrain Color": "#331c50", "Region ID": "Ohio"},
@@ -15,7 +15,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "entities": [
         {
           "name": "EnvironmentSparkleMarker",
@@ -177,8 +177,22 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
-      "entities": []
+      "gridCellsY": 127,
+      "entities": [
+        {
+          "name": "ProjectileOkRegion",
+          "id": 0,
+          "_eid": "79644130",
+          "x": 104,
+          "y": 776,
+          "width": 768,
+          "height": 160,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#ffda00",
+          "values": {"name": "", "depth": 0}
+        }
+      ]
     },
     {
       "name": "FrontDecals",
@@ -188,7 +202,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "decals": [],
       "folder": "../textures"
     },
@@ -200,7 +214,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "entities": []
     },
     {
@@ -211,7 +225,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "entities": [
         {
           "name": "Player",
@@ -234,7 +248,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "entities": [
         {
           "name": "IguanaNpc",
@@ -257,7 +271,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "decals": [
         {
           "x": 189,
@@ -309,7 +323,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "entities": [
         {
           "name": "Darkness",
@@ -421,7 +435,7 @@
           "y": 496,
           "originX": 18,
           "originY": 37,
-          "flippedX": true,
+          "flippedX": false,
           "values": {"variant": "level1", "name": "", "depth": 0}
         },
         {
@@ -486,6 +500,17 @@
           "originX": 2,
           "originY": 0,
           "values": {"delayMin": 1000, "delayMax": 2000, "name": "", "depth": 0}
+        },
+        {
+          "name": "EnemyMiffed",
+          "id": 23,
+          "_eid": "43434686",
+          "x": 464,
+          "y": 936,
+          "originX": 22,
+          "originY": 41,
+          "uid": 179727183852400,
+          "values": {"name": "", "depth": 0, "variant": "level5"}
         }
       ]
     },
@@ -497,7 +522,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "decals": [
         {
           "x": 104,
@@ -1662,6 +1687,208 @@
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""}
+        },
+        {
+          "x": 156,
+          "y": 938,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 198,
+          "y": 938,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 310,
+          "y": 938,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 838,
+          "y": 938,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 774,
+          "y": 938,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 558,
+          "y": 938,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 372,
+          "y": 776,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 414,
+          "y": 776,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 526,
+          "y": 776,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 734,
+          "y": 776,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 180,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 848,
+          "y": 800,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#331c50",
+          "texture": "shapes/arc filled irregular 90.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 232,
+          "y": 784,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#331c50",
+          "texture": "stone/spikes 2.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 256,
+          "y": 808,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#331c50",
+          "texture": "stone/spikes 2.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 680,
+          "y": 792,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#331c50",
+          "texture": "stone/spikes 2.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 774,
+          "y": 784,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#331c50",
+          "texture": "stone/spikes 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 674,
+          "y": 790,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#331c50",
+          "texture": "stone/spikes 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
@@ -1674,7 +1901,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "entities": [
         {
           "name": "Block",
@@ -1722,7 +1949,7 @@
           "x": 872,
           "y": 0,
           "width": 120,
-          "height": 1000,
+          "height": 1024,
           "originX": 0,
           "originY": 0,
           "tint": "#331c50",
@@ -1759,9 +1986,9 @@
           "id": 7,
           "_eid": "93117141",
           "x": 0,
-          "y": -8,
+          "y": 0,
           "width": 104,
-          "height": 800,
+          "height": 1024,
           "originX": 0,
           "originY": 0,
           "tint": "#331c50",
@@ -1857,6 +2084,32 @@
           "originY": 0,
           "tint": "#331c50",
           "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 19,
+          "_eid": "93117141",
+          "x": 104,
+          "y": 936,
+          "width": 768,
+          "height": 88,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 20,
+          "_eid": "93117141",
+          "x": 448,
+          "y": 472,
+          "width": 32,
+          "height": 24,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
         }
       ]
     },
@@ -1868,7 +2121,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "entities": [
         {
           "name": "ValuableBlue",
@@ -1935,7 +2188,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "decals": [
         {
           "x": 265,
@@ -2390,8 +2643,45 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
-      "decals": [],
+      "gridCellsY": 127,
+      "decals": [
+        {
+          "x": 496,
+          "y": 768,
+          "scaleX": 2,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#382059",
+          "texture": "terrain/distant/waves 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": -8,
+          "y": 792,
+          "scaleX": 34,
+          "scaleY": 11,
+          "rotation": 0,
+          "tint": "#382059",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""}
+        },
+        {
+          "x": 495,
+          "y": 768,
+          "scaleX": 2,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#382059",
+          "texture": "terrain/distant/waves 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        }
+      ],
       "folder": "../textures"
     },
     {
@@ -2402,7 +2692,7 @@
       "gridCellWidth": 8,
       "gridCellHeight": 8,
       "gridCellsX": 122,
-      "gridCellsY": 112,
+      "gridCellsY": 127,
       "decals": [],
       "folder": "../textures"
     }
