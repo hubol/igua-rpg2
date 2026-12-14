@@ -1,7 +1,6 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
-import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { interp, interpvr } from "../../lib/game-engine/routines/interp";
@@ -27,9 +26,9 @@ import { mxnComputer } from "../mixins/mxn-computer";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnNudgeAppear } from "../mixins/mxn-nudge-appear";
 import { mxnSpeaker } from "../mixins/mxn-speaker";
+import { objCharacterBomb } from "../objects/characters/obj-character-bomb";
 import { objFxFieryBurst170px } from "../objects/effects/obj-fx-fiery-burst-170px";
 import { IguanaLocomotiveConsts } from "../objects/obj-iguana-locomotive";
-import { objIndexedSprite } from "../objects/utils/obj-indexed-sprite";
 import { objMarker } from "../objects/utils/obj-marker";
 import { Rpg } from "../rpg/rpg";
 
@@ -521,26 +520,16 @@ function createCountingPuzzleCoroFactory() {
     };
 }
 
-const txsFishmongerBomb = Tx.Town.Ball.FishmongerBomb.split({ count: 2 });
-const txsFishmongerBombDefused = Tx.Town.Ball.FishmongerBombDefused.split({ count: 2 });
-
 function objFishmongerBomb(name: string) {
-    let isDefused = false;
+    const characterObj = objCharacterBomb();
 
-    const obj = objIndexedSprite(txsFishmongerBomb)
+    const obj = characterObj
         .merge({
             get isDefused() {
-                return isDefused;
+                return obj.objCharacterBomb.isDefused;
             },
             set isDefused(value) {
-                if (value === isDefused) {
-                    return;
-                }
-
-                isDefused = value;
-                obj.play(
-                    (value ? Sfx.Interact.BombDefuse : Sfx.Interact.BombArmed).rate(0.95, 1.05),
-                );
+                obj.objCharacterBomb.isDefused = value;
             },
         })
         .anchored(0.5, 0.9)
@@ -549,10 +538,6 @@ function objFishmongerBomb(name: string) {
             self.play(Sfx.Interact.BombExplode.rate(0.95, 1.05));
             objFxFieryBurst170px().at([0, -16].add(self)).show();
             self.destroy();
-        })
-        .step(self => {
-            self.textures = self.isDefused ? txsFishmongerBombDefused : txsFishmongerBomb;
-            self.textureIndex = (self.textureIndex + 0.1) % 2;
         })
         .coro(function* (self) {
             self.play(Sfx.Impact.SpikedCanonballLand.rate(0.95, 1.06));

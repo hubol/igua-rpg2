@@ -64,6 +64,7 @@ export namespace OgmoEntities {
       | "objCasinoLewdJo"
       | "objCasinoLewdSlap"
       | "objCharacterBattleMaster"
+      | "objCharacterBomb"
       | "objCharacterBoxer"
       | "objCharacterComputerIbm"
       | "objCharacterDoctorSprite"
