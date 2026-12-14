@@ -113,7 +113,7 @@ export namespace DataKeyItem {
                 texture: Tx.Collectibles.Key.SoupBowlBroken,
             },
             EssenceForest: {
-                name: "Essence of Forest (Key Ver.)",
+                name: "Essence of the Forest (Key Ver.)",
                 description: "Essence of the Forest. Easily mistaken for lumber.",
                 texture: Tx.Collectibles.Key.EssenceForest,
             },
@@ -154,7 +154,7 @@ export namespace DataKeyItem {
             },
             StaffForest: {
                 name: "Staff of the Forest",
-                description: "Staff enabling the Homunculus of the Forest to conjure a facsimile of Forest magic.",
+                description: "Staff enabling the Homunculus of the Forest to conjure a facsimile of the Forest magic.",
                 texture: Tx.Collectibles.Key.StaffForest,
             },
             StaffWater: {

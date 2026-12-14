@@ -111,7 +111,7 @@ export namespace DataNpcPersona {
             OhioClawPowderer: { job: "Powderer", name: "Dash", looksId: "ClawPowderAddict" },
             OhioPokeOpponent: { job: "Trainer", name: "Claude", looksId: "HeadTurner" },
             PoisonFacilitator: { job: "Overseer", name: "Marsh", looksId: "NervousOnTheSurface" },
-            DungeonExplorer: { job: "Explorer", name: "Trench", looksId: "Cyclops" },
+            DungeonExplorer: { job: "Professor", name: "Draiser", looksId: "Cyclops" },
             CostcoGreeter: { job: "Greeter", name: "Munnie", looksId: "Jester" },
             CostcoHotdogger: { job: "Cashier", name: "Chunge", looksId: "HatWearer" },
             Intelligencia0: { job: "Intelligencia", name: "Winston", looksId: "SweetHog" },

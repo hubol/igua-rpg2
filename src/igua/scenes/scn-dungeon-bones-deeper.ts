@@ -24,7 +24,7 @@ function enrichExplorerNpc(lvl: LvlType.DungeonBonesDeeper) {
     lvl.ExplorerNpc
         .mixin(mxnCutscene, function* () {
             yield* show(
-                "I'm the professor leading the exploration into the dungeon.",
+                "Hello, I'm Professor Draiser. I'm leading the exploration into the dungeon.",
             );
 
             const result = yield* ask(

@@ -77,7 +77,7 @@ export function objCharacterForestSpirit() {
             .mixin(mxnFacingPivot, { left: -3, right: 3, up: -2, down: 2 }),
     )
         .mixin(mxnDetectPlayer)
-        .mixin(mxnSpeaker, { name: "Spirit of Forest", tintPrimary: 0x4B683F, tintSecondary: 0x2C4421 })
+        .mixin(mxnSpeaker, { name: "Spirit of the Forest", tintPrimary: 0x4B683F, tintSecondary: 0x2C4421 })
         .zIndexed(ZIndex.CharacterEntities)
         .pivoted(24, 41);
 }

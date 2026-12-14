@@ -43,7 +43,7 @@ export namespace DataFact {
             },
             ForestSpirits: {
                 heading: "About Forest Spirits",
-                messages: ["The council of homunculi commands Forest Spirits to find Essence of Forest."],
+                messages: ["The council of homunculi commands Forest Spirits to find Essence of the Forest."],
             },
             DungeonBonesHistory: {
                 heading: "About Dungeon of Bones",

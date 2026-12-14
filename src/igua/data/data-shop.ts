@@ -736,6 +736,11 @@ export namespace DataShop {
                         initialQuantity: 1,
                         price: { currency: "valuables", initial: 25, deltaSold: 0 },
                     },
+                    {
+                        product: { kind: "equipment", id: "FunCharm", level: 1 },
+                        initialQuantity: 3,
+                        price: { currency: "valuables", initial: 50, deltaSold: 25 },
+                    },
                 ],
             },
             OhioCostcoShelf0: {

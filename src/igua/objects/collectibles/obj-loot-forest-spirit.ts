@@ -86,7 +86,7 @@ function objForestSpiritNpc() {
                     const messages = [
                         "The council's forest division sends us around to find Essence.",
                         "The council is always looking to the past.",
-                        "So, I think the Essence is a trace of the Wizard of Forest who left this world so long ago.",
+                        "So, I think the Essence is a trace of the Wizard of the Forest who left this world so long ago.",
                         "But its nature has never been explained to us. Always keeping secrets, of course.",
                         "It's impossible to believe that the council has a clue what they are doing.",
                         "So to give it to you is, without a doubt, an act that leaves it in more capable hands.",

@@ -1,7 +1,7 @@
 {
   "ogmoVersion": "3.4.0-hubol",
-  "width": 872,
-  "height": 488,
+  "width": 976,
+  "height": 896,
   "offsetX": 0,
   "offsetY": 0,
   "values": {"Terrain Color": "#331c50", "Region ID": "Ohio"},
@@ -14,14 +14,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "entities": [
         {
           "name": "EnvironmentSparkleMarker",
           "id": 0,
           "_eid": "61143896",
-          "x": 183,
+          "x": 287,
           "y": 106,
           "originX": 4,
           "originY": 4,
@@ -31,7 +31,7 @@
           "name": "EnvironmentSparkleMarker",
           "id": 1,
           "_eid": "61143896",
-          "x": 171,
+          "x": 275,
           "y": 88,
           "originX": 4,
           "originY": 4,
@@ -41,7 +41,7 @@
           "name": "EnvironmentSparkleMarker",
           "id": 2,
           "_eid": "61143896",
-          "x": 198,
+          "x": 302,
           "y": 79,
           "originX": 4,
           "originY": 4,
@@ -51,7 +51,7 @@
           "name": "EnvironmentSparkleMarker",
           "id": 3,
           "_eid": "61143896",
-          "x": 214,
+          "x": 318,
           "y": 96,
           "originX": 4,
           "originY": 4,
@@ -61,7 +61,7 @@
           "name": "EnvironmentSparkleMarker",
           "id": 4,
           "_eid": "61143896",
-          "x": 171,
+          "x": 275,
           "y": 103,
           "originX": 4,
           "originY": 4,
@@ -71,7 +71,7 @@
           "name": "EnvironmentSparkleMarker",
           "id": 5,
           "_eid": "61143896",
-          "x": 215,
+          "x": 319,
           "y": 77,
           "originX": 4,
           "originY": 4,
@@ -86,8 +86,8 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "entities": []
     },
     {
@@ -97,8 +97,8 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "decals": [],
       "folder": "../textures"
     },
@@ -109,8 +109,8 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "entities": []
     },
     {
@@ -120,14 +120,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "entities": [
         {
           "name": "Player",
           "id": 0,
           "_eid": "93092164",
-          "x": 136,
+          "x": 240,
           "y": 160,
           "originX": 22,
           "originY": 39,
@@ -143,14 +143,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "entities": [
         {
           "name": "IguanaNpc",
           "id": 0,
           "_eid": "90326278",
-          "x": 232,
+          "x": 336,
           "y": 160,
           "originX": 20,
           "originY": 52,
@@ -166,11 +166,11 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "decals": [
         {
-          "x": 85,
+          "x": 189,
           "y": 160,
           "scaleX": 1,
           "scaleY": 1,
@@ -179,10 +179,11 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 99,
+          "x": 203,
           "y": 167,
           "scaleX": -1,
           "scaleY": 1,
@@ -191,10 +192,11 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 88,
+          "x": 192,
           "y": 171,
           "scaleX": 1,
           "scaleY": 1,
@@ -203,7 +205,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -215,14 +218,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "entities": [
         {
           "name": "Darkness",
           "id": 0,
           "_eid": "59550687",
-          "x": 488,
+          "x": 592,
           "y": -32,
           "originX": 20,
           "originY": 19,
@@ -232,7 +235,7 @@
           "name": "Door",
           "id": 1,
           "_eid": "88296692",
-          "x": 64,
+          "x": 168,
           "y": 112,
           "width": 34,
           "height": 48,
@@ -244,7 +247,7 @@
           "name": "EnemyPuller",
           "id": 5,
           "_eid": "25894242",
-          "x": 440,
+          "x": 544,
           "y": 328,
           "originX": 38,
           "originY": 50,
@@ -254,7 +257,7 @@
           "name": "EnvironmentBallons",
           "id": 6,
           "_eid": "21595347",
-          "x": 192,
+          "x": 296,
           "y": 160,
           "originX": 15,
           "originY": 45,
@@ -264,7 +267,7 @@
           "name": "EnvironmentBallons",
           "id": 7,
           "_eid": "21595347",
-          "x": 264,
+          "x": 368,
           "y": 160,
           "originX": 15,
           "originY": 45,
@@ -274,7 +277,7 @@
           "name": "Sign",
           "id": 8,
           "_eid": "39046554",
-          "x": 704,
+          "x": 808,
           "y": 328,
           "originX": 0,
           "originY": 26,
@@ -284,7 +287,7 @@
           "name": "AnyObject",
           "id": 12,
           "_eid": "90592852",
-          "x": 288,
+          "x": 392,
           "y": 160,
           "originX": 13,
           "originY": 12,
@@ -294,7 +297,7 @@
           "name": "AnyObject",
           "id": 13,
           "_eid": "90592852",
-          "x": 344,
+          "x": 448,
           "y": 160,
           "originX": 13,
           "originY": 12,
@@ -304,11 +307,75 @@
           "name": "AnyObject",
           "id": 14,
           "_eid": "90592852",
-          "x": 400,
+          "x": 504,
           "y": 160,
           "originX": 13,
           "originY": 12,
           "values": {"objId": "objEsotericBoneChest", "name": "Chest", "depth": 0}
+        },
+        {
+          "name": "EnemyPuller",
+          "id": 15,
+          "_eid": "25894242",
+          "x": 232,
+          "y": 496,
+          "originX": 38,
+          "originY": 50,
+          "values": {"variant": "level0", "name": "", "depth": 0}
+        },
+        {
+          "name": "EnemySkeliguana",
+          "id": 16,
+          "_eid": "19563576",
+          "x": 648,
+          "y": 496,
+          "originX": 18,
+          "originY": 37,
+          "flippedX": true,
+          "values": {"variant": "level1", "name": "", "depth": 0}
+        },
+        {
+          "name": "EnemySkeliguana",
+          "id": 17,
+          "_eid": "19563576",
+          "x": 520,
+          "y": 496,
+          "originX": 18,
+          "originY": 37,
+          "flippedX": true,
+          "values": {"variant": "level1", "name": "", "depth": 0}
+        },
+        {
+          "name": "EnemySkeliguana",
+          "id": 18,
+          "_eid": "19563576",
+          "x": 816,
+          "y": 712,
+          "originX": 18,
+          "originY": 37,
+          "flippedX": false,
+          "values": {"variant": "level2", "name": "", "depth": 0}
+        },
+        {
+          "name": "EnemySkeliguana",
+          "id": 19,
+          "_eid": "19563576",
+          "x": 672,
+          "y": 712,
+          "originX": 18,
+          "originY": 37,
+          "flippedX": false,
+          "values": {"variant": "level2", "name": "", "depth": 0}
+        },
+        {
+          "name": "EnemyPuller",
+          "id": 20,
+          "_eid": "25894242",
+          "x": 400,
+          "y": 712,
+          "originX": 38,
+          "originY": 50,
+          "values": {"variant": "level0", "name": "", "depth": 0}
         }
       ]
     },
@@ -319,11 +386,11 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "decals": [
         {
-          "x": 351,
+          "x": 455,
           "y": 333,
           "scaleX": 1,
           "scaleY": 1,
@@ -336,7 +403,7 @@
           "groupName": null
         },
         {
-          "x": 281,
+          "x": 385,
           "y": 333,
           "scaleX": 1,
           "scaleY": 1,
@@ -349,7 +416,7 @@
           "groupName": null
         },
         {
-          "x": 519,
+          "x": 623,
           "y": 333,
           "scaleX": 1,
           "scaleY": 1,
@@ -362,7 +429,7 @@
           "groupName": null
         },
         {
-          "x": 388,
+          "x": 492,
           "y": 330,
           "scaleX": 1,
           "scaleY": 1,
@@ -375,7 +442,7 @@
           "groupName": null
         },
         {
-          "x": 485,
+          "x": 589,
           "y": 331,
           "scaleX": 1,
           "scaleY": 1,
@@ -388,7 +455,7 @@
           "groupName": null
         },
         {
-          "x": 589,
+          "x": 693,
           "y": 333,
           "scaleX": 1,
           "scaleY": 1,
@@ -401,7 +468,7 @@
           "groupName": null
         },
         {
-          "x": 494,
+          "x": 598,
           "y": 161,
           "scaleX": 1,
           "scaleY": 1,
@@ -414,7 +481,7 @@
           "groupName": null
         },
         {
-          "x": 448,
+          "x": 552,
           "y": 163,
           "scaleX": 1,
           "scaleY": -1,
@@ -427,7 +494,7 @@
           "groupName": null
         },
         {
-          "x": 128,
+          "x": 232,
           "y": 160,
           "scaleX": 1,
           "scaleY": 1,
@@ -440,7 +507,7 @@
           "groupName": null
         },
         {
-          "x": 76,
+          "x": 180,
           "y": 63,
           "scaleX": 1,
           "scaleY": -1,
@@ -453,22 +520,9 @@
           "groupName": null
         },
         {
-          "x": 101,
+          "x": 205,
           "y": 62,
           "scaleX": -1,
-          "scaleY": -1,
-          "rotation": 0,
-          "tint": "#4d2b7a",
-          "texture": "terrain/earth/stones 0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 172,
-          "y": 63,
-          "scaleX": 1,
           "scaleY": -1,
           "rotation": 0,
           "tint": "#4d2b7a",
@@ -480,32 +534,6 @@
         },
         {
           "x": 276,
-          "y": 62,
-          "scaleX": 1,
-          "scaleY": -1,
-          "rotation": 0,
-          "tint": "#4d2b7a",
-          "texture": "terrain/earth/stones 0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 412,
-          "y": 62,
-          "scaleX": -1,
-          "scaleY": -1,
-          "rotation": 0,
-          "tint": "#4d2b7a",
-          "texture": "terrain/earth/stones 0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 564,
           "y": 63,
           "scaleX": 1,
           "scaleY": -1,
@@ -518,7 +546,46 @@
           "groupName": null
         },
         {
-          "x": 684,
+          "x": 380,
+          "y": 62,
+          "scaleX": 1,
+          "scaleY": -1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 516,
+          "y": 62,
+          "scaleX": -1,
+          "scaleY": -1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 668,
+          "y": 63,
+          "scaleX": 1,
+          "scaleY": -1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 788,
           "y": 63,
           "scaleX": -1,
           "scaleY": -1,
@@ -531,7 +598,7 @@
           "groupName": null
         },
         {
-          "x": 826,
+          "x": 930,
           "y": 144,
           "scaleX": 1,
           "scaleY": 1,
@@ -540,10 +607,11 @@
           "texture": "terrain/earth/crack 116px 108px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 903,
+          "x": 1007,
           "y": 247,
           "scaleX": -1,
           "scaleY": 1,
@@ -552,10 +620,11 @@
           "texture": "terrain/earth/crack 116px 108px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 896,
+          "x": 1000,
           "y": 98,
           "scaleX": -1,
           "scaleY": 1,
@@ -564,10 +633,11 @@
           "texture": "terrain/earth/crack 28px 38px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 897,
+          "x": 1001,
           "y": 81,
           "scaleX": 1,
           "scaleY": 1,
@@ -576,10 +646,11 @@
           "texture": "terrain/earth/crack 28px 38px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": -18,
+          "x": 86,
           "y": 118,
           "scaleX": 1,
           "scaleY": 1,
@@ -588,10 +659,11 @@
           "texture": "terrain/earth/crack 116px 108px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": -52,
+          "x": 52,
           "y": 223,
           "scaleX": 1,
           "scaleY": 1,
@@ -600,10 +672,11 @@
           "texture": "terrain/earth/crack 116px 108px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 21,
+          "x": 125,
           "y": 106,
           "scaleX": -1,
           "scaleY": -1,
@@ -612,10 +685,11 @@
           "texture": "terrain/earth/crack 8px 12px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 264,
+          "x": 368,
           "y": 196,
           "scaleX": 1,
           "scaleY": 1,
@@ -624,10 +698,11 @@
           "texture": "shapes/fonts/weight3/c.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 296,
+          "x": 400,
           "y": 192,
           "scaleX": 1,
           "scaleY": 1,
@@ -636,10 +711,11 @@
           "texture": "shapes/fonts/weight3/h.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 329,
+          "x": 433,
           "y": 196,
           "scaleX": 1,
           "scaleY": 1,
@@ -648,10 +724,11 @@
           "texture": "shapes/fonts/weight3/e.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 362,
+          "x": 466,
           "y": 193,
           "scaleX": 1,
           "scaleY": 1,
@@ -660,10 +737,11 @@
           "texture": "shapes/fonts/weight3/s.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 392,
+          "x": 496,
           "y": 192,
           "scaleX": 1,
           "scaleY": 1,
@@ -672,10 +750,11 @@
           "texture": "shapes/fonts/weight3/t.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 424,
+          "x": 528,
           "y": 194,
           "scaleX": 1,
           "scaleY": 1,
@@ -684,10 +763,11 @@
           "texture": "shapes/fonts/weight3/s.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 781,
+          "x": 885,
           "y": 52,
           "scaleX": 1,
           "scaleY": 1,
@@ -696,10 +776,11 @@
           "texture": "shapes/confetti corner.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 29,
+          "x": 133,
           "y": 52,
           "scaleX": 1,
           "scaleY": -1,
@@ -708,10 +789,11 @@
           "texture": "shapes/confetti corner.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 29,
+          "x": 133,
           "y": 172,
           "scaleX": -1,
           "scaleY": -1,
@@ -720,10 +802,11 @@
           "texture": "shapes/confetti corner.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 781,
+          "x": 885,
           "y": 340,
           "scaleX": -1,
           "scaleY": 1,
@@ -732,7 +815,151 @@
           "texture": "shapes/confetti corner.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 311,
+          "y": 501,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#0e0519",
+          "texture": "terrain/earth/burned 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 277,
+          "y": 499,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 381,
+          "y": 501,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#0e0519",
+          "texture": "terrain/earth/burned 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 143,
+          "y": 501,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#0e0519",
+          "texture": "terrain/earth/burned 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 180,
+          "y": 498,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 311,
+          "y": 717,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#0e0519",
+          "texture": "terrain/earth/burned 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 241,
+          "y": 717,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#0e0519",
+          "texture": "terrain/earth/burned 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 479,
+          "y": 717,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#0e0519",
+          "texture": "terrain/earth/burned 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 348,
+          "y": 714,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 445,
+          "y": 715,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d2b7a",
+          "texture": "terrain/earth/stones 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 549,
+          "y": 717,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#0e0519",
+          "texture": "terrain/earth/burned 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -744,14 +971,14 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "entities": [
         {
           "name": "Block",
           "id": 0,
           "_eid": "93117141",
-          "x": 0,
+          "x": 104,
           "y": 160,
           "width": 528,
           "height": 64,
@@ -764,7 +991,7 @@
           "name": "Block",
           "id": 1,
           "_eid": "93117141",
-          "x": 0,
+          "x": 104,
           "y": 0,
           "width": 768,
           "height": 64,
@@ -777,7 +1004,7 @@
           "name": "Block",
           "id": 2,
           "_eid": "93117141",
-          "x": 0,
+          "x": 104,
           "y": 64,
           "width": 40,
           "height": 96,
@@ -790,10 +1017,10 @@
           "name": "Block",
           "id": 3,
           "_eid": "93117141",
-          "x": 768,
+          "x": 872,
           "y": 0,
           "width": 120,
-          "height": 496,
+          "height": 1000,
           "originX": 0,
           "originY": 0,
           "tint": "#331c50",
@@ -803,7 +1030,7 @@
           "name": "Slope",
           "id": 4,
           "_eid": "95675713",
-          "x": 528,
+          "x": 632,
           "y": 160,
           "width": 128,
           "height": 64,
@@ -816,7 +1043,7 @@
           "name": "Block",
           "id": 5,
           "_eid": "93117141",
-          "x": 64,
+          "x": 200,
           "y": 328,
           "width": 704,
           "height": 64,
@@ -826,13 +1053,108 @@
           "values": {"name": "", "depth": 0, "visible": true}
         },
         {
-          "name": "Pipe",
-          "id": 6,
-          "_eid": "95769929",
+          "name": "Block",
+          "id": 7,
+          "_eid": "93117141",
+          "x": 0,
+          "y": -8,
+          "width": 104,
+          "height": 800,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 10,
+          "_eid": "93117141",
+          "x": 48,
+          "y": 496,
+          "width": 704,
+          "height": 64,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 11,
+          "_eid": "93117141",
           "x": 720,
+          "y": 456,
+          "width": 32,
+          "height": 40,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 12,
+          "_eid": "93117141",
+          "x": 184,
+          "y": 712,
+          "width": 704,
+          "height": 64,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 14,
+          "_eid": "93117141",
+          "x": 608,
+          "y": 624,
+          "width": 264,
+          "height": 16,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 15,
+          "_eid": "93117141",
+          "x": 608,
+          "y": 688,
+          "width": 32,
+          "height": 24,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 17,
+          "_eid": "93117141",
+          "x": 824,
           "y": 264,
           "width": 48,
-          "values": {"name": "", "visible": true, "depth": 0}
+          "height": 16,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 18,
+          "_eid": "93117141",
+          "x": 480,
+          "y": 616,
+          "width": 32,
+          "height": 8,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#331c50",
+          "values": {"name": "", "depth": 0, "visible": true}
         }
       ]
     },
@@ -843,9 +1165,65 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
-      "entities": []
+      "gridCellsX": 122,
+      "gridCellsY": 112,
+      "entities": [
+        {
+          "name": "ValuableBlue",
+          "id": 0,
+          "_eid": "69755574",
+          "x": 752,
+          "y": 688,
+          "originX": 8,
+          "originY": 6,
+          "uid": 179726661473400,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "ValuableBlue",
+          "id": 1,
+          "_eid": "69755574",
+          "x": 720,
+          "y": 688,
+          "originX": 8,
+          "originY": 6,
+          "uid": 179726662384601,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "ValuableBlue",
+          "id": 2,
+          "_eid": "69755574",
+          "x": 784,
+          "y": 688,
+          "originX": 8,
+          "originY": 6,
+          "uid": 179726662511602,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "ValuableBlue",
+          "id": 3,
+          "_eid": "69755574",
+          "x": 736,
+          "y": 672,
+          "originX": 8,
+          "originY": 6,
+          "uid": 179726662657103,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "ValuableBlue",
+          "id": 4,
+          "_eid": "69755574",
+          "x": 768,
+          "y": 672,
+          "originX": 8,
+          "originY": 6,
+          "uid": 179726663363304,
+          "values": {"name": "", "depth": 0}
+        }
+      ]
     },
     {
       "name": "BackgroundDecals",
@@ -854,11 +1232,11 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "decals": [
         {
-          "x": 161,
+          "x": 265,
           "y": 76,
           "scaleX": 1,
           "scaleY": 1,
@@ -867,10 +1245,11 @@
           "texture": "fiber/chain 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 297,
+          "x": 401,
           "y": 76,
           "scaleX": 1,
           "scaleY": 1,
@@ -879,10 +1258,11 @@
           "texture": "fiber/chain 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 304,
+          "x": 408,
           "y": -160,
           "scaleX": 1,
           "scaleY": 1,
@@ -895,7 +1275,7 @@
           "groupName": null
         },
         {
-          "x": 320,
+          "x": 424,
           "y": -144,
           "scaleX": 1,
           "scaleY": 1,
@@ -908,7 +1288,7 @@
           "groupName": null
         },
         {
-          "x": 336,
+          "x": 440,
           "y": -128,
           "scaleX": 1,
           "scaleY": 1,
@@ -921,7 +1301,7 @@
           "groupName": null
         },
         {
-          "x": 256,
+          "x": 360,
           "y": -152,
           "scaleX": 1,
           "scaleY": 1,
@@ -934,7 +1314,7 @@
           "groupName": null
         },
         {
-          "x": 272,
+          "x": 376,
           "y": -136,
           "scaleX": 1,
           "scaleY": 1,
@@ -947,7 +1327,7 @@
           "groupName": null
         },
         {
-          "x": 296,
+          "x": 400,
           "y": -88,
           "scaleX": 1,
           "scaleY": 1,
@@ -960,7 +1340,7 @@
           "groupName": null
         },
         {
-          "x": 312,
+          "x": 416,
           "y": -72,
           "scaleX": 1,
           "scaleY": 1,
@@ -973,7 +1353,7 @@
           "groupName": null
         },
         {
-          "x": 352,
+          "x": 456,
           "y": -112,
           "scaleX": 1,
           "scaleY": 1,
@@ -986,7 +1366,7 @@
           "groupName": null
         },
         {
-          "x": 230,
+          "x": 334,
           "y": 104,
           "scaleX": 1,
           "scaleY": 1,
@@ -999,7 +1379,7 @@
           "groupName": null
         },
         {
-          "x": 81,
+          "x": 185,
           "y": 157,
           "scaleX": 1,
           "scaleY": 1,
@@ -1008,10 +1388,11 @@
           "texture": "stone/brick lump 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 297,
+          "x": 401,
           "y": 82,
           "scaleX": 1,
           "scaleY": 1,
@@ -1020,10 +1401,11 @@
           "texture": "shapes/confetti18x8.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
-          "x": 161,
+          "x": 265,
           "y": 86,
           "scaleX": 1,
           "scaleY": 1,
@@ -1032,7 +1414,8 @@
           "texture": "shapes/confetti18x8.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -1044,8 +1427,8 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "decals": [],
       "folder": "../textures"
     },
@@ -1056,8 +1439,8 @@
       "offsetY": 0,
       "gridCellWidth": 8,
       "gridCellHeight": 8,
-      "gridCellsX": 109,
-      "gridCellsY": 61,
+      "gridCellsX": 122,
+      "gridCellsY": 112,
       "decals": [],
       "folder": "../textures"
     }
