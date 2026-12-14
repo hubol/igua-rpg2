@@ -13,6 +13,7 @@ import { txt } from "../../lib/pixi/txt";
 import { Jukebox } from "../core/igua-audio";
 import { ZIndex } from "../core/scene/z-index";
 import { DataPocketItem } from "../data/data-pocket-item";
+import { DramaDonationBox } from "../drama/drama-donation-box";
 import { DramaInventory } from "../drama/drama-inventory";
 import { DramaQuests } from "../drama/drama-quests";
 import { dramaQuizComputerScience } from "../drama/drama-quiz-computer-science";
@@ -116,14 +117,20 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
                         "So we need a donation.",
                     );
 
-                    if (
-                        yield* DramaWallet.askSpendValuables(
-                            "Can you help us finish this project? We need 500 valuables.",
-                            1, // TODO
-                        )
-                    ) {
+                    const contributeResult = yield* DramaDonationBox.askForContribution({
+                        cosmDonationBox: Rpg.microcosms["Library.Repair.DonationBox"],
+                        messageProvider: (offerText) => `We just need ${offerText}!\nAnything helps.`,
+                    });
+
+                    if (contributeResult === "rejected") {
+                        yield* show("Okay... Awkward...");
+                    }
+                    else if (contributeResult === "target_not_met") {
+                        yield* show("Thanks for your help!!!");
+                    }
+                    else {
                         libraryRepairQuest.flags.purchasedResources = true;
-                        yield* show("Excellent!!! Let me go grab the materials.");
+                        yield* show("You did it!!! Excellent!!! Let me go grab the materials.");
                         const position = vnew(obj);
                         yield interpvr(obj).to(resourceObj).over(3000);
                         yield sleep(1000);
@@ -137,9 +144,6 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
                             "Let's do this thing, bro!!!!",
                         );
                         yield* DramaScene.change(gateObj.objWorldMapGate.sceneChanger);
-                    }
-                    else {
-                        yield* show("Okay... Awkward...");
                     }
                 })
                 .show()

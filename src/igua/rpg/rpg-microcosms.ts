@@ -1,6 +1,7 @@
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { MicrocosmCactusEquipmentMaker } from "./microcosms/microcosm-cactus-equipment-maker";
+import { MicrocosmDonationBox } from "./microcosms/microcosm-donation-box";
 import { MicrocosmDownloadData } from "./microcosms/microcosm-download-data";
 import { MicrocosmHallOfDoors } from "./microcosms/microcosm-hall-of-doors";
 import { MicrocosmLottery } from "./microcosms/microcosm-lottery";
@@ -58,6 +59,7 @@ const manifest = {
         questId: "Ohio.HallOfDoors",
     }),
     "Ohio.GhostTown.PersonalComputer": configure(MicrocosmPersonalComputer, {}),
+    "Library.Repair.DonationBox": configure(MicrocosmDonationBox, { currencyId: "valuables", targetContribution: 999 }),
 };
 
 interface RpgMicrocosmClasslike<T> {

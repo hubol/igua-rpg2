@@ -81,15 +81,32 @@ function* earn(
     }
 
     if (showEarningsDialogCurrencyIds.has(id)) {
-        // TODO need to invent speaker push/pop?
-        const previousSpeaker = DramaLib.Speaker.current;
-        Cutscene.setCurrentSpeaker(walletDummyObj);
-        yield sleep(500);
-        yield* show(`Received ${RpgEconomy.Offer.toString(amount, id)}.`);
-        if (previousSpeaker) {
-            Cutscene.setCurrentSpeaker(previousSpeaker);
-        }
-        yield sleep(500);
+        yield* showWalletMessage(`Received ${RpgEconomy.Offer.toString(amount, id)}.`);
+    }
+}
+
+function* showWalletMessage(message: string) {
+    // TODO need to invent speaker push/pop?
+    const previousSpeaker = DramaLib.Speaker.current;
+    Cutscene.setCurrentSpeaker(walletDummyObj);
+    yield sleep(500);
+    yield* show(message);
+    if (previousSpeaker) {
+        Cutscene.setCurrentSpeaker(previousSpeaker);
+    }
+    yield sleep(500);
+}
+
+function* spend(
+    offer: RpgEconomy.Offer,
+    reason: RpgPlayerWallet.SpendReason = "default",
+) {
+    if (offer.currency === "valuables") {
+        yield* spendValuables(offer.price, reason);
+    }
+    else {
+        Rpg.wallet.spend(offer.currency, offer.price, reason);
+        yield* showWalletMessage(`Spent ${RpgEconomy.Offer.toString(offer.price, offer.currency)}.`);
     }
 }
 
@@ -213,5 +230,6 @@ export const DramaWallet = {
     createSpentValuables,
     rewardValuables,
     spendValuables,
+    spend,
     earn,
 };
