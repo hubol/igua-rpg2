@@ -1,3 +1,4 @@
+import { DisplayObject } from "pixi.js";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { MicrocosmDonationBox } from "../rpg/microcosms/microcosm-donation-box";
 import { Rpg } from "../rpg/rpg";
@@ -26,6 +27,7 @@ function* askForContribution(
         disabledMessage,
         min: 1,
         rejectMessage: "Sorry, can't contribute",
+        messageObj: args.messageObj,
     });
 
     if (!count) {
@@ -47,6 +49,7 @@ namespace DramaDonationBox {
         export interface Args {
             cosmDonationBox: MicrocosmDonationBox;
             messageProvider: (offerText: string) => string;
+            messageObj?: DisplayObject | undefined;
         }
 
         export type Result = "target_met" | "rejected" | "target_not_met";

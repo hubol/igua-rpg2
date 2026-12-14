@@ -120,6 +120,8 @@ function enrichHardhatJoes(lvl: LvlType.WorldMap) {
                     const contributeResult = yield* DramaDonationBox.askForContribution({
                         cosmDonationBox: Rpg.microcosms["Library.Repair.DonationBox"],
                         messageProvider: (offerText) => `We just need ${offerText}!\nAnything helps.`,
+                        messageObj: Sprite.from(Tx.Characters.Hardhat.Portrait)
+                            .anchored(0.5, 0.7),
                     });
 
                     if (contributeResult === "rejected") {
