@@ -1177,6 +1177,17 @@
           "originX": 0,
           "originY": 26,
           "values": {"title": "Mountain", "message": "This is Mount Flop.", "name": "", "depth": 0, "isSpecial": false}
+        },
+        {
+          "name": "Idol",
+          "id": 24,
+          "_eid": "79655020",
+          "x": 488,
+          "y": 1232,
+          "originX": 32,
+          "originY": 97,
+          "uid": 179722704259700,
+          "values": {"name": "", "depth": 0}
         }
       ]
     },
@@ -1190,6 +1201,18 @@
       "gridCellsX": 406,
       "gridCellsY": 160,
       "decals": [
+        {
+          "x": 466,
+          "y": 1257,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#571c66",
+          "texture": "terrain/earth/crack 28px 38px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
         {
           "x": 2824,
           "y": 1221,
@@ -2138,6 +2161,128 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 488,
+          "y": 1233,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 460,
+          "y": 1245,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock large shaded.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 426,
+          "y": 1243,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 529,
+          "y": 1245,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 434,
+          "y": 1255,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock small shaded1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 482,
+          "y": 1253,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock small shaded1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 546,
+          "y": 1240,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock small shaded1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 473,
+          "y": 1288,
+          "scaleX": 1,
+          "scaleY": -1,
+          "rotation": 0,
+          "tint": "#571c66",
+          "texture": "terrain/earth/crack 28px 38px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 420,
+          "y": 1242,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#b3c002",
+          "texture": "foliage/medium0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 512,
+          "y": 1237,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#b3c002",
+          "texture": "foliage/grass 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -2524,6 +2669,45 @@
           "y": 296,
           "width": 112,
           "values": {"name": "", "visible": false, "depth": 0}
+        },
+        {
+          "name": "Slope",
+          "id": 43,
+          "_eid": "95675713",
+          "x": 446,
+          "y": 1224,
+          "width": 32,
+          "height": 16,
+          "flippedX": false,
+          "flippedY": false,
+          "tint": "#cecece",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 44,
+          "_eid": "93117141",
+          "x": 478,
+          "y": 1224,
+          "width": 16,
+          "height": 16,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#cecece",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Slope",
+          "id": 45,
+          "_eid": "95675713",
+          "x": 494,
+          "y": 1224,
+          "width": 32,
+          "height": 16,
+          "flippedX": true,
+          "flippedY": false,
+          "tint": "#cecece",
+          "values": {"name": "", "depth": 0, "visible": true}
         }
       ]
     },
@@ -4174,6 +4358,18 @@
           "groupName": null
         },
         {
+          "x": 489,
+          "y": 1191,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ab21c1",
+          "texture": "terrain/earth/crack 116px 108px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
           "x": 2811,
           "y": 152,
           "scaleX": 1,
@@ -4302,6 +4498,30 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 448,
+          "y": 1240,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#cecece",
+          "texture": "stone/rock large shaded.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 521,
+          "y": 1245,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#cecece",
+          "texture": "stone/rock large shaded.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"

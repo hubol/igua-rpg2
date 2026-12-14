@@ -428,6 +428,11 @@ export namespace DataShop {
                         price: { currency: "bone_dusts", deltaSold: 1, initial: 1 },
                     },
                     {
+                        product: { kind: "key_item", id: "SeedYellow" },
+                        initialQuantity: 99,
+                        price: { currency: "bone_dusts", deltaSold: 1, initial: 1 },
+                    },
+                    {
                         product: { kind: "potion", id: "AttributeHealthUp" },
                         initialQuantity: 5,
                         price: { currency: "bone_dusts", deltaSold: 150, initial: 100 },
