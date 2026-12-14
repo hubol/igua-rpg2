@@ -100,6 +100,7 @@ export namespace OgmoEntities {
       | "objEsotericRemovedShoes"
       | "objEsotericSpiritExperienceGraph"
       | "objEsotericWizardOfLightStatue"
+      | "objEsotericWizardOfTheSkiesStatue"
       | "objFallenBot"
       | "objFlopCollectionIndicator"
       | "objFloppyDisk"

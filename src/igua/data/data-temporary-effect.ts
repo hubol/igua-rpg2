@@ -22,6 +22,12 @@ export namespace DataTemporaryEffect {
                     model.esoteric.nightVisionLevel += 1;
                 },
             },
+            MidairJumpFromWizardStatue: {
+                hudText: "Wizard's likeness enables many midair jumps",
+                buffs: (model) => {
+                    model.motion.jump.midairCount += 3;
+                },
+            },
             MidairJumpFromHelium: {
                 hudText: "Unusual helium enables midair jump",
                 buffs: (model) => {
