@@ -9,6 +9,7 @@ export const GeneratedMusicData = {
    "BogusWorld": { ogg: require("./ogg/bogus-world.ogg") },
    "BreadCrumbPool": { ogg: require("./ogg/bread-crumb-pool.ogg") },
    "CedarWorld": { ogg: require("./ogg/cedar-world.ogg") },
+   "CharmedBuzzler": { ogg: require("./ogg/charmed-buzzler.ogg") },
    "Covid19": { ogg: require("./ogg/covid-19.ogg") },
    "DealsFantastico": { ogg: require("./ogg/deals-fantastico.ogg") },
    "DemoGoodEnd": { ogg: require("./ogg/demo good end.ogg") },

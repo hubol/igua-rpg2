@@ -8,7 +8,7 @@ import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { CtxTerrainPipe } from "../objects/obj-terrain";
 
 export function scnIntelligenceTowerUpper() {
-    Jukebox.play(Mzk.RochesterDetour);
+    Jukebox.play(Mzk.CharmedBuzzler);
     CtxTerrainPipe.value.texture = NoAtlasTx.Terrain.Pipe.BrickGray;
     const lvl = Lvl.IntelligenceTowerUpper();
 
