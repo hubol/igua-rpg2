@@ -1,6 +1,7 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { Instances } from "../../lib/game-engine/instances";
+import { interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Jukebox } from "../core/igua-audio";
 import { dramaShop } from "../drama/drama-shop";
@@ -13,6 +14,18 @@ export function scnDungeonBonesDeeper() {
     Jukebox.play(Mzk.UndergroundRucksack);
     const lvl = Lvl.DungeonBonesDeeper();
     enrichExplorerNpc(lvl);
+    enrichMiniboss(lvl);
+}
+
+function enrichMiniboss(lvl: LvlType.DungeonBonesDeeper) {
+    lvl.WizardStatue
+        .coro(function* (self) {
+            yield () => lvl.BottomEnemy.mxnDetectPlayer.isDetected;
+            const position = self.vcpy();
+            yield interpvr(self).to(lvl.WizardStatueHiddenMarker).over(3000);
+            yield () => lvl.BottomEnemy.destroyed;
+            yield interpvr(self).to(position).over(3000);
+        });
 }
 
 function enrichExplorerNpc(lvl: LvlType.DungeonBonesDeeper) {
