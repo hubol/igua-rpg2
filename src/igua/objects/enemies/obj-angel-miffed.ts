@@ -228,6 +228,46 @@ const themes = (function () {
                 },
             },
         ),
+        skeleton: template.createTheme(
+            {
+                eyes: {
+                    gap: 5,
+                    pupilsTx: Tx.Enemy.Miffed.Pupil1,
+                    scleraTx: Tx.Enemy.Miffed.Sclera0,
+                    defaultEyelidRestingPosition: 0,
+                    pupilRestStyle: {
+                        kind: "cross_eyed",
+                        offsetFromCenter: 5,
+                    },
+                    eyelidsTint: 0xB20000,
+                },
+                mouth: {
+                    negativeSpaceTint: 0xB20000,
+                    txs: objAngelMouth.txs.w14,
+                    teethCount: 2,
+                },
+                sprites: {
+                    faceAbove: Tx.Enemy.Miffed.FaceAbove2,
+                    leg: Tx.Enemy.Miffed.Leg3,
+                    noggin: Tx.Enemy.Miffed.Noggin5,
+                    torso: Tx.Enemy.Miffed.Torso5,
+                },
+                tints: {
+                    map: [0x5ffaff, 0xff0095, 0xac1111],
+                },
+            },
+            {
+                eyes: (obj) => obj.at(-4, 0),
+                mouth: (obj) => obj.at(-3, 3),
+                sprites: {
+                    faceAbove: (obj) => obj.add(-36, -20),
+                    faceBehind: (obj) => obj.add(-30, -16),
+                    leg: (obj) => obj.add(-5, 10),
+                    noggin: (obj) => obj.pivoted(13, 4),
+                    torso: (obj) => obj.add(-12, -6),
+                },
+            },
+        ),
     };
 })();
 
@@ -431,7 +471,7 @@ const variants = {
     level6: {
         features: new Set<Feature>(["flee", "throw_bomb", "homing_magic_flame"]),
         rank: ranks.level6,
-        theme: themes.raptor,
+        theme: themes.skeleton,
     },
 };
 
