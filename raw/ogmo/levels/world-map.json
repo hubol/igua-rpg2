@@ -2262,6 +2262,18 @@
           "originY": 0.5,
           "values": {"name": "CricketBoyfriend"},
           "groupName": null
+        },
+        {
+          "x": 2973,
+          "y": 859,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world map/landmarks/great tower cap.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
