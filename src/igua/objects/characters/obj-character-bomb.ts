@@ -5,9 +5,7 @@ import { objIndexedSprite } from "../utils/obj-indexed-sprite";
 const txsFishmongerBomb = Tx.Town.Ball.FishmongerBomb.split({ count: 2 });
 const txsFishmongerBombDefused = Tx.Town.Ball.FishmongerBombDefused.split({ count: 2 });
 
-export function objCharacterBomb() {
-    let isDefused = false;
-
+export function objCharacterBomb(isDefused = false) {
     const api = {
         get isDefused() {
             return isDefused;

@@ -1,5 +1,6 @@
+import { Sfx } from "../../../assets/sounds";
 import { Coro } from "../../../lib/game-engine/routines/coro";
-import { factor, interp, interpv } from "../../../lib/game-engine/routines/interp";
+import { interp, interpv } from "../../../lib/game-engine/routines/interp";
 import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { Integer } from "../../../lib/math/number-alias-types";
 import { Rng } from "../../../lib/math/rng";
@@ -16,8 +17,17 @@ import { objCharacterBomb } from "../characters/obj-character-bomb";
 import { objFxRipple } from "../effects/obj-fx-ripple";
 import { objProjectileCircle } from "./obj-projectile-circle";
 
+const countdownSfxs = [
+    null,
+    Sfx.Enemy.Miffed.Bomb.One,
+    Sfx.Enemy.Miffed.Bomb.Two,
+    Sfx.Enemy.Miffed.Bomb.Three,
+    Sfx.Enemy.Miffed.Bomb.Four,
+    Sfx.Enemy.Miffed.Bomb.Five,
+];
+
 export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args) {
-    return objCharacterBomb()
+    return objCharacterBomb(true)
         .mixin(mxnPhysics, { physicsRadius: 8, physicsOffset: [0, -8], gravity: 0.05 })
         .handles("moved", (self, event) => {
             if (event.hitGround) {
@@ -27,14 +37,18 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
         .mixin(mxnDestroyOnStatusDeath, args.attacker)
         .mixin(mxnYell)
         .coro(function* (self) {
-            self.objCharacterBomb.isDefused = true;
             yield () => self.speed.y >= 0;
             yield () => self.isOnGround;
             self.objCharacterBomb.isDefused = false;
             const detonateObj = container()
                 .coro(function* () {
                     for (let i = 0; i < args.pulsesCount; i++) {
-                        self.mxnYell.yell((args.pulsesCount - i) + "...");
+                        const count = args.pulsesCount - i;
+                        const sfx = countdownSfxs[count];
+                        if (sfx) {
+                            self.play(sfx.rate(0.99, 1.01), false);
+                        }
+                        self.mxnYell.yell(count + "...");
                         const radius = (i + 1) / args.pulsesCount * args.radius;
                         const rippleObj = objFxRipple(
                             {
@@ -61,6 +75,8 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
                         yield () => rippleObj.destroyed;
                         yield sleep(50);
                     }
+
+                    self.play(Sfx.Interact.BombExplode.rate(0.98, 1.02));
 
                     objProjectileCircle()
                         .mixin(mxnRpgAttack, args)

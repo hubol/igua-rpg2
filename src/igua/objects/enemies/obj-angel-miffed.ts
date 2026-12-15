@@ -799,6 +799,8 @@ export function objAngelMiffed(variantId: VariantId) {
                 }
             }
 
+            obj.play(Sfx.Enemy.Miffed.Bomb.Throw.rate(0.95, 1.05));
+
             objProjectileDefusableBomb({
                 attack: atks.bomb,
                 pulsesCount,
