@@ -30,7 +30,7 @@ export namespace OgmoEntities {
   export type Idol = OgmoFactory.EntityBase<{ name: string; depth: number }> & { uid: number };
   export type StashPocket = OgmoFactory.EntityBase<{ name: string; depth: number }> & { uid: number };
   export type PlayerDev = OgmoFactory.EntityBase<{ name: string; depth: number }>;
-  export type EnemyMiffed = OgmoFactory.EntityBase<{ name: string; depth: number; variant: "level0" | "level1" | "level2" | "level3" | "level4" | "level5" | "level6" }> & { uid: number };
+  export type EnemyMiffed = OgmoFactory.EntityBase<{ name: string; depth: number; variant: "level0" | "level1" | "level2" | "level3" | "level4" | "level5" }> & { uid: number };
   export type EnemyCactus = OgmoFactory.EntityBase<{ variant: "level0" | "level1" | "level2"; name: string; depth: number }>;
   export type WeightedPedestal = OgmoFactory.EntityBase<{ requiredFlopsCount: number; name: string; depth: number }> & { uid: number };
   export type IntelligenceSign = OgmoFactory.EntityBase<{ title: string; message: string; min: number; max: number; name: string; depth: number }>;
@@ -170,6 +170,7 @@ export namespace OgmoEntities {
   export type EnemyStupid = OgmoFactory.EntityBase<{ variant: "level0" | "level1"; name: string; depth: number }>;
   export type HomunculusNpc = OgmoFactory.EntityBase<{ variantId: "Flame" | "Earth" | "Forest" | "Water" | "Light" | "Skies"; name: string; depth: number }>;
   export type EnemyPuller = OgmoFactory.EntityBase<{ variant: "level0"; name: string; depth: number }>;
+  export type BoneChest = OgmoFactory.EntityBase<{ name: string; depth: number }> & { uid: number };
 }
 
 export interface OgmoEntityResolverBase {
@@ -228,4 +229,5 @@ export interface OgmoEntityResolverBase {
   EnemyStupid: (entity: OgmoEntities.EnemyStupid) => unknown;
   HomunculusNpc: (entity: OgmoEntities.HomunculusNpc) => unknown;
   EnemyPuller: (entity: OgmoEntities.EnemyPuller) => unknown;
+  BoneChest: (entity: OgmoEntities.BoneChest) => unknown;
 }

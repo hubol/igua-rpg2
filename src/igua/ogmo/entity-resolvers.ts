@@ -25,6 +25,7 @@ import { objAngelSpikeBall } from "../objects/enemies/obj-angel-spike-ball";
 import { objAngelStupid } from "../objects/enemies/obj-angel-stupid";
 import { objAngelSuggestive } from "../objects/enemies/obj-angel-suggestive";
 import { objEsotericBinocularViewer } from "../objects/esoteric/obj-esoteric-binocular-viewer";
+import { objEsotericBoneChest } from "../objects/esoteric/obj-esoteric-bone-chest";
 import { objEsotericClock } from "../objects/esoteric/obj-esoteric-clock";
 import { objEsotericDial } from "../objects/esoteric/obj-esoteric-dial";
 import { objEsotericOutOfOrderSign } from "../objects/esoteric/obj-esoteric-out-of-order-sign";
@@ -159,6 +160,7 @@ export const OgmoEntityResolvers = {
     OutOfOrderSign: objEsotericOutOfOrderSign,
     HomunculusNpc: (entity: OgmoEntities.HomunculusNpc) => objCharacterHomunculus(entity.values.variantId),
     ProjectileOkRegion: objEnvironmentProjectileOkRegion,
+    BoneChest: (entity: OgmoEntities.BoneChest) => objEsotericBoneChest(),
 };
 
 const __checkedOgmoEntityResolvers: OgmoEntityResolverBase = OgmoEntityResolvers;
