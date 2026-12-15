@@ -564,5 +564,6 @@ function objFishmongerBomb(name: string) {
             if (hookedObj.isDefused) {
                 Rpg.experience.reward.computer.onInteract("small_task");
             }
-        });
+        })
+        .zIndexed(ZIndex.Entities);
 }

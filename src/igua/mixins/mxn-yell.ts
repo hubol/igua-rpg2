@@ -13,6 +13,10 @@ export function mxnYell(obj: DisplayObject) {
         .invisible()
         .step(self => self.visible = life-- > 0)
         .step(self => {
+            if (obj.destroyed) {
+                self.destroy();
+                return;
+            }
             if (!self.visible) {
                 return;
             }

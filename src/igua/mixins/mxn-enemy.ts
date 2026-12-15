@@ -2,6 +2,7 @@ import { Container, DisplayObject, Rectangle } from "pixi.js";
 import { Sfx } from "../../assets/sounds";
 import { Instances } from "../../lib/game-engine/instances";
 import { Coro } from "../../lib/game-engine/routines/coro";
+import { Integer, Unit } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { clone } from "../../lib/object/clone";
 import { layers } from "../globals";
@@ -99,6 +100,7 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
         leftEyeInjuredStepsCount = Rng.intc(12, 20);
     }
 
+    // TODO I wonder if it should return a dummy
     function getProjectileOkObj(): DisplayObject | null {
         return Instances(
             objEnvironmentProjectileOkRegion,
@@ -108,6 +110,26 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
 
     function getProjectileOkBounds(): Rectangle | null {
         return getProjectileOkObj()?.getWorldBounds() ?? null;
+    }
+
+    interface ProjectileOkAnalysis {
+        left: number;
+        right: number;
+        width: number;
+    }
+
+    function getProjectileOkAnalysis(): ProjectileOkAnalysis | null {
+        const bounds = getProjectileOkBounds();
+        if (!bounds) {
+            return null;
+        }
+        const left = obj.x - bounds.x;
+        const right = bounds.width - left;
+        return {
+            left,
+            right,
+            width: bounds.width,
+        };
     }
 
     let leftEyeInjuredStepsCount = -1;
@@ -150,6 +172,7 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
                 dramaStagger,
                 getProjectileOkBounds,
                 getProjectileOkObj,
+                getProjectileOkAnalysis,
                 soulAnchorObj: args.soulAnchorObj ?? obj,
                 expressGeneralInjury,
             },

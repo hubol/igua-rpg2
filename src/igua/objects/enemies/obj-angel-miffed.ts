@@ -36,6 +36,7 @@ import { objFxSpiritualRelease } from "../effects/obj-fx-spiritual-release";
 import { objFxStarburst54 } from "../effects/obj-fx-startburst-54";
 import { objGroundSpawner } from "../obj-ground-spawner";
 import { objProjectileArrow } from "../projectiles/obj-projectile-arrow";
+import { objProjectileDefusableBomb } from "../projectiles/obj-projectile-defusable-bomb";
 import { objProjectileFlameColumn } from "../projectiles/obj-projectile-flame-column";
 import { objProjectileFlameOrb } from "../projectiles/obj-projectile-flame-orb";
 import { objProjectileHellSnake } from "../projectiles/obj-projectile-hell-snake";
@@ -376,7 +377,8 @@ type Feature =
     | "flee"
     | "fist_slam"
     | "dive"
-    | "shoot_arrow";
+    | "shoot_arrow"
+    | "throw_bomb";
 
 const variants = {
     level0: {
@@ -406,6 +408,11 @@ const variants = {
     },
     level5: {
         features: new Set<Feature>(["flee", "homing_magic_flame", "homing_magic_poison", "shoot_arrow"]),
+        rank: ranks.level5,
+        theme: themes.raptor,
+    },
+    level6: {
+        features: new Set<Feature>(["flee", "throw_bomb", "homing_magic_flame"]),
         rank: ranks.level5,
         theme: themes.raptor,
     },
@@ -714,6 +721,40 @@ export function objAngelMiffed(variantId: VariantId) {
                 }
             }
         },
+        *throwBomb(pulsesCount: Integer) {
+            obj.speed.y = -1.67;
+            yield () => obj.speed.y >= 0;
+
+            const analysis = obj.mxnEnemy.getProjectileOkAnalysis();
+            let throwDirection = -Math.sign(obj.mxnDetectPlayer.relativePosition.x) || Rng.intp();
+            if (analysis) {
+                if (analysis.right < 64) {
+                    throwDirection = -1;
+                }
+                else if (analysis.left < 64) {
+                    throwDirection = 1;
+                }
+                else {
+                    const right = analysis.right - obj.mxnDetectPlayer.relativePosition.x;
+                    const left = analysis.left + obj.mxnDetectPlayer.relativePosition.x;
+
+                    throwDirection = (right - left) > 0 ? 1 : -1;
+                }
+            }
+
+            objProjectileDefusableBomb({
+                attack: atks.bomb,
+                pulsesCount,
+                radius: 750,
+                attacker: obj.status,
+                damageTargetsOnce: true,
+            })
+                .at(obj)
+                .show()
+                .speed.at(throwDirection * 6, -2);
+
+            yield sleep(3000);
+        },
     };
 
     const conscience = {
@@ -790,6 +831,10 @@ export function objAngelMiffed(variantId: VariantId) {
 
                 if (features.has("flee")) {
                     yield* moves.flee();
+                }
+
+                if (features.has("throw_bomb")) {
+                    yield* moves.throwBomb(obj.status.health / obj.status.healthMax < 0.5 ? 3 : 4);
                 }
 
                 iterationsCount++;
@@ -932,6 +977,9 @@ const atks = {
     }),
     bodySlamStarburst: RpgAttack.create({
         physical: 40,
+    }),
+    bomb: RpgAttack.create({
+        physical: 125,
     }),
     fistSwing: RpgAttack.create({
         physical: 25,

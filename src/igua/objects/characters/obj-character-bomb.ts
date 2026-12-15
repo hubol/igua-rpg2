@@ -1,6 +1,5 @@
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
-import { ZIndex } from "../../core/scene/z-index";
 import { objIndexedSprite } from "../utils/obj-indexed-sprite";
 
 const txsFishmongerBomb = Tx.Town.Ball.FishmongerBomb.split({ count: 2 });
@@ -33,6 +32,5 @@ export function objCharacterBomb() {
         .step(self => {
             self.textures = api.isDefused ? txsFishmongerBombDefused : txsFishmongerBomb;
             self.textureIndex = (self.textureIndex + 0.1) % 2;
-        })
-        .zIndexed(ZIndex.Entities);
+        });
 }
