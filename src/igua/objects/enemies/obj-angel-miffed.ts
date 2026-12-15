@@ -367,6 +367,23 @@ const ranks = {
             healthMax: 150,
         },
     }),
+    level6: RpgEnemyRank.create({
+        loot: {
+            tier0: [
+                { kind: "pocket_item", id: "BoneTypeA", count: 15, weight: 60 },
+                { kind: "pocket_item", id: "BoneTypeA", count: 20, weight: 30 },
+                { kind: "pocket_item", id: "BoneTypeA", count: 25, weight: 10 },
+            ],
+            tier1: [
+                { kind: "pocket_item", id: "BoneTypeA", count: 15, weight: 60 },
+                { kind: "pocket_item", id: "BoneTypeA", count: 20, weight: 30 },
+                { kind: "pocket_item", id: "BoneTypeA", count: 25, weight: 10 },
+            ],
+        },
+        status: {
+            healthMax: 225,
+        },
+    }),
 } satisfies Record<string, RpgEnemyRank.Model>;
 
 type Feature =
@@ -413,7 +430,7 @@ const variants = {
     },
     level6: {
         features: new Set<Feature>(["flee", "throw_bomb", "homing_magic_flame"]),
-        rank: ranks.level5,
+        rank: ranks.level6,
         theme: themes.raptor,
     },
 };
