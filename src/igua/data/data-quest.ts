@@ -516,6 +516,36 @@ export namespace DataQuest {
                     countCompletions: "once",
                 },
             },
+            "DungeonBones.Treasure": {
+                flags: {
+                    openedBoneChestUids: new Set<Integer>(),
+                },
+                items: {
+                    keyItem: { kind: "key_item", id: "BoneKey" },
+                },
+                reward: {
+                    kind: "shuffle",
+                    drops: [
+                        { kind: "currency", id: "valuables", count: 1 },
+                        { kind: "currency", id: "valuables", count: 25 },
+                        { kind: "currency", id: "valuables", count: 50 },
+                        { kind: "currency", id: "valuables", count: 100 },
+                        { kind: "currency", id: "valuables", count: 150 },
+                        { kind: "currency", id: "valuables", count: 200 },
+                        { kind: "currency", id: "valuables", count: 250 },
+                        { kind: "currency", id: "valuables", count: 333 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 1 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 2 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 4 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 8 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 16 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 32 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 64 },
+                        { kind: "pocket_item", id: "BoneTypeA", count: 128 },
+                        // TODO need a cool equipment!!!
+                    ],
+                },
+            },
             __Fallback__: {
                 items: null,
                 flags: null,
@@ -579,6 +609,11 @@ export namespace DataQuest {
             extend: Extend;
         }
 
+        export interface Shuffle {
+            kind: "shuffle";
+            drops: Array<Drop>;
+        }
+
         export interface Repeat {
             kind: "repeat";
             drop: Drop;
@@ -599,7 +634,9 @@ export namespace DataQuest {
         }
     }
 
-    export type Reward = (Reward.InOrder | Reward.Repeat | Reward.Single | Reward.Nothing) & Reward.Base;
+    export type Reward =
+        & (Reward.InOrder | Reward.Repeat | Reward.Single | Reward.Shuffle | Reward.Nothing)
+        & Reward.Base;
 
     export type Id = DataLib.Id<typeof manifest>;
     export type Flags<TId> = TId extends Id ? typeof manifest[TId]["flags"] : never;

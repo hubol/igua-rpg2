@@ -15,7 +15,184 @@
       "gridCellHeight": 8,
       "gridCellsX": 125,
       "gridCellsY": 35,
-      "entities": []
+      "entities": [
+        {
+          "name": "Marker",
+          "id": 0,
+          "_eid": "73148747",
+          "x": 80,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 1,
+          "_eid": "73148747",
+          "x": 136,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 2,
+          "_eid": "73148747",
+          "x": 192,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 3,
+          "_eid": "73148747",
+          "x": 248,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 4,
+          "_eid": "73148747",
+          "x": 304,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 5,
+          "_eid": "73148747",
+          "x": 360,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 6,
+          "_eid": "73148747",
+          "x": 416,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 7,
+          "_eid": "73148747",
+          "x": 472,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 8,
+          "_eid": "73148747",
+          "x": 528,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 9,
+          "_eid": "73148747",
+          "x": 584,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 10,
+          "_eid": "73148747",
+          "x": 640,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 11,
+          "_eid": "73148747",
+          "x": 696,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 12,
+          "_eid": "73148747",
+          "x": 752,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 13,
+          "_eid": "73148747",
+          "x": 808,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 14,
+          "_eid": "73148747",
+          "x": 864,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 15,
+          "_eid": "73148747",
+          "x": 920,
+          "y": 208,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffffff",
+          "values": {"name": "", "depth": 0}
+        }
+      ]
     },
     {
       "name": "RegionEntities",
@@ -139,182 +316,6 @@
           "originX": 20,
           "originY": 19,
           "values": {"exitSceneName": "scnDungeonBonesDeeper", "exitCheckpointName": "fromTreasure", "level": 2, "name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 3,
-          "_eid": "37570732",
-          "x": 80,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737609605400,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 4,
-          "_eid": "37570732",
-          "x": 136,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737609976701,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 5,
-          "_eid": "37570732",
-          "x": 192,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737610137902,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 6,
-          "_eid": "37570732",
-          "x": 248,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737610360703,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 7,
-          "_eid": "37570732",
-          "x": 304,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737610931604,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 8,
-          "_eid": "37570732",
-          "x": 360,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737610931605,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 9,
-          "_eid": "37570732",
-          "x": 416,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737610931606,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 10,
-          "_eid": "37570732",
-          "x": 472,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737610931607,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 11,
-          "_eid": "37570732",
-          "x": 528,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231108,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 12,
-          "_eid": "37570732",
-          "x": 584,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231109,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 13,
-          "_eid": "37570732",
-          "x": 640,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231110,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 14,
-          "_eid": "37570732",
-          "x": 696,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231111,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 15,
-          "_eid": "37570732",
-          "x": 752,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231112,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 16,
-          "_eid": "37570732",
-          "x": 808,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231113,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 17,
-          "_eid": "37570732",
-          "x": 864,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231114,
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "BoneChest",
-          "id": 18,
-          "_eid": "37570732",
-          "x": 920,
-          "y": 208,
-          "originX": 16,
-          "originY": 20,
-          "uid": 179737611231115,
-          "values": {"name": "", "depth": 0}
         }
       ]
     },

@@ -258,7 +258,7 @@
           "originX": 22,
           "originY": 39,
           "flippedX": false,
-          "values": {"name": "fromDeeper", "depth": 0, "overrideFlipX": "retainFromPreviousScene"}
+          "values": {"name": "fromTreasure", "depth": 0, "overrideFlipX": "retainFromPreviousScene"}
         }
       ]
     },
@@ -501,7 +501,7 @@
           "y": 936,
           "originX": 13,
           "originY": 12,
-          "values": {"objId": "objAngelBallon", "name": "WizardStatue", "depth": 0}
+          "values": {"objId": "objEsotericWizardOfTheSkiesStatue", "name": "WizardStatue", "depth": 0}
         },
         {
           "name": "EnemyMiffed",
@@ -512,7 +512,7 @@
           "originX": 22,
           "originY": 41,
           "uid": 179729969820200,
-          "values": {"name": "BottomEnemy", "depth": 0, "variant": "level0"}
+          "values": {"name": "BottomEnemy", "depth": 0, "variant": "level6"}
         },
         {
           "name": "Door",

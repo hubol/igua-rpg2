@@ -1,4 +1,5 @@
 import { Integer } from "../../lib/math/number-alias-types";
+import { PseudoRng, Rng } from "../../lib/math/rng";
 import { CacheMap } from "../../lib/object/cache-map";
 import { clone } from "../../lib/object/clone";
 import { DataQuest } from "../data/data-quest";
@@ -31,6 +32,8 @@ export class RpgQuests {
 namespace RpgQuests {
     export type State = Partial<Record<DataQuest.Id, RpgQuest.State<unknown>>>;
 }
+
+const prng = new PseudoRng();
 
 export class RpgQuest<TId extends DataQuest.Id | unknown = unknown> {
     constructor(
@@ -73,6 +76,14 @@ export class RpgQuest<TId extends DataQuest.Id | unknown = unknown> {
         if (reward.kind === "repeat") {
             // TODO not sure semantics of isExtended for repeat rewards
             return { drops: DataQuest.Reward.Drop.flatten(reward.drop), isExtended: false };
+        }
+
+        if (reward.kind === "shuffle") {
+            const seriesCount = Math.floor(this._state.timesCompleted / reward.drops.length);
+            prng.seed = this._state.seed + 999 * seriesCount;
+            const shuffled = prng.shuffle([...reward.drops]);
+            const drop = shuffled[this._state.timesCompleted % reward.drops.length];
+            return { drops: DataQuest.Reward.Drop.flatten(drop), isExtended: seriesCount >= 1 };
         }
 
         let drop = reward.drops[this._state.timesCompleted] ?? null;
@@ -119,6 +130,7 @@ export class RpgQuest<TId extends DataQuest.Id | unknown = unknown> {
         return {
             timesCompleted: 0,
             flags: initialFlags,
+            seed: Rng.int(214748364, 2147483647),
         };
     }
 }
@@ -127,6 +139,7 @@ export namespace RpgQuest {
     export interface State<TFlags> {
         timesCompleted: Integer;
         flags: TFlags;
+        seed: Integer;
     }
 
     export type Reward = { drops: DataQuest.Reward.Drop.Type.Flattened; isExtended: boolean } | null;

@@ -415,9 +415,9 @@ const ranks = {
                 { kind: "pocket_item", id: "BoneTypeA", count: 25, weight: 10 },
             ],
             tier1: [
-                { kind: "pocket_item", id: "BoneTypeA", count: 15, weight: 60 },
-                { kind: "pocket_item", id: "BoneTypeA", count: 20, weight: 30 },
-                { kind: "pocket_item", id: "BoneTypeA", count: 25, weight: 10 },
+                { kind: "key_item", id: "BoneKey", count: 2, weight: 60 },
+                { kind: "key_item", id: "BoneKey", count: 3, weight: 30 },
+                { kind: "key_item", id: "BoneKey", count: 4, weight: 10 },
             ],
         },
         status: {
