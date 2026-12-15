@@ -35,7 +35,7 @@ export namespace DataFact {
             },
             WindEnergy: {
                 heading: "About wind",
-                messages: ["Wind energy is a different kind of type of energy.", "Comes from the wind, you see?"],
+                messages: ["Wind energy is a different kind of type of energy.", "Comes from the skies, you see?"],
             },
             GamblingTip: {
                 heading: "Gambling tip",
