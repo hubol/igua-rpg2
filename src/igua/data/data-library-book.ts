@@ -3,7 +3,7 @@ import { txt } from "../../lib/pixi/txt";
 import { objFigureInputActionControl } from "../objects/figures/obj-figure-action-control";
 
 export namespace DataLibraryBook {
-    export type SubjectId = "combat" | "spirit";
+    export type SubjectId = "combat" | "spirit" | "spells";
 
     export interface Catalog {
         locationSeed: Integer;
@@ -104,6 +104,28 @@ export namespace DataLibraryBook {
                         "1. Doctor Sprite - Indiana University Infirmary",
                         "2. The Owl - Ohio Cemetery",
                         "Please note that agents are entitled to charge a fee to modify respawn locations.",
+                    ],
+                },
+            ],
+        },
+        spells: {
+            locationSeed: 11111111111111,
+            books: [
+                {
+                    title: "What is EmoP?",
+                    pages: [
+                        "EmoP is short for \"Emotional Power\".",
+                        "Spells require your EmoP to be at your Max EmoP in order to be cast.",
+                        "When you cast a spell, your EmoP will be reduced to zero.",
+                        "Thankfully, EmoP is replenished gradually.",
+                    ],
+                },
+                {
+                    title: "The Costs and Requirements of Spells",
+                    pages: [
+                        "Some spells require that you have a certain number of pocket items.",
+                        "Other spells might require that you have a key, such as a Flop Blind Box.",
+                        "Certain spells may consume these required items on each cast.",
                     ],
                 },
             ],

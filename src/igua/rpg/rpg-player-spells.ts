@@ -59,6 +59,10 @@ export class RpgPlayerSpells {
         return this._buffs.getAggregatedBuffs().combat.spells.maxPower;
     }
 
+    get power() {
+        return this._state.power;
+    }
+
     static createState(): RpgPlayerSpells.State {
         return {
             power: 0,

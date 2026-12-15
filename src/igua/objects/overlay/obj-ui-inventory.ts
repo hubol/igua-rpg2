@@ -188,6 +188,9 @@ Strength: ${Rpg.character.attributes.strength}
 HP: ${Rpg.character.status.health} / ${Rpg.character.status.healthMax}
 ${
                 [
+                    Rpg.character.spells.maxPower > 0
+                        ? `EmoP: ${Rpg.character.spells.power} / ${Rpg.character.spells.maxPower}`
+                        : "",
                     `Face Phys ATK: ${Rpg.character.meleeFaceAttack.physical}`,
                     Rpg.character.meleeFaceAttack.emotional
                         ? `Face Emo ATK: ${Rpg.character.meleeFaceAttack.emotional}`
