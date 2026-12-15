@@ -2,12 +2,14 @@ import { Coro } from "../../../lib/game-engine/routines/coro";
 import { factor, interp, interpv } from "../../../lib/game-engine/routines/interp";
 import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { Integer } from "../../../lib/math/number-alias-types";
+import { Rng } from "../../../lib/math/rng";
 import { container } from "../../../lib/pixi/container";
 import { ZIndex } from "../../core/scene/z-index";
 import { mxnDestroyOnStatusDeath } from "../../mixins/mxn-destroy-on-status-death";
 import { mxnInteract } from "../../mixins/mxn-interact";
 import { mxnPhysics } from "../../mixins/mxn-physics";
 import { mxnRpgAttack, MxnRpgAttackArgs } from "../../mixins/mxn-rpg-attack";
+import { mxnSparkling } from "../../mixins/mxn-sparkling";
 import { mxnYell } from "../../mixins/mxn-yell";
 import { Rpg } from "../../rpg/rpg";
 import { objCharacterBomb } from "../characters/obj-character-bomb";
@@ -38,16 +40,21 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
                             {
                                 radius: 0,
                                 stroke: 15,
-                                tint: 0xffffff,
+                                tint: 0x5FFAFF,
                             },
                             {
                                 radius: radius * 1,
                                 stroke: 1,
-                                tint: 0xffffff,
+                                tint: 0xB5FDFF,
                             },
                         )
                             .mxnFxFactor.play(900, factor.sine)
+                            .mixin(mxnSparkling)
                             .at(self)
+                            .step(self => {
+                                self.sparklesTint = Rng.bool() ? 0xFF57EE : 0xFF0095;
+                                self.sparklesPerFrame = 1;
+                            })
                             .show();
                         yield () => rippleObj.destroyed;
                         yield sleep(100);
@@ -66,7 +73,8 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
                             yield interp(self, "alpha").to(0).over(250);
                             self.destroy();
                         })
-                        .show();
+                        .show()
+                        .objProjectileCircle.tint = 0x5FFAFF;
 
                     self.destroy();
                 })
