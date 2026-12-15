@@ -48,7 +48,7 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
                                 tint: 0xB5FDFF,
                             },
                         )
-                            .mxnFxFactor.play(900, factor.sine)
+                            .mxnFxFactor.play(950)
                             .mixin(mxnSparkling)
                             .at(self)
                             .step(self => {
@@ -56,8 +56,10 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
                                 self.sparklesPerFrame = 1;
                             })
                             .show();
+
+                        rippleObj.alpha = 0.5;
                         yield () => rippleObj.destroyed;
-                        yield sleep(100);
+                        yield sleep(50);
                     }
 
                     objProjectileCircle()
