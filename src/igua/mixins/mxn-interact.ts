@@ -52,15 +52,17 @@ function getPlayerOverlapScore(interactObj: MxnInteract) {
         return -1;
     }
 
+    const score = 1 + interactObj.interact.priority;
+
     if (!playerObj.head.collides(collideObj)) {
-        return 1;
+        return score;
     }
 
     if (interactObj.is(mxnHasHead) && interactObj.mxnHead.obj.collides(playerObj)) {
-        return 2;
+        return score + 0.1;
     }
 
-    return interactObj.interact.hotspotObj?.collides(playerObj.head) ? 2 : 1;
+    return score + (interactObj.interact.hotspotObj?.collides(playerObj.head) ? 0.1 : 0);
 }
 
 export function mxnInteract(obj: DisplayObject, interactFn: () => void, hotspotObj = Null<DisplayObject>()) {
@@ -77,6 +79,7 @@ export function mxnInteract(obj: DisplayObject, interactFn: () => void, hotspotO
         hotspotObj,
         // TOOD should this be an event?!?!!?
         onInteract: interactFn,
+        priority: 0,
     };
 
     return obj

@@ -3,6 +3,7 @@ import { factor, interp, interpv } from "../../../lib/game-engine/routines/inter
 import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { Integer } from "../../../lib/math/number-alias-types";
 import { container } from "../../../lib/pixi/container";
+import { ZIndex } from "../../core/scene/z-index";
 import { mxnDestroyOnStatusDeath } from "../../mixins/mxn-destroy-on-status-death";
 import { mxnInteract } from "../../mixins/mxn-interact";
 import { mxnPhysics } from "../../mixins/mxn-physics";
@@ -28,10 +29,10 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
             yield () => self.speed.y >= 0;
             yield () => self.isOnGround;
             self.objCharacterBomb.isDefused = false;
-            self.mxnYell.yell("Armed!");
             const detonateObj = container()
                 .coro(function* () {
                     for (let i = 0; i < args.pulsesCount; i++) {
+                        self.mxnYell.yell((args.pulsesCount - i) + "...");
                         const radius = (i + 1) / args.pulsesCount * args.radius;
                         const rippleObj = objFxRipple(
                             {
@@ -79,10 +80,13 @@ export function objProjectileDefusableBomb(args: objProjectileDefusableBomb.Args
                 detonateObj.destroy();
             });
 
+            interactObj.interact.priority = 1;
+
             yield () => detonateObj.destroyed;
             yield interpv(self.scale).steps(3).to(0, 0).over(500);
             self.destroy();
-        });
+        })
+        .zIndexed(ZIndex.CharacterEntities);
 }
 
 namespace objProjectileDefusableBomb {
