@@ -124,8 +124,7 @@ export function scnLibraryOnTheBorder() {
                     "What is going on here?",
                     "I want to learn about fighting",
                     "I want to learn about my spirit",
-                    // TODO referred to by wizard, unimplemented
-                    // "I want to learn about spells",
+                    Rpg.character.receivedSpellEducation ? "I want to learn about spells" : null,
                     // TODO these are unimplemented
                     // "I want to learn about angels",
                     // "I want to learn about shoes",
@@ -140,6 +139,7 @@ export function scnLibraryOnTheBorder() {
                 const responses = new Array<BookSubjectResponse>(
                     { result: 1, interestedInText: "combat", bookSubjectId: "combat" },
                     { result: 2, interestedInText: "your spirit", bookSubjectId: "spirit" },
+                    { result: 3, interestedInText: "spells", bookSubjectId: "spells" },
                 );
 
                 if (result === 0) {
