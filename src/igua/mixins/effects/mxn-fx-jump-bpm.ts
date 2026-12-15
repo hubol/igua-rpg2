@@ -10,7 +10,7 @@ export function mxnFxJumpBpm(obj: MxnPhysics, args: mxnFxJumpBpm.Args) {
 
     return obj
         .merge({ mxnFxJumpBpm: api })
-        .mixin(mxnBpm, args)
+        .mixin(mxnBpm, { ...args, measureLength: 1 / 4 })
         .coro(function* (self) {
             while (true) {
                 yield () => self.isOnGround && self.speed.y >= 0 && api.isJumping;

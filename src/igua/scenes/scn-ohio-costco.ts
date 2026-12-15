@@ -2,6 +2,9 @@ import { DisplayObject } from "pixi.js";
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { NoAtlasTx } from "../../assets/no-atlas-textures";
+import { Sfx } from "../../assets/sounds";
+import { Rng } from "../../lib/math/rng";
+import { container } from "../../lib/pixi/container";
 import { range } from "../../lib/range";
 import { Check } from "../../lib/types/check";
 import { Null } from "../../lib/types/null";
@@ -15,6 +18,7 @@ import { DramaMisc } from "../drama/drama-misc";
 import { dramaShop } from "../drama/drama-shop";
 import { DramaWallet } from "../drama/drama-wallet";
 import { ask, show } from "../drama/show";
+import { mxnBpm } from "../mixins/mxn-bpm";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { objEsotericHotDogCondimentDispenser } from "../objects/esoteric/obj-esoteric-hot-dog-condiment-dispenser";
 import { playerObj } from "../objects/obj-player";
@@ -30,6 +34,36 @@ export function scnOhioCostco() {
     enrichGreeterNpc(lvl);
     enrichHotdoggerNpc(lvl);
     enrichShelves(lvl);
+    enrichSign(lvl);
+}
+
+function enrichSign(lvl: LvlType.OhioCostco) {
+    let lyricRequested = false;
+
+    container()
+        .mixin(mxnBpm, { bpm: 148, mzk: Mzk.PenultimateRainbow, measureLength: 1 / 8 })
+        .coro(function* (self) {
+            while (true) {
+                yield self.mxnBpm.onMeasureChange;
+                if (lyricRequested && Rng.float() > 0.25) {
+                    Sfx.Character.Hardhat.Drum.Snare.gain(0.5).pan(0.5 * Rng.intp()).play();
+                }
+            }
+        })
+        .show();
+
+    lvl.Sign
+        .mixin(mxnBpm, { bpm: 148, mzk: Mzk.PenultimateRainbow, measureLength: 1 / 2 })
+        .handles("mxnSpeaker.speakingStarted", () => lyricRequested = true)
+        .coro(function* (self) {
+            while (true) {
+                yield () => lyricRequested;
+                yield self.mxnBpm.onMeasureChange;
+                lyricRequested = false;
+                const sfxInstance = self.playInstance(Sfx.Esoteric.CostcoLyrics);
+                yield () => sfxInstance.ended;
+            }
+        });
 }
 
 function enrichShelves(lvl: LvlType.OhioCostco) {

@@ -33,7 +33,7 @@ export function objEsotericGhostFace() {
         })
         // TODO i think bpm should be attached to music
         // Also wouldn't it be cool if the face could be agnostic of this music?
-        .mixin(mxnBpm, { mzk: Mzk.OldWays, bpm: 120 })
+        .mixin(mxnBpm, { mzk: Mzk.OldWays, bpm: 120, measureLength: 1 / 8 })
         .coro(function* (self) {
             mouthObj.controls.frowning = true;
             mouthObj.controls.agapeUnit = Rng.int(2);
