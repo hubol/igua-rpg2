@@ -266,3 +266,5 @@ function mxnHeadstone(obj: Container) {
         .mixin(mxnSparkling)
         .step(self => self.sparklesTint = Rng.item(headstoneSparkleTints));
 }
+
+scnOhioCemetery.headstoneSparkleTints = headstoneSparkleTints;
