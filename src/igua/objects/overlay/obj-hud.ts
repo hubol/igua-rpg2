@@ -476,6 +476,12 @@ function objPocketSlotInfo(slot: RpgPocketSlot, isExtra: boolean) {
     const prefixText = isExtra ? "Your extra pocket has " : "Your pocket has ";
     const prefixTextObj = objText.MediumIrregular(prefixText, { tint: Consts.StatusTextTint });
     const suffixTextObj = objText.MediumIrregular("", { tint: Consts.StatusTextTint });
+    const deltaObj = objUiDelta({
+        valueProvider: () => slot.count,
+        bgNegativeTint: 0xff0000,
+        bgPositiveTint: 0x00ff00,
+        fgTint: 0xffffff,
+    });
 
     let appliedPocketItemId: RpgPocket.Item | null = null;
 
@@ -505,6 +511,7 @@ function objPocketSlotInfo(slot: RpgPocketSlot, isExtra: boolean) {
         prefixTextObj,
         suffixTextObj,
         figureContainerObj,
+        deltaObj,
     )
         .step(() => {
             suffixTextObj.x = figureContainerObj.visible ? (figureContainerObj.x + 24) : prefixTextObj.width;
@@ -517,6 +524,7 @@ function objPocketSlotInfo(slot: RpgPocketSlot, isExtra: boolean) {
 
             prefixTextObj.seed = slot.count + 81_000;
             suffixTextObj.seed = slot.count + 80_000;
+            deltaObj.x = suffixTextObj.x + suffixTextObj.width + 4;
         });
 }
 
