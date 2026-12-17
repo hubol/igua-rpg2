@@ -249,14 +249,18 @@ function mxnSelect(obj: Container) {
         });
 }
 
-function createRemovedItemFigureObjAtPlayer(item: RpgInventory.Item) {
-    return objItemFigureWithTarget(item, DramaLib.Speaker.current)
+function createRemovedItemFigureObjAtPlayer(
+    item: RpgInventory.Item,
+    partialConfig?: Partial<DramaItem.TransferConfig>,
+) {
+    const config = getTransferConfig(partialConfig);
+    return objItemFigureWithTarget(item, config.speakerObj, config.speed)
         .handles("mxnFigureTransfer:transfered", (self) => {
             objFxBurst32().at(self).show();
             self.play(Sfx.Cutscene.Inventory.ItemDeliver.rate(0.9, 1.1));
             self.destroy();
         })
-        .at(playerObj)
+        .at(config.playerObj)
         .add(Rng.float(-8, 8), Rng.float(-32, -40))
         .show();
 }
@@ -264,8 +268,11 @@ function createRemovedItemFigureObjAtPlayer(item: RpgInventory.Item) {
 function createReceivedItemFigureObjAtSpeaker(
     item: RpgInventory.ReceivableItem,
     pocketReceiveResult?: RpgPocket.ReceiveResult,
+    partialConfig?: DramaItem.TransferConfig,
 ) {
-    return objItemFigureWithTarget(item, playerObj)
+    const config = getTransferConfig(partialConfig);
+
+    return objItemFigureWithTarget(item, config.playerObj, config.speed)
         .handles("mxnFigureTransfer:transfered", (self) => {
             if (item.kind === "equipment") {
                 objFxCollectEquipmentNotification().at(self).show();
@@ -286,7 +293,7 @@ function createReceivedItemFigureObjAtSpeaker(
             }
             self.destroy();
         })
-        .at(DramaLib.Speaker.getWorldCenter())
+        .at(DramaLib.Speaker.getWorldCenter(config.speakerObj))
         .add(Rng.float(-8, 8), Rng.float(-32, -40))
         .show();
 }
@@ -295,18 +302,40 @@ function sleepAfterRemoveIteration(index: Integer) {
     return sleepf(Math.max(1, 10 - index * 0.1));
 }
 
-function objItemFigureWithTarget(item: RpgInventory.ReceivableItem, targetObj: DisplayObject | null) {
+function objItemFigureWithTarget(
+    item: RpgInventory.ReceivableItem,
+    targetObj: DisplayObject | null,
+    speed: "default" | "fast",
+) {
     return DataItem.getFigureObj(item)
-        .mixin(mxnFxFigureTransfer, { targetObj })
+        .mixin(mxnFxFigureTransfer, { targetObj, rate: speed === "default" ? 1 : 2 })
         .coro(function* (self) {
             yield sleepf(2);
             self.play(Sfx.Cutscene.Inventory.ItemSummon.rate(0.9, 1.1));
         });
 }
 
+function getTransferConfig(config: Partial<DramaItem.TransferConfig> | undefined): DramaItem.TransferConfig {
+    return {
+        playerObj: config?.playerObj ?? playerObj,
+        speakerObj: config?.speakerObj ?? DramaLib.Speaker.current,
+        speed: config?.speed ?? "default",
+    };
+}
+
 export const DramaItem = {
     choose,
     createReceivedItemFigureObjAtSpeaker,
     createRemovedItemFigureObjAtPlayer,
+    getTransferConfig,
     sleepAfterRemoveIteration,
 };
+
+export namespace DramaItem {
+    export interface TransferConfig {
+        // TODO this probably makes more sense in terms of provider/recipient?
+        speakerObj: DisplayObject | null;
+        playerObj: DisplayObject;
+        speed: "default" | "fast";
+    }
+}

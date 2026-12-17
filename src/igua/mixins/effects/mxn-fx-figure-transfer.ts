@@ -9,6 +9,7 @@ import { container } from "../../../lib/pixi/container";
 interface MxnFxFigureTransferArgs {
     speed?: VectorSimple;
     gravity?: number;
+    rate?: number;
     targetObj: DisplayObject | null;
 }
 
@@ -17,6 +18,7 @@ export function mxnFxFigureTransfer(
     {
         speed = vnew(Rng.float(-1, 1), Rng.float(-2.5, -3.5)),
         gravity = Rng.float(0.1, 0.15),
+        rate = 1,
         targetObj,
     }: MxnFxFigureTransferArgs,
 ) {
@@ -28,8 +30,8 @@ export function mxnFxFigureTransfer(
         .dispatches<"mxnFigureTransfer:transfered">()
         .coro(function* (self) {
             yield* Coro.all([
-                interpv(self.scale).steps(3).to(1, 1).over(100),
-                interpvr(self).factor(factor.sine).translate(0, -6).over(100),
+                interpv(self.scale).steps(3).to(1, 1).over(100 / rate),
+                interpvr(self).factor(factor.sine).translate(0, -6).over(100 / rate),
             ]);
 
             const motionObj = container()
@@ -47,16 +49,16 @@ export function mxnFxFigureTransfer(
             if (targetObj) {
                 motionObj.destroy();
 
-                yield sleepf(10);
+                yield sleepf(10 / rate);
 
                 yield* Coro.race([
                     () => targetObj.destroyed,
-                    Coro.chain([sleepf(10), () => targetObj.collides(self)]),
-                    interpvr(self).factor(factor.sine).to(targetObj.getWorldCenter()).over(300),
+                    Coro.chain([sleepf(10 / rate), () => targetObj.collides(self)]),
+                    interpvr(self).factor(factor.sine).to(targetObj.getWorldCenter()).over(300 / rate),
                 ]);
             }
             else {
-                yield sleepf(90);
+                yield sleepf(90 / rate);
                 motionObj.destroy();
             }
 

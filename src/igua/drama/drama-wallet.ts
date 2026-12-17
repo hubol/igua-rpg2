@@ -18,6 +18,7 @@ import { Rpg } from "../rpg/rpg";
 import { RpgEconomy } from "../rpg/rpg-economy";
 import { RpgPlayerWallet } from "../rpg/rpg-player-wallet";
 import { ValuableChangeMaker } from "../systems/valuable-change-maker";
+import { DramaItem } from "./drama-item";
 import { DramaLib } from "./drama-lib";
 import { ask, show } from "./show";
 
@@ -33,19 +34,21 @@ function getCurrencyToSpawn(total: number) {
 function* rewardValuables(
     total: number,
     reason: RpgPlayerWallet.EarnReason = "default",
+    transferConfig?: Partial<DramaItem.TransferConfig>,
 ) {
+    const config = DramaItem.getTransferConfig(transferConfig);
     const currencyToSpawn = getCurrencyToSpawn(total);
     const msDelayGenerator = generateMsDelayBetweenValuables();
 
     for (const currency of currencyToSpawn) {
         objValuable(currency, undefined, reason)
-            .at(DramaLib.Speaker.getWorldCenter())
-            .mixin(mxnValuableMotion, playerObj)
+            .at(DramaLib.Speaker.getWorldCenter(config.speakerObj))
+            .mixin(mxnValuableMotion, config.playerObj)
             .handles("motion:ready", self => self.collectableOnlyIfPlayerHasControl = false)
             .show();
-        yield sleep(msDelayGenerator.next().value!);
+        yield sleep(config.speed === "default" ? msDelayGenerator.next().value! : 33);
     }
-    yield sleep(800 - (msDelayGenerator.next().value!));
+    yield sleep(config.speed === "default" ? 800 - (msDelayGenerator.next().value!) : 100);
 }
 
 const walletDummyObj = container().mixin(mxnSpeaker, {
@@ -61,9 +64,10 @@ function* earn(
     id: RpgEconomy.Currency.Id,
     amount: number,
     reason: RpgPlayerWallet.EarnReason = "default",
+    transferConfig?: Partial<DramaItem.TransferConfig>,
 ) {
     if (id === "valuables") {
-        yield* rewardValuables(amount, reason);
+        yield* rewardValuables(amount, reason, transferConfig);
         return;
     }
 
@@ -163,7 +167,7 @@ function objValuableSpender(total: number, onSpend: (valuablesKind: RpgEconomy.V
             for (const currency of currencyToSpawn) {
                 objFigureValuable(currency)
                     .at(playerObj)
-                    .mixin(mxnValuableMotion, DramaLib.Speaker.getWorldCenter())
+                    .mixin(mxnValuableMotion, DramaLib.Speaker.getWorldCenter(currentSpeaker))
                     .handles("motion:ready", self =>
                         self.coro(function* () {
                             yield* Coro.race([
@@ -220,7 +224,9 @@ function mxnValuableMotion(obj: Container, targetPosition: VectorSimple) {
 
             self.dispatch("motion:ready");
 
-            yield interpvr(obj).factor(factor.sine).to(targetPosition).over(300);
+            for (let ms = 300; ms >= 33; ms -= 50) {
+                yield interpvr(obj).factor(factor.sine).to(targetPosition).over(ms);
+            }
         });
 }
 

@@ -5,6 +5,7 @@ import { Rpg } from "../rpg/rpg";
 import { RpgInventory } from "../rpg/rpg-inventory";
 import { RpgQuest } from "../rpg/rpg-quests";
 import { DramaInventory } from "./drama-inventory";
+import { DramaItem } from "./drama-item";
 import { DramaWallet } from "./drama-wallet";
 
 function getQuest(maybeQuest: getQuest.Maybe) {
@@ -35,7 +36,7 @@ function peekCompletionRewardName(maybeQuest: getQuest.Maybe) {
         .join(", ");
 }
 
-function* complete(maybeQuest: getQuest.Maybe) {
+function* complete(maybeQuest: getQuest.Maybe, transferConfig?: Partial<DramaItem.TransferConfig>) {
     const reward = getQuest(maybeQuest).complete();
 
     if (!reward) {
@@ -46,11 +47,11 @@ function* complete(maybeQuest: getQuest.Maybe) {
         const count = drop.count;
 
         if (drop.kind === "currency") {
-            yield* DramaWallet.earn(drop.id, count, "quest_reward");
+            yield* DramaWallet.earn(drop.id, count, "quest_reward", transferConfig);
         }
         else {
             const items: Array<RpgInventory.Item> = range(count).map(() => drop);
-            yield* DramaInventory.receiveItems(items);
+            yield* DramaInventory.receiveItems(items, transferConfig);
         }
     }
 

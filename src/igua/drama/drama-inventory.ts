@@ -5,13 +5,11 @@ import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { Integer } from "../../lib/math/number-alias-types";
 import { container } from "../../lib/pixi/container";
 import { range } from "../../lib/range";
-import { Force } from "../../lib/types/force";
 import { Null } from "../../lib/types/null";
 import { DataEquipment } from "../data/data-equipment";
 import { DataItem } from "../data/data-item";
 import { DataPocketItem } from "../data/data-pocket-item";
 import { layers } from "../globals";
-import { playerObj } from "../objects/obj-player";
 import { Rpg } from "../rpg/rpg";
 import { RpgHotDogs } from "../rpg/rpg-hot-dogs";
 import { RpgInventory } from "../rpg/rpg-inventory";
@@ -60,7 +58,11 @@ function* askRemoveCount(
 }
 
 /** Before calling this function, you must assert that the player has the demanded amount */
-function* removeCountFromPlayer(item: RpgInventory.Item, count: Integer) {
+function* removeCountFromPlayer(
+    item: RpgInventory.Item,
+    count: Integer,
+    transferConfig?: Partial<DramaItem.TransferConfig>,
+) {
     if (count <= 0) {
         return;
     }
@@ -69,7 +71,7 @@ function* removeCountFromPlayer(item: RpgInventory.Item, count: Integer) {
     Rpg.inventory.remove(item, count);
     const endingCount = Rpg.inventory.count(item);
 
-    return yield* visualizeRemoveCountFromPlayer(item, initialCount, endingCount);
+    return yield* visualizeRemoveCountFromPlayer(item, initialCount, endingCount, transferConfig);
 }
 
 function* tryRemoveCountFromPlayer(itemOrItems: RpgInventory.Item | RpgInventory.Item[], count: Integer) {
@@ -114,10 +116,13 @@ function* visualizeRemoveCountFromPlayer(
     itemOrItems: RpgInventory.Item | RpgInventory.Item[],
     initialCount: Integer,
     endingCount: Integer,
+    transferConfig?: Partial<DramaItem.TransferConfig>,
 ) {
     if (initialCount === endingCount) {
         return;
     }
+
+    const config = DramaItem.getTransferConfig(transferConfig);
 
     const colors = DramaLib.Speaker.getColors();
     const count = initialCount - endingCount;
@@ -130,11 +135,11 @@ function* visualizeRemoveCountFromPlayer(
         visibleWhenZero: true,
     })
         .pivotedUnit(0.5, 0.5)
-        .at(playerObj)
+        .at(config.playerObj)
         .add(0, 10)
         .show();
 
-    yield sleep(750);
+    yield sleep(config.speed === "default" ? 750 : 100);
 
     let removedFigureObj: DisplayObject | null = null;
 
@@ -142,8 +147,13 @@ function* visualizeRemoveCountFromPlayer(
     for (let i = 0; i < count; i++) {
         ownedObj.controls.count = initialCount - i - 1;
         const item = items[i] ?? items.last;
-        removedFigureObj = DramaItem.createRemovedItemFigureObjAtPlayer(item);
-        yield DramaItem.sleepAfterRemoveIteration(i);
+        removedFigureObj = DramaItem.createRemovedItemFigureObjAtPlayer(item, config);
+        if (config.speed === "default") {
+            yield DramaItem.sleepAfterRemoveIteration(i);
+        }
+        else {
+            yield sleepf(2);
+        }
     }
 
     yield () => !removedFigureObj || removedFigureObj.destroyed;
@@ -195,7 +205,9 @@ function* askWhich<TItem extends RpgInventory.Item>(message: string, items: TIte
     });
 }
 
-function* receiveItems(items: RpgInventory.ReceivableItem[]) {
+function* receiveItems(items: RpgInventory.ReceivableItem[], transferConfig?: Partial<DramaItem.TransferConfig>) {
+    const config = DramaItem.getTransferConfig(transferConfig);
+
     const pocketReceiveResults = new Map<RpgInventory.ReceivableItem, RpgPocket.ReceiveResult>();
 
     const pocketItems = items.filter(item => item.kind === "pocket_item") as RpgInventory.Item.PocketItem[];
@@ -212,8 +224,13 @@ function* receiveItems(items: RpgInventory.ReceivableItem[]) {
     // TODO improve FX
     for (let i = 0; i < items.length; i++) {
         const item = items[i];
-        lastObj = DramaItem.createReceivedItemFigureObjAtSpeaker(item, pocketReceiveResults.get(item));
-        yield DramaItem.sleepAfterRemoveIteration(i);
+        lastObj = DramaItem.createReceivedItemFigureObjAtSpeaker(item, pocketReceiveResults.get(item), config);
+        if (config.speed === "default") {
+            yield DramaItem.sleepAfterRemoveIteration(i);
+        }
+        else {
+            yield sleepf(2);
+        }
     }
 
     yield () => !lastObj || lastObj.destroyed;
