@@ -36,7 +36,7 @@ export class RpgPocket {
         return this._slots;
     }
 
-    empty(reason: "default" | "death_tax" = "default") {
+    empty(reason: RpgPocket.RemoveReason = "default") {
         let totalItems = 0;
 
         const items = DataPocketItem.ids
@@ -116,13 +116,13 @@ export class RpgPocket {
         );
     }
 
-    remove(item: RpgPocket.Item, removedCount: number) {
+    remove(item: RpgPocket.Item, removedCount: number, reason: RpgPocket.RemoveReason = "default") {
         for (const slot of this._slots) {
             if (slot.item === item) {
                 const slotRemovedCount = Math.min(removedCount, slot.count);
                 slot.remove(slotRemovedCount);
                 removedCount -= slotRemovedCount;
-                this._experience.reward.pocket.onRemoveItems(slotRemovedCount, "default");
+                this._experience.reward.pocket.onRemoveItems(slotRemovedCount, reason);
             }
             if (removedCount < 0) {
                 Logger.logAssertError(
@@ -137,9 +137,9 @@ export class RpgPocket {
         }
     }
 
-    removeAll(item: RpgPocket.Item) {
+    removeAll(item: RpgPocket.Item, reason: RpgPocket.RemoveReason = "default") {
         const count = this.count(item);
-        this.remove(item, count);
+        this.remove(item, count, reason);
         return count;
     }
 
@@ -178,6 +178,8 @@ export namespace RpgPocket {
 
     export type EmptyResult = ReturnType<RpgPocket["empty"]>;
     export type ReceiveResult = ReturnType<RpgPocket["receive"]>;
+
+    export type RemoveReason = "default" | "death_tax" | "stash_deposit";
 }
 
 export class RpgPocketSlot {

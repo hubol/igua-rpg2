@@ -102,7 +102,7 @@ class RpgStashPocket {
         }
 
         const balance = this.check();
-        const count = this._pocket.removeAll(itemId);
+        const count = this._pocket.removeAll(itemId, "stash_deposit");
 
         this._state.balances[this._id] = {
             pocketItemId: itemId,
