@@ -70,6 +70,11 @@ function enrichShelves(lvl: LvlType.OhioCostco) {
     lvl.Shelf0.mixin(mxnCostcoShop, "OhioCostcoShelf0");
     lvl.Shelf1.mixin(mxnCostcoShop, "OhioCostcoShelf1");
     lvl.Shelf2.mixin(mxnCostcoShop, "OhioCostcoShelf2");
+
+    const magicKeyItem: RpgInventory.Item = { kind: "key_item", id: "MagicKey" };
+
+    lvl.MagicKeyGroup
+        .step(self => self.visible = Rpg.shop("OhioCostcoShelf1").hasAnyStock(magicKeyItem));
 }
 
 function mxnCostcoShop(obj: DisplayObject, shopId: DataShop.Id) {

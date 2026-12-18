@@ -380,7 +380,8 @@
           "texture": "furniture/industrial supports.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 584,
@@ -392,7 +393,8 @@
           "texture": "furniture/industrial supports.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1025,
@@ -443,7 +445,8 @@
           "texture": "furniture/industrial supports.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1456,
@@ -455,7 +458,8 @@
           "texture": "furniture/industrial supports.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 625,
@@ -871,19 +875,6 @@
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": "Shelf2"},
-          "groupName": null
-        },
-        {
-          "x": 416,
-          "y": 66,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "collectibles/key/magic key.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
           "groupName": null
         },
         {
@@ -1691,6 +1682,45 @@
           "originY": 0,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 425,
+          "y": 74,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "shapes/dither square16.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "MagicKeyGroup"
+        },
+        {
+          "x": 417,
+          "y": 66,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#525252",
+          "texture": "shapes/dither square16.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "MagicKeyGroup"
+        },
+        {
+          "x": 416,
+          "y": 66,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "collectibles/key/magic key.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "MagicKeyGroup"
         }
       ],
       "folder": "../textures"
@@ -1931,7 +1961,8 @@
           "texture": "furniture/industrial supports.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 832,
@@ -1943,7 +1974,8 @@
           "texture": "furniture/industrial supports.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 1432,
@@ -2280,7 +2312,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 113,
@@ -2292,7 +2325,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 744,
@@ -2620,32 +2654,6 @@
           "groupName": null
         },
         {
-          "x": 425,
-          "y": 74,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "shapes/dither square16.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 417,
-          "y": 66,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#525252",
-          "texture": "shapes/dither square16.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
           "x": 297,
           "y": 114,
           "scaleX": 1,
@@ -2850,7 +2858,8 @@
           "texture": "furniture/industrial supports.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
