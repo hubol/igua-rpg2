@@ -188,4 +188,13 @@ export function scnOhioCasino() {
         })
         .at(lvl.ShopKeeperMarker)
         .show();
+
+    lvl.GamblerNpc
+        .mixin(mxnCutscene, function* () {
+            yield* show(
+                "The games here are very high-quality.",
+                "The only trouble is you need bone dust to play.",
+                "And the Dungeon of Bones is a bit treacherous for me...",
+            );
+        });
 }
