@@ -64,7 +64,7 @@ export namespace DataLibraryBook {
                         "Poison may be cured with medicine available at certain shops.",
                         "Poison may have different severity levels, resulting in faster Poison damage and increased iguana speed.",
                         "Wetness: When Wetness builds up, angels and iguanas will drip with fluid.",
-                        "This has no apparent impact on fighting ability of angels nor iguanas.",
+                        "While wet, resistance to Overheat is increased.",
                     ],
                 },
                 {
