@@ -134,7 +134,7 @@ export function scnIndianaHallPainting() {
 
                         objBossMusicPlayer({
                             bossObjs: [angelObj],
-                            mzkBattle: Mzk.FuckerLand,
+                            mzkBattle: Mzk.InimitableFucker,
                             mzkPeace: Mzk.VenturePig,
                         })
                             .show();

@@ -24,6 +24,7 @@ export const GeneratedMusicData = {
    "HissMacaroni": { ogg: require("./ogg/hiss-macaroni.ogg") },
    "HomeFine": { ogg: require("./ogg/home-fine.ogg") },
    "HomosexualFeet": { ogg: require("./ogg/homosexual-feet.ogg") },
+   "InimitableFucker": { ogg: require("./ogg/inimitable-fucker.ogg") },
    "InvisibleTape": { ogg: require("./ogg/invisible-tape.ogg") },
    "IronSkittle": { ogg: require("./ogg/iron-skittle.ogg") },
    "JumpingQueen": { ogg: require("./ogg/jumping-queen.ogg") },

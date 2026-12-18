@@ -15,7 +15,7 @@ import { Rpg } from "../rpg/rpg";
 import { RpgQuest } from "../rpg/rpg-quests";
 
 const mzkPeace = Mzk.PenultimateRainbow;
-const mzkBattle = Mzk.FuckerLand;
+const mzkBattle = Mzk.InimitableFucker;
 
 export function scnOhioAngelHeatmeat() {
     Jukebox.warm(mzkBattle);

@@ -37,7 +37,7 @@ export function scnIntelligenceTower() {
 
     objBossMusicPlayer({
         bossObjs: [lvl.EnemyChill],
-        mzkBattle: Mzk.FuckerLand,
+        mzkBattle: Mzk.InimitableFucker,
         mzkPeace: Mzk.RochesterDetour,
     })
         .show();

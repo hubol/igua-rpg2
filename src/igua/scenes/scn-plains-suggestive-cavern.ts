@@ -34,7 +34,7 @@ function enrichChillEnemy(lvl: LvlType.PlainsSuggestiveCavern) {
     });
     objBossMusicPlayer({
         bossObjs: [chillAngelObj],
-        mzkBattle: Mzk.FuckerLand,
+        mzkBattle: Mzk.InimitableFucker,
         mzkPeace: Mzk.HomeFine,
     })
         .show();

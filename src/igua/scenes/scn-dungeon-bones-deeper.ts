@@ -5,15 +5,25 @@ import { Jukebox } from "../core/igua-audio";
 import { dramaShop } from "../drama/drama-shop";
 import { ask, show } from "../drama/show";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
+import { objBossMusicPlayer } from "../objects/obj-boss-music-player";
+
+const mzkPeace = Mzk.UndergroundRucksack;
+const mzkBattle = Mzk.FuckerLand;
 
 export function scnDungeonBonesDeeper() {
-    Jukebox.play(Mzk.UndergroundRucksack);
     const lvl = Lvl.DungeonBonesDeeper();
     enrichExplorerNpc(lvl);
     enrichMiniboss(lvl);
 }
 
 function enrichMiniboss(lvl: LvlType.DungeonBonesDeeper) {
+    objBossMusicPlayer({
+        bossObjs: [lvl.BottomEnemy],
+        mzkBattle,
+        mzkPeace,
+    })
+        .show();
+
     lvl.WizardStatue
         .coro(function* (self) {
             yield () => lvl.BottomEnemy.mxnDetectPlayer.isDetected;
