@@ -60,7 +60,7 @@ function enrichSign(lvl: LvlType.OhioCostco) {
                 yield () => lyricRequested;
                 yield self.mxnBpm.onMeasureChange;
                 lyricRequested = false;
-                const sfxInstance = self.playInstance(Sfx.Esoteric.CostcoLyrics);
+                const sfxInstance = self.playInstance(Sfx.Esoteric.CostcoLyrics.rate(Jukebox.rate));
                 yield () => sfxInstance.ended;
             }
         });
