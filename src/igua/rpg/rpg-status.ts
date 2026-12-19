@@ -491,7 +491,7 @@ export namespace RpgStatus {
         const minimumHealthAfterDamage = Math.min(canBeFatal ? 0 : 1, target.health);
 
         const next = Math.min(
-            target.healthMax,
+            Math.max(target.health, target.healthMax),
             Math.max(minimumHealthAfterDamage, target.health - damage),
         );
         let damageTaken = target.health - next;
