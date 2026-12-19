@@ -1,29 +1,48 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
+import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
+import { sleep } from "../../lib/game-engine/routines/sleep";
+import { nlerp } from "../../lib/math/number";
+import { Integer } from "../../lib/math/number-alias-types";
+import { Rng } from "../../lib/math/rng";
+import { Force } from "../../lib/types/force";
 import { Jukebox } from "../core/igua-audio";
+import { DataTemporaryEffect } from "../data/data-temporary-effect";
 import { DramaGifts } from "../drama/drama-gifts";
+import { DramaInventory } from "../drama/drama-inventory";
 import { ask, show } from "../drama/show";
+import { Cutscene } from "../globals";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
+import { mxnInteract } from "../mixins/mxn-interact";
+import { mxnSparkling } from "../mixins/mxn-sparkling";
+import { objFxHeart } from "../objects/effects/obj-fx-heart";
+import { playerObj } from "../objects/obj-player";
 import { Rpg } from "../rpg/rpg";
 
 export function scnOhioLumberyard() {
     Jukebox.play(Mzk.SomberToothpick);
     const lvl = Lvl.OhioLumberyard();
     enrichAidar(lvl);
+    enrichSculpture(lvl);
 }
 
 function enrichAidar(lvl: LvlType.OhioLumberyard) {
     const introducedGift = Rpg.gift("Ohio.Lumberyard.Aidar.Introduced");
     const mishaBirthdayQuest = Rpg.quest("MishaHouse.Birthday");
+    const sculptureQuest = Rpg.quest("Ohio.Lumberyard.Aidar.Sculpture");
 
     lvl.AidarNpc
         .mixin(mxnCutscene, function* () {
+            const canDeliverEssence = !introducedGift.isGiveable()
+                && Object.values(sculptureQuest.data.items).some(item => Rpg.inventory.has(item));
+
             const result = yield* ask(
                 "Hello",
                 introducedGift.isGiveable() ? "What's going on?" : null,
                 mishaBirthdayQuest.flags.spokeWithBaker && !mishaBirthdayQuest.flags.celebrated
                     ? "About Misha's age"
                     : null,
+                canDeliverEssence ? "I have essence!" : null,
                 "Bye",
             );
             if (result === 0) {
@@ -50,6 +69,168 @@ function enrichAidar(lvl: LvlType.OhioLumberyard) {
                     "She works at the second floor college.",
                 );
                 mishaBirthdayQuest.flags.spokeWithAidar = true;
+            }
+            else if (result === 2) {
+                yield* show("You do? This will be great for my sculpture!");
+                let totalRemovedCount = 0;
+                for (const item of Object.values(sculptureQuest.data.items)) {
+                    totalRemovedCount += yield* DramaInventory.removeAll(item);
+                }
+                for (let i = 0; i < totalRemovedCount; i++) {
+                    sculptureQuest.complete();
+                }
+            }
+        });
+}
+
+function enrichSculpture(lvl: LvlType.OhioLumberyard) {
+    const quest = Rpg.quest("Ohio.Lumberyard.Aidar.Sculpture");
+    const sparkleTints = [0xCB9878, 0xffffff];
+
+    interface SculptureMilestone {
+        essenceCount: Integer;
+        vfx: {
+            height: Integer;
+            isSparkling: boolean;
+        };
+        rpg: {
+            healsForMaxHealthPercentage: Integer;
+            curesPoison: boolean;
+            appliesTemporaryEffectId: DataTemporaryEffect.Id | null;
+        };
+    }
+
+    const milestones: Array<SculptureMilestone> = [
+        {
+            essenceCount: 0,
+            rpg: {
+                curesPoison: false,
+                healsForMaxHealthPercentage: 0,
+                appliesTemporaryEffectId: null,
+            },
+            vfx: {
+                height: 0,
+                isSparkling: false,
+            },
+        },
+        {
+            essenceCount: 1,
+            vfx: {
+                height: 43,
+                isSparkling: false,
+            },
+            rpg: {
+                healsForMaxHealthPercentage: 100,
+                curesPoison: false,
+                appliesTemporaryEffectId: null,
+            },
+        },
+        {
+            essenceCount: 50,
+            vfx: {
+                height: 214,
+                isSparkling: true,
+            },
+            rpg: {
+                healsForMaxHealthPercentage: 150,
+                curesPoison: true,
+                appliesTemporaryEffectId: null, // TODO
+            },
+        },
+    ]
+        .sort((a, b) => a.essenceCount - b.essenceCount);
+
+    function getEffectiveMilestone(): SculptureMilestone {
+        const essenceContributedCount = quest.timesCompleted;
+
+        let milestoneIndex = milestones.length - 1;
+
+        for (let i = 0; i < milestones.length; i++) {
+            if (milestones[i].essenceCount > essenceContributedCount) {
+                milestoneIndex = i - 1;
+                break;
+            }
+        }
+
+        const milestone = milestones[milestoneIndex];
+        const nextMilestone = milestones[milestoneIndex + 1];
+
+        if (!nextMilestone) {
+            return {
+                ...milestone,
+                essenceCount: essenceContributedCount,
+                rpg: {
+                    ...milestone.rpg,
+                    healsForMaxHealthPercentage: milestone.rpg.healsForMaxHealthPercentage
+                        + (milestone.essenceCount - essenceContributedCount),
+                },
+            };
+        }
+
+        const f = essenceContributedCount / (nextMilestone.essenceCount - milestone.essenceCount);
+
+        return {
+            vfx: {
+                ...milestone.vfx,
+                height: Math.floor(nlerp(milestone.vfx.height, nextMilestone.vfx.height, f)),
+            },
+            rpg: {
+                ...milestone.rpg,
+                healsForMaxHealthPercentage: Math.floor(
+                    nlerp(milestone.rpg.healsForMaxHealthPercentage, nextMilestone.rpg.healsForMaxHealthPercentage, f),
+                ),
+            },
+            essenceCount: essenceContributedCount,
+        };
+    }
+
+    lvl.Sculpture
+        .mixin(mxnSparkling)
+        .masked(lvl.SculptureRegion)
+        .step(self => self.sparklesTint = Rng.item(sparkleTints))
+        .coro(function* (self) {
+            let milestone = Force<SculptureMilestone>();
+
+            const position = lvl.SculptureRegion.vcpy();
+            lvl.SculptureRegion.step((self) => self.y = position.y + self.height - milestone.vfx.height);
+            self.step(() => self.sparklesPerFrame = milestone.vfx.isSparkling ? 0.4 : 0);
+
+            self.mixin(mxnInteract, () => {
+                const healthMin = Math.ceil(
+                    Rpg.character.status.healthMax * (milestone.rpg.healsForMaxHealthPercentage / 100),
+                );
+                const healAmount = Math.max(healthMin - Rpg.character.status.health, 0);
+
+                Cutscene.play(function* () {
+                    playerObj.heal(healAmount, "allow_overheal");
+                    let score = healAmount;
+                    if (milestone.rpg.curesPoison) {
+                        score += Rpg.character.status.conditions.poison.level;
+                        Rpg.character.status.conditions.poison.level = 0;
+                    }
+                    // TODO SFX?
+
+                    objFxHeart.objBurst(30, score, { tintStart: 0x0000ff, tintEnd: 0x000080 })
+                        .at(playerObj.head.getWorldCenter())
+                        .show();
+
+                    yield sleep(1000);
+
+                    if (milestone.vfx.isSparkling) {
+                        yield* show("Such a lovely sculpture...");
+                    }
+                    else {
+                        yield* show("I hope one day he can finish it.");
+                    }
+                }, {
+                    speaker: playerObj,
+                });
+            })
+                .step(self => self.interact.enabled = milestone.vfx.height > 0);
+
+            while (true) {
+                milestone = getEffectiveMilestone();
+                yield onPrimitiveMutate(() => quest.timesCompleted);
             }
         });
 }

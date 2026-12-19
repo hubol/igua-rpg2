@@ -546,6 +546,17 @@ export namespace DataQuest {
                     ],
                 },
             },
+            "Ohio.Lumberyard.Aidar.Sculpture": {
+                flags: null,
+                items: {
+                    keyItem: { kind: "key_item", id: "EssenceForest" },
+                    pocketItem: { kind: "pocket_item", id: "EssenceForest" },
+                },
+                reward: {
+                    kind: "nothing",
+                    countCompletions: "always",
+                },
+            },
             __Fallback__: {
                 items: null,
                 flags: null,

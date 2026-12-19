@@ -1018,5 +1018,25 @@
     "SongTitle": 57,
     "Spell": 5,
     "TemporaryEffect": 12
+  },
+  "2026-12-19": {
+    "Enemy": 20,
+    "Equipment": 48,
+    "Fact": 13,
+    "Gift": 19,
+    "Hint": 8,
+    "Homunculus": 6,
+    "Idol": 4,
+    "KeyItem": 41,
+    "NpcPersona": 106,
+    "PocketItem": 16,
+    "Potion": 43,
+    "Quest": 46,
+    "RespawnConfiguration": 4,
+    "Scene": 109,
+    "Shop": 43,
+    "SongTitle": 57,
+    "Spell": 5,
+    "TemporaryEffect": 12
   }
 }

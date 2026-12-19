@@ -51,6 +51,19 @@
           "originY": 0,
           "flippedX": true,
           "values": {"sceneName": "scnWorldMap", "checkpointName": "fromOhioLumberyard", "name": "", "depth": 0}
+        },
+        {
+          "name": "Region",
+          "id": 1,
+          "_eid": "11908607",
+          "x": 424,
+          "y": 189,
+          "width": 256,
+          "height": 218,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#00ff00",
+          "values": {"name": "SculptureRegion", "depth": 0}
         }
       ]
     },
@@ -166,7 +179,20 @@
       "gridCellHeight": 8,
       "gridCellsX": 122,
       "gridCellsY": 56,
-      "decals": [],
+      "decals": [
+        {
+          "x": 552,
+          "y": 298,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "furniture/giant wood sculpture.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "Sculpture"}
+        }
+      ],
       "folder": "../textures"
     },
     {

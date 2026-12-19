@@ -431,11 +431,19 @@ export namespace RpgStatus {
             return { rejected: false, ambient, damaged, attacker };
         },
 
-        heal(model: Model, effects: Effects, amount: number) {
+        heal(
+            model: Model,
+            effects: Effects,
+            amount: number,
+            mode: "prevent_overheal" | "allow_overheal",
+        ) {
             // TODO warn when amount is not an integer
 
             const previous = model.health;
-            model.health = Math.min(Math.max(model.health, model.healthMax), model.health + amount);
+            model.health = Math.min(
+                Math.max(model.health, mode === "prevent_overheal" ? model.healthMax : Number.MAX_SAFE_INTEGER),
+                model.health + amount,
+            );
             const diff = model.health - previous;
 
             effects.healed(model.health, diff);

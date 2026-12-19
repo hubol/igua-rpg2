@@ -50,8 +50,8 @@ export function mxnRpgStatus(obj: Container, rawArgs: MxnRpgStatusArgs) {
                 rpgStatusObj.dispatch("damaged", result);
                 return result;
             },
-            heal(amount: number) {
-                RpgStatus.Methods.heal(args.status, args.effects, amount);
+            heal(amount: number, mode: "prevent_overheal" | "allow_overheal" = "prevent_overheal") {
+                RpgStatus.Methods.heal(args.status, args.effects, amount, mode);
             },
         })
         .step(self => {
