@@ -6,6 +6,7 @@ import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { interpv, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
+import { nlerp } from "../../lib/math/number";
 import { Rng } from "../../lib/math/rng";
 import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
@@ -33,6 +34,7 @@ import { objCharacterNutcase } from "../objects/characters/obj-character-nutcase
 import { objEsotericHotDogCondimentDispenser } from "../objects/esoteric/obj-esoteric-hot-dog-condiment-dispenser";
 import { objFigurePocketItem } from "../objects/figures/obj-figure-pocket-item";
 import { playerObj } from "../objects/obj-player";
+import { objRegionCopy } from "../objects/utils/obj-region-copy";
 import { Rpg } from "../rpg/rpg";
 import { RpgRegion } from "../rpg/rpg-region";
 import { RpgSaveFiles } from "../rpg/rpg-save-files";
@@ -51,6 +53,7 @@ export function scnWorldMap() {
         ...Search.findDecals(Tx.WorldMap.Cloud1),
         ...Search.findDecals(Tx.WorldMap.Cloud2),
         ...Search.findDecals(Tx.WorldMap.Cloud3),
+        ...Search.findDecals(Tx.WorldMap.Landmarks.ClearingClouds),
     ]
         .forEach(x => x.mixin(mxnSinePivot));
     Object.entries(lvl).flatMap(([key, value]) =>
@@ -71,6 +74,19 @@ export function scnWorldMap() {
     enrichStrengthShopkeeperNpcs(lvl);
     enrichCrickets(lvl);
     enrichHardhatJoes(lvl);
+    enrichOhioClearing(lvl);
+}
+
+function enrichOhioClearing(lvl: LvlType.WorldMap) {
+    const maskObj = objRegionCopy(lvl.ClearingSculpture)
+        .show();
+
+    maskObj.visible = true;
+
+    lvl.ClearingSculpture.masked(maskObj);
+
+    const f = Math.min(1, Rpg.quest("Ohio.Lumberyard.Aidar.Sculpture").timesCompleted / 50);
+    maskObj.pivot.y = Math.ceil(nlerp(-maskObj.height, 0, f));
 }
 
 function enrichHardhatJoes(lvl: LvlType.WorldMap) {
