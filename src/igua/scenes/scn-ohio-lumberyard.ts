@@ -1,12 +1,14 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
+import { Tx } from "../../assets/textures";
 import { holdf } from "../../lib/game-engine/routines/hold";
 import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { approachLinear, nlerp } from "../../lib/math/number";
-import { Integer } from "../../lib/math/number-alias-types";
+import { Integer, Unit } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
+import { TextureProcessing } from "../../lib/pixi/texture-processing";
 import { Force } from "../../lib/types/force";
 import { Jukebox } from "../core/igua-audio";
 import { DataTemporaryEffect } from "../data/data-temporary-effect";
@@ -204,8 +206,28 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
 
             const position = lvl.SculptureRegion.vcpy();
 
+            const ranges = TextureProcessing.getOpaquePixelsHorizontalRanges(Tx.Furniture.GiantWoodSculpture);
+
             function getMaskTargetY() {
                 return position.y + self.height - milestone.vfx.height;
+            }
+
+            function chooseAidarPositionX(f: Unit) {
+                const textureY = Math.max(0, Math.min(ranges.length - 1, lvl.SculptureRegion.y - position.y));
+
+                let start = 75;
+                let end = 176;
+
+                for (let y = textureY; y >= 0; y--) {
+                    const range = ranges[y];
+                    if (range) {
+                        start = range[0];
+                        end = range[1];
+                        break;
+                    }
+                }
+
+                return Math.round(nlerp(start, end, f));
             }
 
             lvl.SculptureRegion
@@ -222,7 +244,7 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
 
                         const f = Rng.float();
                         lvl.AidarNpc.physicsEnabled = false;
-                        lvl.AidarNpc.at(self.x + Math.round(nlerp(75, 176, f)), self.y);
+                        lvl.AidarNpc.at(self.x + chooseAidarPositionX(f), self.y);
                         lvl.AidarNpc.facing = f > 0.5 ? -1 : 1;
                         lvl.AidarNpc.isDucking = Rng.bool();
                         lvl.AidarNpc.ducking = lvl.AidarNpc.isDucking ? 1 : 0;

@@ -3,10 +3,12 @@ import { Boundaries } from "../math/boundaries";
 import { Integer } from "../math/number-alias-types";
 import { VectorSimple, vnew } from "../math/vector-type";
 import { Empty } from "../types/empty";
+import { Null } from "../types/null";
 
 const TextureCacheKey_TrimmedFrame = "__trimmedFrame";
 const TextureCacheKey_OpaquePixelsBoundaries = "__opaquePixelsBoundaries";
 const TextureCacheKey_OpaquePixelsYMaximums = "__opaquePixelsYMaximums";
+const TextureCacheKey_OpaquePixelsHorizontalRanges = "__opaquePixelsHorizontalRanges";
 
 const defaultAnchor = vnew();
 
@@ -120,6 +122,58 @@ export namespace TextureProcessing {
 
         // @ts-expect-error Don't care
         return texture[TextureCacheKey_OpaquePixelsBoundaries] = maximums;
+    }
+
+    export function getOpaquePixelsHorizontalRanges(texture: Texture) {
+        type HorizontalRanges = Array<[start: Integer, end: Integer] | null>;
+
+        // @ts-expect-error Don't care
+        const oldRanges: HorizontalRanges = texture[TextureCacheKey_OpaquePixelsHorizontalRanges];
+        if (oldRanges) {
+            return oldRanges;
+        }
+
+        const ranges: HorizontalRanges = [];
+
+        const w = texture.width;
+        const h = texture.height;
+
+        const data = TextureProcessing.toRgbaArray(texture);
+
+        for (let y = 0; y < h; y++) {
+            let start = Null<Integer>();
+            let end = Null<Integer>();
+
+            for (let x = 0; x < w; x++) {
+                const i = y * w + x;
+                const a = data[i * 4 + 3];
+
+                if (a >= 1) {
+                    start = x;
+                    break;
+                }
+            }
+
+            for (let x = w - 1; x >= 0; x--) {
+                const i = y * w + x;
+                const a = data[i * 4 + 3];
+
+                if (a >= 1) {
+                    end = x;
+                    break;
+                }
+            }
+
+            if (start === null && end === null) {
+                ranges.push(null);
+            }
+            else {
+                ranges.push([start ?? end!, end ?? start!]);
+            }
+        }
+
+        // @ts-expect-error Don't care
+        return texture[TextureCacheKey_OpaquePixelsHorizontalRanges] = ranges;
     }
 
     export function toImageData(texture: Texture) {
