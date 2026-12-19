@@ -26,6 +26,11 @@ import { Rpg } from "../rpg/rpg";
 export function scnOhioLumberyard() {
     Jukebox.play(Mzk.SomberToothpick);
     const lvl = Lvl.OhioLumberyard();
+
+    lvl.LightGroup.alpha = 0.5;
+    [lvl.ValuableUpper0, lvl.ValuableUpper1, lvl.ValuableUpper2]
+        .forEach(obj => obj.angle = -90);
+
     enrichAidar(lvl);
 }
 
@@ -168,7 +173,7 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
                 rpg: {
                     ...milestone.rpg,
                     healsForMaxHealthPercentage: milestone.rpg.healsForMaxHealthPercentage
-                        + (milestone.essenceCount - essenceContributedCount),
+                        + (essenceContributedCount - milestone.essenceCount),
                 },
             };
         }
@@ -255,7 +260,9 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
                     }
                 })
                 .step(self => isSculptureShowingCurrentMilestone = self.y === getMaskTargetY());
-            self.step(() => self.sparklesPerFrame = milestone.vfx.isSparkling ? 0.4 : 0);
+            self.step(() =>
+                self.sparklesPerFrame = milestone.vfx.isSparkling && isSculptureShowingCurrentMilestone ? 0.4 : 0
+            );
 
             self.mixin(mxnInteract, () => {
                 const healthMin = Math.ceil(

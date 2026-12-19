@@ -208,7 +208,7 @@ function enrichBakerNpc(lvl: LvlType.OpenMarketBaker) {
 
             if (response === 1) {
                 yield* show(
-                    "Aidar, Misha's good friend, spends a lot of time in the lumberyard.",
+                    "Aidar, Misha's good friend, spends a lot of time in the forest clearing.",
                     "He will probably know how old Misha is.",
                 );
                 return;
@@ -250,7 +250,7 @@ function enrichBakerNpc(lvl: LvlType.OpenMarketBaker) {
 
                 if (response === 1) {
                     yield* show(
-                        "Aidar spends a lot of time in the lumberyard.",
+                        "Aidar spends a lot of time in the forest clearing.",
                         "He makes crazy sculptures!",
                         "If you take him some lumber he will probably turn it into something cool!",
                         "Anyway...",
