@@ -82,6 +82,7 @@ function enrichAidar(lvl: LvlType.OhioLumberyard) {
             }
             else if (result === 2) {
                 yield* show("You do? This will be great for my sculpture!");
+                const wasSculptureSparkling = sculptureApi.isSculptureSparkling;
                 let totalRemovedCount = 0;
                 for (const item of Object.values(sculptureQuest.data.items)) {
                     totalRemovedCount += yield* DramaInventory.removeAll(item);
@@ -90,6 +91,16 @@ function enrichAidar(lvl: LvlType.OhioLumberyard) {
                     sculptureQuest.complete();
                 }
                 yield holdf(() => sculptureApi.isSculptureShowingCurrentMilestone, 3);
+                if (!wasSculptureSparkling && sculptureApi.isSculptureSparkling) {
+                    lvl.AidarNpc.speed.y = -2;
+                    yield () => lvl.AidarNpc.speed.y >= 0 && lvl.AidarNpc.isOnGround;
+                    yield sleep(500);
+                    yield* show(
+                        "Wow!!! It's finally done.",
+                        "Thank you for your help.",
+                        "Please enjoy my sculpture.",
+                    );
+                }
             }
         });
 }
@@ -201,6 +212,7 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
     };
 
     let isSculptureShowingCurrentMilestone = false;
+    let isSculptureSparkling = false;
 
     lvl.Sculpture
         .mixin(mxnSparkling)
@@ -260,9 +272,10 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
                     }
                 })
                 .step(self => isSculptureShowingCurrentMilestone = self.y === getMaskTargetY());
-            self.step(() =>
-                self.sparklesPerFrame = milestone.vfx.isSparkling && isSculptureShowingCurrentMilestone ? 0.4 : 0
-            );
+            self.step(() => {
+                isSculptureSparkling = milestone.vfx.isSparkling;
+                self.sparklesPerFrame = isSculptureSparkling && isSculptureShowingCurrentMilestone ? 0.4 : 0;
+            });
 
             self.mixin(mxnInteract, () => {
                 const healthMin = Math.ceil(
@@ -308,6 +321,9 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
     return {
         get isSculptureShowingCurrentMilestone() {
             return isSculptureShowingCurrentMilestone;
+        },
+        get isSculptureSparkling() {
+            return isSculptureSparkling;
         },
     };
 }
