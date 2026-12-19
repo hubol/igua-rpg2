@@ -1,8 +1,10 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
+import { Sfx } from "../../assets/sounds";
+import { holdf } from "../../lib/game-engine/routines/hold";
 import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
 import { sleep } from "../../lib/game-engine/routines/sleep";
-import { nlerp } from "../../lib/math/number";
+import { approachLinear, nlerp } from "../../lib/math/number";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { Force } from "../../lib/types/force";
@@ -23,13 +25,14 @@ export function scnOhioLumberyard() {
     Jukebox.play(Mzk.SomberToothpick);
     const lvl = Lvl.OhioLumberyard();
     enrichAidar(lvl);
-    enrichSculpture(lvl);
 }
 
 function enrichAidar(lvl: LvlType.OhioLumberyard) {
     const introducedGift = Rpg.gift("Ohio.Lumberyard.Aidar.Introduced");
     const mishaBirthdayQuest = Rpg.quest("MishaHouse.Birthday");
     const sculptureQuest = Rpg.quest("Ohio.Lumberyard.Aidar.Sculpture");
+
+    const sculptureApi = enrichSculpture(lvl);
 
     lvl.AidarNpc
         .mixin(mxnCutscene, function* () {
@@ -79,6 +82,7 @@ function enrichAidar(lvl: LvlType.OhioLumberyard) {
                 for (let i = 0; i < totalRemovedCount; i++) {
                     sculptureQuest.complete();
                 }
+                yield holdf(() => sculptureApi.isSculptureShowingCurrentMilestone, 3);
             }
         });
 }
@@ -184,6 +188,13 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
         };
     }
 
+    const aidarStartingState = {
+        position: lvl.AidarNpc.position.vcpy(),
+        facing: lvl.AidarNpc.facing,
+    };
+
+    let isSculptureShowingCurrentMilestone = false;
+
     lvl.Sculpture
         .mixin(mxnSparkling)
         .masked(lvl.SculptureRegion)
@@ -192,7 +203,36 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
             let milestone = Force<SculptureMilestone>();
 
             const position = lvl.SculptureRegion.vcpy();
-            lvl.SculptureRegion.step((self) => self.y = position.y + self.height - milestone.vfx.height);
+
+            function getMaskTargetY() {
+                return position.y + self.height - milestone.vfx.height;
+            }
+
+            lvl.SculptureRegion
+                .coro(function* (self) {
+                    self.y = getMaskTargetY();
+                    while (true) {
+                        if (self.y === getMaskTargetY()) {
+                            lvl.AidarNpc.physicsEnabled = true;
+                            lvl.AidarNpc.at(aidarStartingState.position);
+                            lvl.AidarNpc.facing = aidarStartingState.facing;
+                            lvl.AidarNpc.isDucking = false;
+                        }
+                        yield () => self.y !== getMaskTargetY();
+
+                        const f = Rng.float();
+                        lvl.AidarNpc.physicsEnabled = false;
+                        lvl.AidarNpc.at(self.x + Math.round(nlerp(75, 176, f)), self.y);
+                        lvl.AidarNpc.facing = f > 0.5 ? -1 : 1;
+                        lvl.AidarNpc.isDucking = Rng.bool();
+                        lvl.AidarNpc.ducking = lvl.AidarNpc.isDucking ? 1 : 0;
+
+                        self.play(Sfx.Effect.SculptureBuild.rate(0.5, 2));
+                        self.y = approachLinear(self.y, getMaskTargetY(), 1);
+                        yield sleep(50 * Rng.intc(1, 4));
+                    }
+                })
+                .step(self => isSculptureShowingCurrentMilestone = self.y === getMaskTargetY());
             self.step(() => self.sparklesPerFrame = milestone.vfx.isSparkling ? 0.4 : 0);
 
             self.mixin(mxnInteract, () => {
@@ -202,6 +242,8 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
                 const healAmount = Math.max(healthMin - Rpg.character.status.health, 0);
 
                 Cutscene.play(function* () {
+                    yield () => playerObj.speed.isZero;
+
                     playerObj.heal(healAmount, "allow_overheal");
                     let score = healAmount;
                     if (milestone.rpg.curesPoison) {
@@ -211,7 +253,7 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
                     // TODO SFX?
 
                     objFxHeart.objBurst(30, score, { tintStart: 0x0000ff, tintEnd: 0x000080 })
-                        .at(playerObj.head.getWorldCenter())
+                        .at(playerObj.getWorldCenter())
                         .show();
 
                     yield sleep(1000);
@@ -233,4 +275,10 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
                 yield onPrimitiveMutate(() => quest.timesCompleted);
             }
         });
+
+    return {
+        get isSculptureShowingCurrentMilestone() {
+            return isSculptureShowingCurrentMilestone;
+        },
+    };
 }
