@@ -136,6 +136,7 @@ export namespace RpgPlayerBuffs {
             },
             pocket: {
                 bonusSlotCount: 0,
+                receiveBonusChance: <PercentInt> 0,
             },
             wallet: {
                 bonusCasinoPity: <Integer> 0,

@@ -278,7 +278,7 @@ const getBuffInformations = (function () {
             "integer",
             "benefit_when_positive",
         ),
-        buff("loot.pocket.bonusChance", "Pocket Bonus Chance", "percent", "benefit_when_positive"),
+        buff("loot.pocket.bonusChance", "Loot Pocket Bonus Chance", "percent", "benefit_when_positive"),
         buff(
             "loot.specialEvents.replaceItemsWithForestSpritChance",
             "Risk Loot For Special Chance",
@@ -337,6 +337,7 @@ const getBuffInformations = (function () {
         buff("esoteric.fishFood.healingIncreaseFactor", "Fish Food: Healing Bonus", "percent", "benefit_when_positive"),
         buff("esoteric.bonusCemeteryEctoplasmStreak", "Max Ectoplasm Streak", "integer", "benefit_when_positive"),
         buff("pocket.bonusSlotCount", "Extra Pocket Slots", "integer", "benefit_when_positive"),
+        buff("pocket.receiveBonusChance", "Collect Pocket Bonus Chance", "percent", "benefit_when_positive"),
     );
 
     const fn = new Function(

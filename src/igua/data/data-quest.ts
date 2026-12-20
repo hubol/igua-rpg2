@@ -541,8 +541,7 @@ export namespace DataQuest {
                         { kind: "pocket_item", id: "BoneTypeA", count: 16 },
                         { kind: "pocket_item", id: "BoneTypeA", count: 32 },
                         { kind: "pocket_item", id: "BoneTypeA", count: 64 },
-                        { kind: "pocket_item", id: "BoneTypeA", count: 128 },
-                        // TODO need a cool equipment!!!
+                        { kind: "equipment", id: "BonusPocketItemChance", level: 1 },
                     ],
                 },
             },

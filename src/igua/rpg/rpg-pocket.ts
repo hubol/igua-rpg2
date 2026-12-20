@@ -1,6 +1,7 @@
 import { Logger } from "../../lib/game-engine/logger";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
+import { Force } from "../../lib/types/force";
 import { DataPocketItem } from "../data/data-pocket-item";
 import { RpgExperience } from "./rpg-experience";
 import { RpgPlayerAggregatedBuffs } from "./rpg-player-aggregated-buffs";
@@ -63,10 +64,15 @@ export class RpgPocket {
     }
 
     receive(item: RpgPocket.Item) {
-        const slot = this.findSlotThatCanReceive(item) ?? this.slots[0];
-        const result = slot.receive(item);
+        let result = Force<RpgPocketSlot.ReceiveResult>();
+        const count = 1 + (Rng.float(100) <= this._buffs.getAggregatedBuffs().pocket.receiveBonusChance ? 1 : 0);
 
-        this._experience.reward.pocket.onReceive(result);
+        for (let i = 0; i < count; i++) {
+            const slot = this.findSlotThatCanReceive(item) ?? this.slots[0];
+            result = slot.receive(item);
+
+            this._experience.reward.pocket.onReceive(result);
+        }
 
         return result;
     }

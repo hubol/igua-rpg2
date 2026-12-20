@@ -560,6 +560,20 @@ export namespace DataEquipment {
                     },
                     flags: flags(),
                 },
+                BonusPocketItemChance: {
+                    name: "Pocket's Charm",
+                    texture: Tx.Collectibles.Equipment.PocketChest,
+                    description: "Increases the chance of collecting bonus pocket items from most sources.",
+                    buffs: (() => {
+                        const factors = [18, 25, 30, 33, 37, 40, 42, 45, 47, 50];
+
+                        return (model, bonus) => {
+                            model.pocket.receiveBonusChance += (factors[bonus] ?? factors.last)
+                                + Math.max(0, bonus - factors.length + 1);
+                        };
+                    })(),
+                    flags: flags(),
+                },
                 __Fallback__: {
                     name: "???",
                     texture: null,
