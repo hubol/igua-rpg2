@@ -51,7 +51,7 @@
       "includeImageSequence": true,
       "scaleable": true,
       "rotatable": true,
-      "tintable": {"enabled": true, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": false},
+      "tintable": {"enabled": true, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": false},
       "values": [
         {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true}
       ]
@@ -219,7 +219,7 @@
         {"name": "depth", "definition": "Integer", "display": 0, "defaults": 0, "bounded": false, "min": -100, "max": 100}
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": false},
       "texture": "preview-images/door.png",
       "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAuCAYAAABNhcu5AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAABKSURBVFhH7c6hAYAADMCwwS/7/0QwGPoAiMTU9tjda37gfPo5I2WkjJSRMlJGykgZKSNlpIyUkTJSRspIGSkjZaSMlJEyUkbeZm60VQHKmVU0iQAAAABJRU5ErkJggg=="
     },
@@ -1473,7 +1473,7 @@
         }
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": true},
       "texture": "preview-images/enemy miffed.png",
       "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAqCAYAAAD1T9h6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKlSURBVGhD1Zk/Th0xEMZ3kahSpKZBSFwgipTQ5gbQ0NLQQLogRckBKIIigWiAhoaChgaOAUgkF0iUjjqRotC9eAbPyus3tme8s+jxkyx7V97x9/nPzj69xprJp8sJFH85Oq2vTYiFt3trpvE55nz9bDGbod7sLy34huPX/agrYb8CoXggvjbGZGaSs0+4VQDGWIlBAdm3TcZAiJWZqiDF12R0BhDuXkCtoeJDRbEScueAMQNIDbGdpkR/WfUNz+cr3xDCGdh66xuek5vHWmmou9kTHQtOITUSGoiFp0jEjo30DUiFE5qVIBNSA0TBCOaBkvi2bdmiMgxbw4nn4kBJUhijmMhywbMDM1THgtWLzhFt+bmpAzvLMCaKKzCZpP25AL4lI9c/N06PyIToWwiCTxWleAKe4+LV0sIy+LbsUGpzQA7JeJQfQoJc0TdAhIEzgt2rTLUSxf6pccNtEyU63oAQEARITGj6ahj0e4DEkLgUY4kH8OU7ZBWAnMAxxQNd9hhqAuBWYizhxFT6szDyVLgJS+fvWTcC4rHGqwSzYoLEcmQN5BjLXE4sR5WBDxv1uf/Vsm84vv9omoMz5SdthOrhnPD905e+1TQ7m7+xju+F4kOGGBE9JJlxEvv3+g3WwIuVW9/KGwDABKA1UszEQ7ZLDdrxBn1KaKFZtsTcAGybj4dfsXBwJoYYK+63mi308O8b1kfn77AG6GBL0JwDs0NshfYQSzujAWcEL8Zgf+FKncQAjQHoC/9/Ne9/LuJNC44vXndfrE9iAC/cgG6wbmCNIRAMxDGQ3Q2s2vk/YiMax739Ew68c7+KiUwwsEWMHuLOdJDdIaNrrAnJ4bOIESPKxOHA8aAE9eGwiJGiaADe6VS21++6d3x4n0qKsE9tDJ6m+Q9c04zTkg2/CgAAAABJRU5ErkJggg=="
     },
@@ -2614,20 +2614,20 @@
       "nodeLimit": 0,
       "nodeDisplay": 0,
       "nodeGhost": true,
-      "tags": [],
+      "tags": ["Front"],
       "values": [
         {
           "name": "objId",
           "definition": "Enum",
           "display": 1,
-          "choices": ["objAngelBallon", "objAngelBouncing", "objAngelSnail", "objAngelSnow", "objCasinoLewdFinger", "objCasinoLewdJo", "objCasinoLewdSlap", "objCharacterBattleMaster", "objCharacterBomb", "objCharacterBoxer", "objCharacterComputerIbm", "objCharacterDoctorSprite", "objCharacterEmoBallista", "objCharacterFirefly", "objCharacterFlopQuizMaster", "objCharacterFlower", "objCharacterForestSpirit", "objCharacterGamblingExpert", "objCharacterKingSpino", "objCharacterLamp", "objCharacterMrIndiana", "objCharacterNutcase", "objCharacterPrinceSpino", "objCharacterSimpleBot", "objCharacterTheOwl", "objCharacterWindTurbine", "objCirclebox", "objDevPlayer", "objDevPotions", "objDieOnEmpty", "objEnemyHealthBars", "objEnvironmentFxSparkle", "objEnvironmentProjectileOkRegion", "objEsotericBakerCakeChecker", "objEsotericBinocularViewer", "objEsotericBoneDusts", "objEsotericDecorationCampfire", "objEsotericGhostFace", "objEsotericHotPineConeTree", "objEsotericInProgressOrder", "objEsotericOutOfOrderSign", "objEsotericRemovedShoes", "objEsotericSpiritExperienceGraph", "objEsotericWizardOfLightStatue", "objEsotericWizardOfTheSkiesStatue", "objFallenBot", "objFlopCollectionIndicator", "objFloppyDisk", "objFxAsterisk16Px", "objFxBallonPop", "objFxBubble4", "objFxBurst32", "objFxBurstDusty", "objFxBurstRound24", "objFxCigarette", "objFxCollectEquipmentNotification", "objFxCollectPotionNotification", "objFxEighthNote", "objFxEmoAura24px", "objFxExpressSurprise", "objFxFactCantFit", "objFxFactNew", "objFxFieryBurst170px", "objFxFizzle", "objFxFlameSmall", "objFxFormativeBlob", "objFxFormativeBurst", "objFxHeart", "objFxHelium", "objFxOverheated", "objFxOwnerDefeat", "objFxPlayerJumpComboDust", "objFxPoisonCloud", "objFxRerollNotification", "objFxSmoke66Px", "objFxSmokeSmall", "objFxSparkle24Px", "objFxSparkle40Px", "objFxSparkleMany", "objFxSpiritualRelease", "objFxStarburst54", "objFxSteamCloud", "objFxSuperDust", "objHeliumExhaust", "objHud", "objItemAngelCommon", "objItemAngelDropperQueue", "objLootForestSpirit", "objMarker", "objMusician", "objOverlay", "objOverlayDarkness", "objPipe", "objPipeSlope", "objProjectileCircle", "objProjectileFlameColumn", "objProjectileHellSnake", "objProjectileHotPineCone", "objProjectileSaw", "objRegion", "objSolidBlock", "objSolidSlope", "objSpikedCanonball", "objSystemMessage", "objUiInventory", "objUiSpellsPower", "objValuableSparkle"],
+          "choices": ["objAngelBallon", "objAngelBouncing", "objAngelSnail", "objAngelSnow", "objCasinoLewdFinger", "objCasinoLewdJo", "objCasinoLewdSlap", "objCharacterBattleMaster", "objCharacterBomb", "objCharacterBoxer", "objCharacterComputerIbm", "objCharacterDandelion", "objCharacterDoctorSprite", "objCharacterEmoBallista", "objCharacterFirefly", "objCharacterFlopQuizMaster", "objCharacterFlower", "objCharacterForestSpirit", "objCharacterGamblingExpert", "objCharacterKingSpino", "objCharacterLamp", "objCharacterMrIndiana", "objCharacterNutcase", "objCharacterPrinceSpino", "objCharacterSimpleBot", "objCharacterTheOwl", "objCharacterWindTurbine", "objCirclebox", "objDevPlayer", "objDevPotions", "objDieOnEmpty", "objEnemyHealthBars", "objEnvironmentFxSparkle", "objEnvironmentProjectileOkRegion", "objEsotericBakerCakeChecker", "objEsotericBinocularViewer", "objEsotericBoneDusts", "objEsotericDecorationCampfire", "objEsotericGhostFace", "objEsotericHotPineConeTree", "objEsotericInProgressOrder", "objEsotericOutOfOrderSign", "objEsotericRemovedShoes", "objEsotericSpiritExperienceGraph", "objEsotericWizardOfLightStatue", "objEsotericWizardOfTheSkiesStatue", "objFallenBot", "objFlopCollectionIndicator", "objFloppyDisk", "objFxAsterisk16Px", "objFxBallonPop", "objFxBubble4", "objFxBurst32", "objFxBurstDusty", "objFxBurstRound24", "objFxCigarette", "objFxCollectEquipmentNotification", "objFxCollectPotionNotification", "objFxEighthNote", "objFxEmoAura24px", "objFxExpressSurprise", "objFxFactCantFit", "objFxFactNew", "objFxFieryBurst170px", "objFxFizzle", "objFxFlameSmall", "objFxFormativeBlob", "objFxFormativeBurst", "objFxHeart", "objFxHelium", "objFxOverheated", "objFxOwnerDefeat", "objFxPlayerJumpComboDust", "objFxPoisonCloud", "objFxRerollNotification", "objFxSmoke66Px", "objFxSmokeSmall", "objFxSparkle24Px", "objFxSparkle40Px", "objFxSparkleMany", "objFxSpiritualRelease", "objFxStarburst54", "objFxSteamCloud", "objFxSuperDust", "objHeliumExhaust", "objHud", "objItemAngelCommon", "objItemAngelDropperQueue", "objLootForestSpirit", "objMarker", "objMusician", "objOverlay", "objOverlayDarkness", "objPipe", "objPipeSlope", "objProjectileCircle", "objProjectileFlameColumn", "objProjectileHellSnake", "objProjectileHotPineCone", "objProjectileSaw", "objRegion", "objSolidBlock", "objSolidSlope", "objSpikedCanonball", "objSystemMessage", "objUiInventory", "objUiSpellsPower", "objValuableSparkle"],
           "defaults": 0
         },
         {"name": "name", "definition": "String", "display": 0, "defaults": "", "maxLength": 0, "trimWhitespace": true},
         {"name": "depth", "definition": "Integer", "display": 0, "defaults": 0, "bounded": false, "min": -100, "max": 100}
       ],
       "isRegion": false,
-      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": "", "useDefaultTint": true},
+      "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},
       "texture": "preview-images/any.png",
       "textureImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAYCAYAAAAPtVbGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADJSURBVEhLxZMBDoQgDATR///5ZAnLldJyKiU3CQqlMFDjkW7wydTuwJGpXRc3Ybaxhyc0g28ExBINgRUB0aJuECEgUtQ6kQJCUXnsEBCIztrfiikR5WzoGMdWLpDxU5cKkwhZi70NZ2D/5XJZB+JBSSeRk9ZiKwZkXAvAcBMksT2BIi0ATcIE3bTMiv1i+ZvcoRwpn268YxD51n/8GaNpX3BHyVCq8i6jSqSIAtBJQIRICsAgASsiLQCmBLwRWQLgSiQzobfxl5QugpNwLeONzbsAAAAASUVORK5CYII="
     },

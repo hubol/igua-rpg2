@@ -198,6 +198,76 @@
           "originY": 1,
           "tint": "#68a8d0",
           "values": {"name": "PuddleUpper", "depth": 0}
+        },
+        {
+          "name": "AnyObject",
+          "id": 2,
+          "_eid": "90592852",
+          "x": 1160,
+          "y": 276,
+          "originX": 13,
+          "originY": 12,
+          "values": {"objId": "objCharacterDandelion", "name": "", "depth": 0}
+        },
+        {
+          "name": "AnyObject",
+          "id": 3,
+          "_eid": "90592852",
+          "x": 1200,
+          "y": 273,
+          "originX": 13,
+          "originY": 12,
+          "values": {"objId": "objCharacterDandelion", "name": "", "depth": 0}
+        },
+        {
+          "name": "AnyObject",
+          "id": 4,
+          "_eid": "90592852",
+          "x": 1088,
+          "y": 280,
+          "originX": 13,
+          "originY": 12,
+          "values": {"objId": "objCharacterDandelion", "name": "", "depth": 0}
+        },
+        {
+          "name": "AnyObject",
+          "id": 5,
+          "_eid": "90592852",
+          "x": 120,
+          "y": 280,
+          "originX": 13,
+          "originY": 12,
+          "values": {"objId": "objCharacterDandelion", "name": "", "depth": 0}
+        },
+        {
+          "name": "AnyObject",
+          "id": 6,
+          "_eid": "90592852",
+          "x": 96,
+          "y": 290,
+          "originX": 13,
+          "originY": 12,
+          "values": {"objId": "objCharacterDandelion", "name": "", "depth": 0}
+        },
+        {
+          "name": "AnyObject",
+          "id": 7,
+          "_eid": "90592852",
+          "x": 69,
+          "y": 280,
+          "originX": 13,
+          "originY": 12,
+          "values": {"objId": "objCharacterDandelion", "name": "", "depth": 0}
+        },
+        {
+          "name": "AnyObject",
+          "id": 8,
+          "_eid": "90592852",
+          "x": 29,
+          "y": 284,
+          "originX": 13,
+          "originY": 12,
+          "values": {"objId": "objCharacterDandelion", "name": "", "depth": 0}
         }
       ]
     },
@@ -727,7 +797,7 @@
           "height": 64,
           "originX": 0,
           "originY": 0,
-          "uid": 178708257247000,
+          "uid": 179779318750200,
           "values": {"variant": "level1", "name": "EnemyBrick", "depth": 0}
         },
         {

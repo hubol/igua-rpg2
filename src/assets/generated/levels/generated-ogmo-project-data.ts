@@ -67,6 +67,7 @@ export namespace OgmoEntities {
       | "objCharacterBomb"
       | "objCharacterBoxer"
       | "objCharacterComputerIbm"
+      | "objCharacterDandelion"
       | "objCharacterDoctorSprite"
       | "objCharacterEmoBallista"
       | "objCharacterFirefly"
