@@ -127,10 +127,10 @@ const ranks = {
                 { kind: "flop", min: 59, max: 68, count: 5, weight: 20 },
             ],
             tier1: [
-                { kind: "equipment", id: "NailFile", weight: 10 },
                 { kind: "equipment", id: "PoisonRing", weight: 10 },
                 { kind: "equipment", id: "RichesRing", weight: 10 },
                 { kind: "equipment", id: "YellowRichesRing", weight: 10 },
+                { kind: "equipment", id: "PoisonBonusPhysicalAttack", weight: 10 },
                 { kind: "potion", id: "RestoreHealth", count: 5, weight: 10 },
                 { kind: "nothing", weight: 50 },
             ],

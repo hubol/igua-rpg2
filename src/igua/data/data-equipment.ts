@@ -526,7 +526,7 @@ export namespace DataEquipment {
                         const factors = [110, 117, 122, 125, 127, 129];
 
                         return (model, bonus) => {
-                            model.combat.melee.physicalToEmotionalFactor += (factors[bonus] ?? factors.last)
+                            model.combat.melee.modifiers.physicalToEmotionalFactor += (factors[bonus] ?? factors.last)
                                 + Math.max(0, bonus - factors.length + 1);
                         };
                     })(),
@@ -547,6 +547,16 @@ export namespace DataEquipment {
                     description: "Improves odds at the fun house. Whatever that means.",
                     buffs: (model, bonus) => {
                         model.esoteric.funHouseWinChance += Math.min(95, Math.pow(2, bonus));
+                    },
+                    flags: flags(),
+                },
+                PoisonBonusPhysicalAttack: {
+                    name: "Stinky Ankle Brace",
+                    texture: Tx.Collectibles.Equipment.AnkleBrace,
+                    description: "That's a powerful smell! Increases physical attack while wearer is poisoned.",
+                    buffs: (model, bonus) => {
+                        // TODO different scaling?
+                        model.combat.melee.modifiers.whilePoisonedPhysicalAttackBonusFactor += 20 + bonus;
                     },
                     flags: flags(),
                 },

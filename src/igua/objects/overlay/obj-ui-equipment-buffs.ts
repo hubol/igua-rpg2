@@ -247,7 +247,13 @@ const getBuffInformations = (function () {
             "benefit_when_positive",
         ),
         buff(
-            "combat.melee.physicalToEmotionalFactor",
+            "combat.melee.modifiers.whilePoisonedPhysicalAttackBonusFactor",
+            "While Poisoned: Melee Phys ATK Up",
+            "percent",
+            "benefit_when_positive",
+        ),
+        buff(
+            "combat.melee.modifiers.physicalToEmotionalFactor",
             "Melee Phys ATK -> Emo ATK",
             "percent",
             "benefit_when_positive",

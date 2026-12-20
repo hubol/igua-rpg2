@@ -51,14 +51,26 @@ export class RpgPlayer {
         physicalDamageProvider: () => Integer;
     }) {
         return (type: "physical" | "emotional") => {
-            if (type === "physical") {
-                return this.buffs.combat.melee.physicalToEmotionalFactor > 0 ? 0 : args.physicalDamageProvider();
+            const convertToEmotional = this.buffs.combat.melee.modifiers.physicalToEmotionalFactor > 0;
+
+            const base = args.physicalDamageProvider();
+            let bonusFactor = 0;
+            if (
+                this.status.conditions.poison.level > 0
+                && this.buffs.combat.melee.modifiers.whilePoisonedPhysicalAttackBonusFactor
+            ) {
+                bonusFactor += this.buffs.combat.melee.modifiers.whilePoisonedPhysicalAttackBonusFactor;
             }
-            return this.buffs.combat.melee.physicalToEmotionalFactor <= 0
-                ? 0
-                : Math.ceil(
-                    args.physicalDamageProvider() * (this.buffs.combat.melee.physicalToEmotionalFactor / 100),
-                );
+            if (convertToEmotional && type === "emotional") {
+                bonusFactor += this.buffs.combat.melee.modifiers.physicalToEmotionalFactor - 100;
+            }
+
+            const value = base + Math.max(bonusFactor > 0 ? 1 : 0, Math.ceil(base * (bonusFactor / 100)));
+
+            if (type === "physical") {
+                return convertToEmotional ? 0 : value;
+            }
+            return convertToEmotional ? value : 0;
         };
     }
 
