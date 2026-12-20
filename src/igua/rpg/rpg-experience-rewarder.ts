@@ -4,7 +4,7 @@ import { RpgAttack } from "./rpg-attack";
 import { RpgExperience } from "./rpg-experience";
 import { RpgPlayerAggregatedBuffs } from "./rpg-player-aggregated-buffs";
 import { RpgPlayerStatus } from "./rpg-player-status";
-import { RpgPocket } from "./rpg-pocket";
+import { RpgPocket, RpgPocketSlot } from "./rpg-pocket";
 
 const computerInteractionsToExperience = {
     noop: 1,
@@ -112,7 +112,7 @@ export class RpgExperienceRewarder {
         onDiscoverStash() {
             increase(20);
         },
-        onReceive(result: RpgPocket.ReceiveResult) {
+        onReceive(result: RpgPocketSlot.ReceiveResult) {
             if (result.count > 0 && result.count % 10 === 0) {
                 increase(10);
             }

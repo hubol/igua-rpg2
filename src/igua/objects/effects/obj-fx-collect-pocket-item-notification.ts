@@ -3,7 +3,7 @@ import { objText } from "../../../assets/fonts";
 import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { Instances } from "../../../lib/game-engine/instances";
-import { interpvr } from "../../../lib/game-engine/routines/interp";
+import { interpc, interpvr } from "../../../lib/game-engine/routines/interp";
 import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { container } from "../../../lib/pixi/container";
 import { mxnFxTintRotate } from "../../mixins/effects/mxn-fx-tint-rotate";
@@ -24,6 +24,12 @@ export function objFxCollectPocketItemNotification(receive: RpgPocket.ReceiveRes
         receive.reset
             ? Sprite.from(txReset).mixin(mxnFxTintRotate)
             : objText.Medium("x" + receive.count, { tint: 0x00ff00 }).anchored(0.5, 0.5).at(20, 20),
+        objText.Medium(receive.bonusCount > 0 ? `+${receive.bonusCount} BONUS` : "", { tint: 0xffff00 })
+            .at(19, 4)
+            .anchored(0.5, 1)
+            .coro(function* (self) {
+                yield interpc(self, "tint").to(0xff00ff).over(333);
+            }),
     )
         .pivoted(20, 14)
         .coro(function* (self) {

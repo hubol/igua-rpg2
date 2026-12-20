@@ -74,7 +74,10 @@ export class RpgPocket {
             this._experience.reward.pocket.onReceive(result);
         }
 
-        return result;
+        return {
+            ...result,
+            bonusCount: count - 1,
+        };
     }
 
     has(item: RpgPocket.Item, count: number) {
@@ -264,7 +267,7 @@ export class RpgPocketSlot {
     }
 }
 
-namespace RpgPocketSlot {
+export namespace RpgPocketSlot {
     export interface State {
         item: RpgPocket.Item | null;
         count: number;
