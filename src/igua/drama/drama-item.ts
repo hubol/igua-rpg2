@@ -285,7 +285,7 @@ function createReceivedItemFigureObjAtSpeaker(
                 objFxCollectPotionNotification().at(self).show();
             }
             else if (item.kind === "pocket_item") {
-                pocketReceiveResult ??= { count: Rpg.inventory.pocket.count(item.id), reset: false };
+                pocketReceiveResult ??= { count: Rpg.inventory.pocket.count(item.id), reset: false, bonusCount: 0 };
                 objFxCollectPocketItemNotification(pocketReceiveResult).at(self).show();
             }
             else if (item.kind === "flop") {
