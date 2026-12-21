@@ -1,4 +1,4 @@
-import { BLEND_MODES, DisplayObject, Sprite } from "pixi.js";
+import { BLEND_MODES, DisplayObject, Sprite, Texture } from "pixi.js";
 import { objText } from "../../assets/fonts";
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
@@ -349,6 +349,19 @@ function objFxWaterShimmer() {
         ...Search.findDecals(Tx.WorldMap.Wave1),
     ];
 
+    const boiledTxs = new Map<Texture, Texture>();
+    boiledTxs.set(Tx.WorldMap.Depths0, Tx.WorldMap.Depths0Boil);
+
+    for (const key of boiledTxs.keys()) {
+        boiledTxs.set(boiledTxs.get(key)!, key);
+    }
+
+    const toBoilTxs = new Set(boiledTxs.keys());
+
+    const boilObjs = [
+        ...Search.findDecals(...toBoilTxs),
+    ];
+
     const v = vnew();
 
     return container()
@@ -363,6 +376,17 @@ function objFxWaterShimmer() {
 
             for (const waveObj of waveObjs) {
                 waveObj.pivot.at(v);
+            }
+        })
+        .coro(function* () {
+            while (true) {
+                for (const boilObj of Rng.shuffle(boilObjs)) {
+                    const boiledTx = boiledTxs.get(boilObj.texture);
+                    if (boiledTx) {
+                        boilObj.texture = boiledTx;
+                    }
+                    yield sleep(Rng.int(100, 200));
+                }
             }
         });
 }

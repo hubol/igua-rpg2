@@ -10,8 +10,8 @@ import { objRegion } from "../objects/utils/obj-region";
 import { OgmoFactory } from "../ogmo/factory";
 
 export namespace Search {
-    export function findDecals(tx: Texture, ...txs: Texture[]): Sprite[] {
-        const txsSet = new Set([tx, ...txs]);
+    export function findDecals(...txs: Texture[]): Sprite[] {
+        const txsSet = new Set(txs);
         return Instances(OgmoFactory.createDecal).filter(obj => txsSet.has(obj.texture));
     }
 
