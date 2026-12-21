@@ -100,6 +100,8 @@ function enrichAidar(lvl: LvlType.OhioLumberyard) {
                     yield* show(
                         "Wow!!! It's finally done.",
                         "Thank you for your help.",
+                        "If you bring me more essence, the sculpture will only improve.",
+                        "Anyway...",
                         "Please enjoy my sculpture.",
                     );
                 }
@@ -294,13 +296,20 @@ function enrichSculpture(lvl: LvlType.OhioLumberyard) {
                         score += Rpg.character.status.conditions.poison.level;
                         Rpg.character.status.conditions.poison.level = 0;
                     }
-                    // TODO SFX?
+                    Sfx.Effect.SculptureInteract.rate(0.95, 1.05).play();
 
                     objFxHeart.objBurst(30, score, { tintStart: 0x0000ff, tintEnd: 0x000080 })
                         .at(playerObj.getWorldCenter())
                         .show();
 
-                    yield sleep(1000);
+                    for (let i = 8; i > 0; i--) {
+                        Sfx.Effect.SculptureNoise
+                            .rate(0.5, 2)
+                            .pan(i % 2 === 0 ? 0.5 : -0.5)
+                            .gain(i / 8)
+                            .play();
+                        yield sleep(125);
+                    }
 
                     if (milestone.vfx.isSparkling) {
                         yield* show("Such a lovely sculpture...");

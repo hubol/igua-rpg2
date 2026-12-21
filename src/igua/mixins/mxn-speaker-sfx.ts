@@ -8,7 +8,7 @@ export function mxnSpeakerSfx(obj: MxnSpeaker, maybeSfx: Sound | (() => Sound)) 
 
     return obj
         .handles("mxnSpeaker.speakingStarted", (self) => {
-            previousSfxInstance?.stop();
+            previousSfxInstance?.linearRamp("gain", 0, 0.05);
             previousSfxInstance = self.playInstance(sfxProvider());
         });
 }
