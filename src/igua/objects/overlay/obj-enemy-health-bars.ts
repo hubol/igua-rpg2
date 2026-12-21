@@ -1,4 +1,7 @@
-import { DisplayObject, Rectangle } from "pixi.js";
+import { DisplayObject, Rectangle, Sprite } from "pixi.js";
+import { Tx } from "../../../assets/textures";
+import { interpc } from "../../../lib/game-engine/routines/interp";
+import { onPrimitiveMutate } from "../../../lib/game-engine/routines/on-primitive-mutate";
 import { sleepf } from "../../../lib/game-engine/routines/sleep";
 import { vnew } from "../../../lib/math/vector-type";
 import { container } from "../../../lib/pixi/container";
@@ -77,7 +80,7 @@ function objEnemyHealthBar(obj: DisplayObject, status: RpgStatus.Model, healthVi
     }
 
     const overheatBarObj = objEnemyBuildUpBar(status, "overheat", objBuildUpBar.tints.Overheat);
-    const poisonBarObj = objEnemyBuildUpBar(status, "poison", objBuildUpBar.tints.Poison);
+    const poisonBarObj = objEnemyPoisionBuildUpBar(status);
 
     const buildUpBarObjs = [
         poisonBarObj,
@@ -101,7 +104,7 @@ function objEnemyHealthBar(obj: DisplayObject, status: RpgStatus.Model, healthVi
                 const barObj = buildUpBarObjs[i];
                 if (barObj.visible) {
                     barObj.y = buildUpBarY;
-                    buildUpBarY -= 3;
+                    buildUpBarY -= barObj.objEnemyBuildUpBar.height + 1;
                 }
             }
 
@@ -133,6 +136,64 @@ function objEnemyHealthBar(obj: DisplayObject, status: RpgStatus.Model, healthVi
         .merge({ effects: healthBarObj.effects });
 }
 
+const [txPoison1, txPoison4, txPoison9] = Tx.Ui.PoisonLevelIndicator.split({ count: 3, trimFrame: true });
+
+const poisonLevelCurrencies = [
+    {
+        value: 1,
+        tx: txPoison1,
+    },
+    {
+        value: 4,
+        tx: txPoison4,
+    },
+    {
+        value: 9,
+        tx: txPoison9,
+    },
+]
+    .sort((a, b) => b.value - a.value);
+
+function objEnemyPoisionBuildUpBar(status: RpgStatus.Model) {
+    const levelIndicatorObj = container();
+
+    return objEnemyBuildUpBar(status, "poison", objBuildUpBar.tints.Poison)
+        .coro(function* (self) {
+            levelIndicatorObj
+                .at(0, -1)
+                .show(self);
+            while (true) {
+                levelIndicatorObj.removeAllChildren();
+                let remainingLevel = status.conditions.poison.level;
+                let x = 0;
+                while (remainingLevel > 0) {
+                    for (let i = 0; i < poisonLevelCurrencies.length; i++) {
+                        const currency = poisonLevelCurrencies[i];
+                        if (currency.value <= remainingLevel || currency === poisonLevelCurrencies.last) {
+                            Sprite.from(currency.tx)
+                                .anchored(0, 1)
+                                .at(x, 0)
+                                .tinted(objBuildUpBar.tints.Poison.tintIncrease)
+                                .coro(function* (self) {
+                                    yield interpc(self, "tint")
+                                        .steps(3)
+                                        .to(objBuildUpBar.tints.Poison.tintFront)
+                                        .over(360);
+                                })
+                                .show(levelIndicatorObj);
+                            x += currency.tx.width + 1;
+                            remainingLevel -= currency.value;
+                        }
+                    }
+                }
+                self.objEnemyBuildUpBar.height = levelIndicatorObj.children.length > 0
+                    ? 3 + levelIndicatorObj.height
+                    : 2;
+                yield onPrimitiveMutate(() => status.conditions.poison.level);
+            }
+        });
+}
+
 type ObjEnemyHealthBar = ReturnType<typeof objEnemyHealthBar>;
 export type ObjEnemyHealthBars = ReturnType<typeof objEnemyHealthBars>;
 
@@ -151,5 +212,6 @@ function objEnemyBuildUpBar(
             return status.conditions[conditionId].value;
         },
         tints,
-    });
+    })
+        .merge({ objEnemyBuildUpBar: { height: 2 } });
 }

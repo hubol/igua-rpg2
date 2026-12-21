@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 1256 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 1257 }];
 
 interface TxData {
   id: string;
@@ -82,7 +82,7 @@ function txs<T>(tx: (data: TxData) => T) {
         Sclera: tx({ id: "Characters.Boxer.Sclera", atlas: 0, x: 4084, y: 3633, width: 12, height: 12 }),
       },
       ComputerIbmPortrait: tx({ id: "Characters.ComputerIbmPortrait", atlas: 0, x: 3453, y: 3034, width: 110, height: 66 }),
-      Cricket: tx({ id: "Characters.Cricket", atlas: 0, x: 2062, y: 117, width: 4, height: 4 }),
+      Cricket: tx({ id: "Characters.Cricket", atlas: 0, x: 3363, y: 3338, width: 4, height: 4 }),
       Dandelion: tx({ id: "Characters.Dandelion", atlas: 0, x: 1995, y: 2785, width: 168, height: 40 }),
       DoctorSprite: {
         Layers: tx({ id: "Characters.DoctorSprite.Layers", atlas: 0, x: 1620, y: 1428, width: 528, height: 76 }),
@@ -391,7 +391,7 @@ function txs<T>(tx: (data: TxData) => T) {
       Ballon: tx({ id: "Effects.Ballon", atlas: 0, x: 3340, y: 3078, width: 110, height: 24 }),
       BandaidFormation: tx({ id: "Effects.BandaidFormation", atlas: 0, x: 1301, y: 1787, width: 198, height: 14 }),
       BoomText: tx({ id: "Effects.BoomText", atlas: 0, x: 4045, y: 3353, width: 44, height: 16 }),
-      Bubble4: tx({ id: "Effects.Bubble4", atlas: 0, x: 3363, y: 3338, width: 4, height: 4 }),
+      Bubble4: tx({ id: "Effects.Bubble4", atlas: 0, x: 3708, y: 3422, width: 4, height: 4 }),
       Bubbles0: tx({ id: "Effects.Bubbles0", atlas: 0, x: 3908, y: 3673, width: 10, height: 10 }),
       Burst32: tx({ id: "Effects.Burst32", atlas: 0, x: 3536, y: 1651, width: 32, height: 22 }),
       BurstDusty: tx({ id: "Effects.BurstDusty", atlas: 0, x: 1301, y: 1844, width: 470, height: 86 }),
@@ -478,7 +478,7 @@ function txs<T>(tx: (data: TxData) => T) {
       Cactus: {
         Body: tx({ id: "Enemy.Cactus.Body", atlas: 0, x: 1481, y: 2274, width: 248, height: 44 }),
         Leaf0: tx({ id: "Enemy.Cactus.Leaf0", atlas: 0, x: 2588, y: 3234, width: 20, height: 14 }),
-        Nose: tx({ id: "Enemy.Cactus.Nose", atlas: 0, x: 3708, y: 3422, width: 4, height: 4 }),
+        Nose: tx({ id: "Enemy.Cactus.Nose", atlas: 0, x: 3283, y: 3450, width: 4, height: 4 }),
         Pupil0: tx({ id: "Enemy.Cactus.Pupil0", atlas: 0, x: 3414, y: 3291, width: 6, height: 6 }),
         Sclera0: tx({ id: "Enemy.Cactus.Sclera0", atlas: 0, x: 3003, y: 1432, width: 14, height: 10 }),
         Sclera1: tx({ id: "Enemy.Cactus.Sclera1", atlas: 0, x: 2364, y: 2807, width: 8, height: 10 }),
@@ -591,7 +591,7 @@ function txs<T>(tx: (data: TxData) => T) {
         GiantBody: tx({ id: "Enemy.Snail.GiantBody", atlas: 0, x: 2650, y: 1933, width: 384, height: 132 }),
         GiantPupil0: tx({ id: "Enemy.Snail.GiantPupil0", atlas: 0, x: 1481, y: 2144, width: 16, height: 18 }),
         GiantSclera0: tx({ id: "Enemy.Snail.GiantSclera0", atlas: 0, x: 3889, y: 3644, width: 28, height: 28 }),
-        Pupil0: tx({ id: "Enemy.Snail.Pupil0", atlas: 0, x: 3757, y: 2469, width: 6, height: 4 }),
+        Pupil0: tx({ id: "Enemy.Snail.Pupil0", atlas: 0, x: 2062, y: 117, width: 6, height: 4 }),
         Sclera0: tx({ id: "Enemy.Snail.Sclera0", atlas: 0, x: 1621, y: 1265, width: 12, height: 6 }),
       },
       Snow: {
@@ -1154,7 +1154,7 @@ function txs<T>(tx: (data: TxData) => T) {
         Crack28px38px: tx({ id: "Terrain.Earth.Crack28px38px", atlas: 0, x: 3851, y: 3409, width: 28, height: 38 }),
         Crack116px108px: tx({ id: "Terrain.Earth.Crack116px108px", atlas: 0, x: 3740, y: 3015, width: 116, height: 108 }),
         Crack198px102px: tx({ id: "Terrain.Earth.Crack198px102px", atlas: 0, x: 3031, y: 2372, width: 198, height: 102 }),
-        CrackSmall0: tx({ id: "Terrain.Earth.CrackSmall0", atlas: 0, x: 3453, y: 3029, width: 8, height: 4 }),
+        CrackSmall0: tx({ id: "Terrain.Earth.CrackSmall0", atlas: 0, x: 3757, y: 2469, width: 8, height: 4 }),
         ExposedDirt: tx({ id: "Terrain.Earth.ExposedDirt", atlas: 0, x: 3650, y: 3282, width: 80, height: 14 }),
         Face1px0: tx({ id: "Terrain.Earth.Face1px0", atlas: 0, x: 74, y: 3492, width: 38, height: 18 }),
         Face1px1: tx({ id: "Terrain.Earth.Face1px1", atlas: 0, x: 41, y: 3636, width: 32, height: 20 }),
@@ -1441,6 +1441,7 @@ function txs<T>(tx: (data: TxData) => T) {
         CollectNotification: tx({ id: "Ui.Pocket.CollectNotification", atlas: 0, x: 3846, y: 2712, width: 76, height: 24 }),
         OpenablePocket: tx({ id: "Ui.Pocket.OpenablePocket", atlas: 0, x: 3090, y: 3443, width: 64, height: 48 }),
       },
+      PoisonLevelIndicator: tx({ id: "Ui.PoisonLevelIndicator", atlas: 0, x: 3453, y: 3029, width: 12, height: 4 }),
       PotionHealing: tx({ id: "Ui.PotionHealing", atlas: 0, x: 101, y: 3204, width: 30, height: 24 }),
       SaveFail: tx({ id: "Ui.SaveFail", atlas: 0, x: 117, y: 3419, width: 26, height: 24 }),
       ShopProductSeparator: tx({ id: "Ui.ShopProductSeparator", atlas: 0, x: 1423, y: 362, width: 1068, height: 32 }),
