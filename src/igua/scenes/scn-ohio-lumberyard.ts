@@ -19,6 +19,7 @@ import { Cutscene } from "../globals";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnInteract } from "../mixins/mxn-interact";
 import { mxnSparkling } from "../mixins/mxn-sparkling";
+import { mxnSpeakerSfx } from "../mixins/mxn-speaker-sfx";
 import { objFxHeart } from "../objects/effects/obj-fx-heart";
 import { playerObj } from "../objects/obj-player";
 import { Rpg } from "../rpg/rpg";
@@ -42,6 +43,7 @@ function enrichAidar(lvl: LvlType.OhioLumberyard) {
     const sculptureApi = enrichSculpture(lvl);
 
     lvl.AidarNpc
+        .mixin(mxnSpeakerSfx, Sfx.Character.AidarSpeak)
         .mixin(mxnCutscene, function* () {
             const canDeliverEssence = !introducedGift.isGiveable()
                 && Object.values(sculptureQuest.data.items).some(item => Rpg.inventory.has(item));

@@ -3,6 +3,7 @@ import { Sfx } from "../../assets/sounds";
 import { interp } from "../../lib/game-engine/routines/interp";
 import { Rng } from "../../lib/math/rng";
 import { merge } from "../../lib/object/merge";
+import { mxnSpeakerSfx } from "./mxn-speaker-sfx";
 import { mxnSpeakingMouth } from "./mxn-speaking-mouth";
 
 interface MxnSpeakerArgs {
@@ -48,7 +49,9 @@ export function mxnSpeaker(obj: DisplayObject, args: MxnSpeakerArgs) {
                                 yield interp(self.mxnSpeakingMouth, "agapeUnit")
                                     .to(1)
                                     .over(self.mxnSpeakingMouth.baseAnimationDuration + Rng.float(150, 225));
-                                self.play(Sfx.Iguana.Speak0.rate(0.8, 1.2));
+                                if (!obj.is(mxnSpeakerSfx)) {
+                                    self.play(Sfx.Iguana.Speak0.rate(0.8, 1.2));
+                                }
                                 yield interp(self.mxnSpeakingMouth, "agapeUnit")
                                     .to(0)
                                     .over(self.mxnSpeakingMouth.baseAnimationDuration + Rng.float(100, 150));
