@@ -2286,7 +2286,8 @@
           "texture": "world map/landmarks/clearing.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3935,
@@ -2298,7 +2299,8 @@
           "texture": "world map/landmarks/clearing sculpture.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "ClearingSculpture"}
+          "values": {"name": "ClearingSculpture"},
+          "groupName": null
         },
         {
           "x": 3928,
@@ -2310,7 +2312,8 @@
           "texture": "world map/landmarks/clearing clouds.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3883,
@@ -2322,7 +2325,8 @@
           "texture": "terrain/grass/messy 28px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3904,
@@ -2334,7 +2338,8 @@
           "texture": "terrain/grass/messy 28px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3970,
@@ -2346,7 +2351,8 @@
           "texture": "stone/rock0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3895,
@@ -2358,7 +2364,8 @@
           "texture": "stone/rock0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3986,
@@ -2370,7 +2377,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3962,
@@ -2382,7 +2390,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3971,
@@ -2394,7 +2403,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3911,
@@ -2406,7 +2416,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3883,
@@ -2418,7 +2429,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3907,
@@ -2430,7 +2442,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3849,
@@ -2442,7 +2455,8 @@
           "texture": "shapes/rectangle scribbled 58 x 46.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4041,
@@ -2454,7 +2468,8 @@
           "texture": "shapes/rectangle scribbled 58 x 46.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4039,
@@ -2466,7 +2481,8 @@
           "texture": "shapes/square32.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3909,
@@ -2504,7 +2520,8 @@
           "texture": "foliage/flower 14.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3983,
@@ -2516,7 +2533,8 @@
           "texture": "terrain/grass/tall 3px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -3591,7 +3609,8 @@
           "texture": "shapes/confetti52x38.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2864,
@@ -11494,7 +11513,8 @@
           "texture": "world map/blob 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4001,
@@ -11506,7 +11526,8 @@
           "texture": "shapes/confetti52x38.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3879,
@@ -11518,7 +11539,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3865,
@@ -11530,7 +11552,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3857,
@@ -11542,7 +11565,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3894,
@@ -11554,7 +11578,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3917,
@@ -11566,7 +11591,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3962,
@@ -11578,7 +11604,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3980,
@@ -11590,7 +11617,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3996,
@@ -11602,7 +11630,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4012,
@@ -11614,7 +11643,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3852,
@@ -11626,7 +11656,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4029,
@@ -11638,7 +11669,8 @@
           "texture": "shapes/dither square16.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -11654,17 +11686,16 @@
       "gridCellsY": 303,
       "decals": [
         {
-          "x": 2672,
-          "y": 832,
-          "scaleX": 19,
-          "scaleY": 24,
-          "rotation": 0,
-          "tint": "#bab532",
-          "texture": "shapes/square32.png",
-          "originX": 0,
-          "originY": 0,
-          "values": {"name": ""},
-          "groupName": "Indiana"
+          "x": 3897,
+          "y": 937,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 29.999999999999996,
+          "tint": "#9e8b48",
+          "texture": "light/search light.png",
+          "originX": 0.5,
+          "originY": 1,
+          "values": {"name": ""}
         },
         {
           "x": 2864,
@@ -11765,19 +11796,6 @@
           "rotation": 0,
           "tint": "#81bde9",
           "texture": "shapes/circle irregular26.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": "Indiana"
-        },
-        {
-          "x": 2958,
-          "y": 1741,
-          "scaleX": -27,
-          "scaleY": 16,
-          "rotation": 0,
-          "tint": "#bab532",
-          "texture": "shapes/right triangle 24px.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
@@ -13071,45 +13089,6 @@
           "groupName": null
         },
         {
-          "x": 3833,
-          "y": 1272,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ff6753",
-          "texture": "world map/states/ohio.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 2242,
-          "y": 1472,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#959595",
-          "texture": "world map/states/illinois.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 1336,
-          "y": 904,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#7646ff",
-          "texture": "world map/states/iowa.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
           "x": 3285,
           "y": 1047,
           "scaleX": 1.8,
@@ -13134,6 +13113,42 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 3833,
+          "y": 937,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": -29.999999999999996,
+          "tint": "#77c2ff",
+          "texture": "light/search light.png",
+          "originX": 0.5,
+          "originY": 1,
+          "values": {"name": ""}
+        },
+        {
+          "x": 2897,
+          "y": 1697,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 29.999999999999996,
+          "tint": "#5b46a0",
+          "texture": "light/search light.png",
+          "originX": 0.5,
+          "originY": 1,
+          "values": {"name": ""}
+        },
+        {
+          "x": 2833,
+          "y": 1697,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": -29.999999999999996,
+          "tint": "#f28000",
+          "texture": "light/search light.png",
+          "originX": 0.5,
+          "originY": 1,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
@@ -13273,6 +13288,71 @@
           "rotation": 0,
           "tint": "#73779f",
           "texture": "shapes/confetti 45deg.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 2672,
+          "y": 832,
+          "scaleX": 19,
+          "scaleY": 24,
+          "rotation": 0,
+          "tint": "#bab532",
+          "texture": "shapes/square32.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": "Indiana"
+        },
+        {
+          "x": 2958,
+          "y": 1741,
+          "scaleX": -27,
+          "scaleY": 16,
+          "rotation": 0,
+          "tint": "#bab532",
+          "texture": "shapes/right triangle 24px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "Indiana"
+        },
+        {
+          "x": 3833,
+          "y": 1272,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ff6753",
+          "texture": "world map/states/ohio.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 2242,
+          "y": 1472,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#959595",
+          "texture": "world map/states/illinois.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 1336,
+          "y": 904,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#7646ff",
+          "texture": "world map/states/iowa.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},

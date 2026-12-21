@@ -1,10 +1,10 @@
-import { DisplayObject, Sprite } from "pixi.js";
+import { BLEND_MODES, DisplayObject, Sprite } from "pixi.js";
 import { objText } from "../../assets/fonts";
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
-import { interpv, interpvr } from "../../lib/game-engine/routines/interp";
+import { interp, interpv, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { nlerp } from "../../lib/math/number";
 import { Rng } from "../../lib/math/rng";
@@ -75,6 +75,25 @@ export function scnWorldMap() {
     enrichCrickets(lvl);
     enrichHardhatJoes(lvl);
     enrichOhioClearing(lvl);
+    enrichSearchlights(lvl);
+}
+
+function enrichSearchlights(lvl: LvlType.WorldMap) {
+    Search.findDecals(Tx.Light.SearchLight)
+        .forEach(obj => {
+            const startingAngle = obj.angle;
+            obj.coro(function* () {
+                while (true) {
+                    yield sleep(Rng.int(200, 300));
+                    yield interp(obj, "angle").steps(3).to(startingAngle - 15).over(Rng.int(600, 800));
+                    yield sleep(Rng.int(200, 300));
+                    yield interp(obj, "angle").steps(3).to(startingAngle + 15).over(Rng.int(600, 800));
+                    if (Rng.bool()) {
+                        obj.scale.x *= -1;
+                    }
+                }
+            });
+        });
 }
 
 function enrichOhioClearing(lvl: LvlType.WorldMap) {
