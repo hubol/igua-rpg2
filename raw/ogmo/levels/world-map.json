@@ -11695,7 +11695,7 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": ""}
+          "values": {"name": "ForestSearchLight"}
         },
         {
           "x": 2864,
@@ -13124,7 +13124,7 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": ""}
+          "values": {"name": "WaterSearchLight"}
         },
         {
           "x": 2897,
@@ -13136,7 +13136,7 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": ""}
+          "values": {"name": "LightSearchLight"}
         },
         {
           "x": 2833,
@@ -13148,7 +13148,7 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": ""}
+          "values": {"name": "FlameSearchLight"}
         }
       ],
       "folder": "../textures"

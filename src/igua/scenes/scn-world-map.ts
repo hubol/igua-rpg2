@@ -36,6 +36,7 @@ import { objFigurePocketItem } from "../objects/figures/obj-figure-pocket-item";
 import { playerObj } from "../objects/obj-player";
 import { objRegionCopy } from "../objects/utils/obj-region-copy";
 import { Rpg } from "../rpg/rpg";
+import { RpgLooseValuables } from "../rpg/rpg-loose-valuables";
 import { RpgRegion } from "../rpg/rpg-region";
 import { RpgSaveFiles } from "../rpg/rpg-save-files";
 import { SceneChanger } from "../systems/scene-changer";
@@ -94,6 +95,11 @@ function enrichSearchlights(lvl: LvlType.WorldMap) {
                 }
             });
         });
+
+    lvl.FlameSearchLight.step(self => self.visible = Rpg.flags.homunculus.receivedStaff.Flame);
+    lvl.LightSearchLight.step(self => self.visible = Rpg.flags.homunculus.receivedStaff.Light);
+    lvl.WaterSearchLight.step(self => self.visible = Rpg.flags.homunculus.receivedStaff.Water);
+    lvl.ForestSearchLight.step(self => self.visible = Rpg.flags.homunculus.receivedStaff.Forest);
 }
 
 function enrichOhioClearing(lvl: LvlType.WorldMap) {
