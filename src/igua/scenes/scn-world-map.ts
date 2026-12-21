@@ -21,6 +21,7 @@ import { dramaQuizComputerScience } from "../drama/drama-quiz-computer-science";
 import { DramaScene } from "../drama/drama-scene";
 import { DramaWallet } from "../drama/drama-wallet";
 import { ask, show } from "../drama/show";
+import { scene } from "../globals";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
 import { mxnCharacterCricket } from "../mixins/mxn-character-cricket";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
@@ -339,14 +340,30 @@ function enrichMrIndiana(lvl: LvlType.WorldMap) {
 function objFxWaterShimmer() {
     const decalObjs = [
         ...Search.findDecals(Tx.WorldMap.Wave0),
+        ...Search.findDecals(Tx.WorldMap.Wave2),
         ...Search.findDecals(Tx.Shapes.Rectangle6).filter(obj => obj.tint === 0xbce3ff),
         ...Search.findDecals(Tx.Shapes.CircleIrregular72).filter(obj => obj.tint === 0x73779f),
     ];
+
+    const waveObjs = [
+        ...Search.findDecals(Tx.WorldMap.Wave1),
+    ];
+
+    const v = vnew();
 
     return container()
         .step(() => {
             const decalObj = Rng.item(decalObjs);
             decalObj.pivoted(Rng.intc(-1, 1), Rng.intc(-1, 1));
+
+            v.at(
+                Math.round(Math.sin(scene.ticker.ticks / 15) * 3),
+                Math.round(Math.sin(1 + scene.ticker.ticks / 22) * 3),
+            );
+
+            for (const waveObj of waveObjs) {
+                waveObj.pivot.at(v);
+            }
         });
 }
 
