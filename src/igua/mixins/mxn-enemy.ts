@@ -84,10 +84,11 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
 
     function* dramaStagger(coro: mxnEnemy.StaggerableMoveCoro, staggerHealthPercentage = 0) {
         const staggerHealth = Math.max(1, status.health - Math.floor(staggerHealthPercentage * status.healthMax));
+        const initialDamagedEventsCount = damagedEventsCount;
         let staggered = false;
         yield* coro(() => {
             if (!staggered) {
-                staggered = status.health < staggerHealth;
+                staggered = status.health < staggerHealth && damagedEventsCount > initialDamagedEventsCount;
             }
             return staggered;
         });
@@ -135,6 +136,8 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
     let leftEyeInjuredStepsCount = -1;
     let rightEyeInjuredStepsCount = -1;
 
+    let damagedEventsCount = 0;
+
     const enemyObj = obj
         .mixin(mxnRpgStatus, { status, effects, hurtboxes: args.hurtboxes })
         .mixin(mxnRpgStatusPotions, { heldPotionIds: [] })
@@ -146,6 +149,7 @@ export function mxnEnemy(obj: Container, args: MxnEnemyArgs) {
                 return;
             }
             if (result.damaged) {
+                damagedEventsCount++;
                 self.play(Rng.choose(
                     Sfx.Impact.VsEnemyPhysical0,
                     Sfx.Impact.VsEnemyPhysical1,
