@@ -73,6 +73,7 @@ export function mxnRpgStatus(obj: Container, rawArgs: MxnRpgStatusArgs) {
                     fairyObj.objRpgStatusFirefly.isFleeing = true;
                 }
                 while (fairyObjs.length < args.status.conditions.fairy.count) {
+                    // TODO appear SFX
                     fairyObjs.push(objRpgStatusFirefly(obj, fairyObjs.length).show());
                 }
                 for (let i = 0; i < fairyObjs.length; i++) {

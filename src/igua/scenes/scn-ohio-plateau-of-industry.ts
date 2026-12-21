@@ -8,6 +8,7 @@ import { DramaInventory } from "../drama/drama-inventory";
 import { DramaPotions } from "../drama/drama-potions";
 import { DramaQuests } from "../drama/drama-quests";
 import { ask, show } from "../drama/show";
+import { mxnEsotericMeowable } from "../mixins/esoteric/mxn-esoteric-meowable";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { playerObj } from "../objects/obj-player";
 import { CtxTerrainPipe } from "../objects/obj-terrain";
@@ -19,6 +20,9 @@ export function scnOhioPlateauOfIndustry() {
     CtxTerrainPipe.value.texture = NoAtlasTx.Terrain.Pipe.Grate;
     const lvl = Lvl.OhioPlateauOfIndustry();
     enrichSoupMakerNpc(lvl);
+
+    lvl.FurnitureArtworkStatueBogus0
+        .mixin(mxnEsotericMeowable.mxnDefault);
 }
 
 function enrichSoupMakerNpc(lvl: LvlType.OhioPlateauOfIndustry) {
