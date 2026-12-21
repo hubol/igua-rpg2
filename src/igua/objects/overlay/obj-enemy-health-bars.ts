@@ -136,7 +136,7 @@ function objEnemyHealthBar(obj: DisplayObject, status: RpgStatus.Model, healthVi
         .merge({ effects: healthBarObj.effects });
 }
 
-const [txPoison1, txPoison4, txPoison9] = Tx.Ui.PoisonLevelIndicator.split({ count: 3, trimFrame: true });
+const [txPoison1, txPoison4, txPoison9, txPoison16] = Tx.Ui.PoisonLevelIndicator.split({ count: 4, trimFrame: true });
 
 const poisonLevelCurrencies = [
     {
@@ -150,6 +150,10 @@ const poisonLevelCurrencies = [
     {
         value: 9,
         tx: txPoison9,
+    },
+    {
+        value: 16,
+        tx: txPoison16,
     },
 ]
     .sort((a, b) => b.value - a.value);
@@ -183,6 +187,7 @@ function objEnemyPoisionBuildUpBar(status: RpgStatus.Model) {
                                 .show(levelIndicatorObj);
                             x += currency.tx.width + 1;
                             remainingLevel -= currency.value;
+                            break;
                         }
                     }
                 }
