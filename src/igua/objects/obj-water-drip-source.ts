@@ -5,6 +5,7 @@ import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-m
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
+import { scene } from "../globals";
 import { mxnPhysics } from "../mixins/mxn-physics";
 import { mxnRpgAttack } from "../mixins/mxn-rpg-attack";
 import { RpgAttack } from "../rpg/rpg-attack";
@@ -28,7 +29,10 @@ export function objWaterDripSource({ delayMin, delayMax }: ObjWaterDripSourceArg
                     ),
                     sleep(Rng.intc(self.objWaterDripSource.delayMin, self.objWaterDripSource.delayMax)),
                 ]);
-                objWaterDrip(self.poison ? atkPoisonDrip : self.atkDrip).at(self).show(self.parent);
+                objWaterDrip(self.poison ? atkPoisonDrip : self.atkDrip)
+                    .at(self)
+                    .zIndexed(self.zIndex)
+                    .show(self.parent);
             }
         });
 }
@@ -69,7 +73,7 @@ export function objWaterDrip(attack: RpgAttack.Model | null) {
             physicsOffset: [0, -4],
         })
         .handles("moved", (self, ev) => {
-            if (ev.hitGround) {
+            if (ev.hitGround || self.y > scene.level.height) {
                 obj.destroy();
                 // TODO drip sfx
             }
