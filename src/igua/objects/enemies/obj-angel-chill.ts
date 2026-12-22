@@ -290,6 +290,7 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
                     rate: 1.8,
                     pulsesCount,
                     attack: atks.poisonCloud,
+                    attacker: enemyObj.status,
                     isCancelled,
                 })
                     .at(position)
