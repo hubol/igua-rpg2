@@ -17,6 +17,7 @@ import { ValuesOf } from "../../../lib/types/values-of";
 import { ZIndex } from "../../core/scene/z-index";
 import { scene } from "../../globals";
 import { mxnFxEmo } from "../../mixins/effects/mxn-fx-emo";
+import { mxnDestroyOnStatusDeath } from "../../mixins/mxn-destroy-on-status-death";
 import { mxnDetectPlayer } from "../../mixins/mxn-detect-player";
 import { mxnEnemy } from "../../mixins/mxn-enemy";
 import { mxnEnemyDeathBurst } from "../../mixins/mxn-enemy-death-burst";
@@ -34,8 +35,11 @@ import { objProjectileEvilSpirit } from "../projectiles/obj-projectile-evil-spir
 import { objProjectilePoisonSprite } from "../projectiles/obj-projectile-poison-sprite";
 import { objProjectileSadCloud } from "../projectiles/obj-projectile-sad-cloud";
 import { StepOrder } from "../step-order";
+import { objIndexedSprite } from "../utils/obj-indexed-sprite";
 import { AngelThemeTemplate } from "./angel-theme-template";
 import { objAngelMouth } from "./obj-angel-mouth";
+
+const txsShieldPreview = Tx.Enemy.Chill.ShieldPreview.split({ width: 34 });
 
 const themes = (function () {
     const [torsoTx0, legsTx0, armsTx0] = Tx.Enemy.Chill.Body.split({ count: 3 });
@@ -304,6 +308,7 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
             yield sleep(500);
         },
         *shieldWithWeakpoint() {
+            movesState.isShielding = true;
             const leftAoeObj = new Graphics()
                 .beginFill(0xff0000)
                 .drawRect(0, 0, 32, 134)
@@ -363,11 +368,13 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
             }
 
             rootObj.destroy();
+            movesState.isShielding = false;
             movesState.shieldsCount++;
         },
     };
 
     const movesState = {
+        isShielding: false,
         shieldsCount: 0,
     };
 
@@ -383,6 +390,34 @@ export function objAngelChill(entity: OgmoEntities.EnemyChill) {
         .mixin(mxnDetectPlayer)
         .mixin(mxnEnemy, { hurtboxes, rank, soulAnchorObj })
         .mixin(mxnEnemyDeathBurst, { map: theme.tints.map })
+        .coro(function* (self) {
+            if (!features.has("shield")) {
+                return;
+            }
+
+            while (true) {
+                yield () => !movesState.isShielding;
+                const dx = movesState.shieldsCount % 2 === 0 ? 1 : -1;
+
+                const previewObj = objIndexedSprite(txsShieldPreview)
+                    .coro(function* (self) {
+                        while (true) {
+                            yield interp(self, "textureUnit").to(1).over(333);
+                            yield interp(self, "textureUnit").to(0).over(333);
+                        }
+                    })
+                    .mixin(mxnDestroyOnStatusDeath, self.status)
+                    .anchored(0.5, 0.5)
+                    .at(self)
+                    .add(dx < 0 ? -75 : 70, 2)
+                    .zIndexed(ZIndex.TerrainDecals)
+                    .show();
+
+                yield () => movesState.isShielding;
+                yield interp(previewObj, "alpha").steps(3).to(0).over(333);
+                previewObj.destroy();
+            }
+        })
         .coro(function* (self) {
             let previousFeature = Null<Feature>();
 
