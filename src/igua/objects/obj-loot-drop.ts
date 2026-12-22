@@ -3,6 +3,7 @@ import { sleep, sleepf } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { Empty } from "../../lib/types/empty";
+import { DramaQuests } from "../drama/drama-quests";
 import { GenerativeMusicUtils } from "../lib/generative-music-utils";
 import { RpgLoot } from "../rpg/rpg-loot";
 import { objCollectibleEquipment } from "./collectibles/obj-collectible-equipment";
@@ -89,6 +90,10 @@ export function objLootDrop(drop: RpgLoot.Drop) {
                     .show(self.parent);
 
                 yield sleep(333);
+            }
+
+            for (const questId of drop.questsToComplete) {
+                yield* DramaQuests.complete(questId, { speakerObj: self });
             }
 
             self.destroy();

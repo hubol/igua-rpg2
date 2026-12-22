@@ -6,6 +6,7 @@ import { Null } from "../../lib/types/null";
 import { DataEquipment } from "../data/data-equipment";
 import { DataKeyItem } from "../data/data-key-item";
 import { DataPotion } from "../data/data-potion";
+import { DataQuest } from "../data/data-quest";
 import { RpgExperience } from "./rpg-experience";
 import { RpgPlayerBuffs } from "./rpg-player-buffs";
 import { RpgPocket } from "./rpg-pocket";
@@ -25,6 +26,7 @@ export class RpgLoot {
         const pocketItems: RpgPocket.Item[] = [];
         const flops: Integer[] = [];
         const potions: DataPotion.Id[] = [];
+        const questsToComplete: DataQuest.Id[] = [];
 
         const tiers = [table.tier0, table.tier1];
         const rerollCounts: Integer[] = [];
@@ -72,6 +74,9 @@ export class RpgLoot {
                 else if (drop.kind === "potion") {
                     potions.push(drop.id);
                 }
+                else if (drop.kind === "quest_complete") {
+                    questsToComplete.push(drop.id);
+                }
             }
         }
 
@@ -107,6 +112,7 @@ export class RpgLoot {
             pocketItems,
             flops,
             potions,
+            questsToComplete,
             rerolledTimes,
             specialEvent,
         };
@@ -167,6 +173,7 @@ export namespace RpgLoot {
         pocketItems: RpgPocket.Item[];
         potions: DataPotion.Id[];
         flops: Integer[];
+        questsToComplete: DataQuest.Id[];
         rerolledTimes: Integer;
         specialEvent: null | SpecialEvent;
     }
@@ -195,7 +202,8 @@ export namespace RpgLoot {
                 | Drop.Nothing
                 | Drop.PocketItem
                 | Drop.Potion
-                | Drop.Valuables;
+                | Drop.Valuables
+                | Drop.QuestComplete;
 
             export namespace Drop {
                 export interface Valuables {
@@ -229,6 +237,11 @@ export namespace RpgLoot {
                     kind: "flop";
                     min: Integer;
                     max: Integer;
+                }
+
+                export interface QuestComplete {
+                    kind: "quest_complete";
+                    id: DataQuest.Id;
                 }
 
                 export interface Nothing {
