@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 1262 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 1263 }];
 
 interface TxData {
   id: string;
@@ -562,6 +562,7 @@ function txs<T>(tx: (data: TxData) => T) {
         Noggin3: tx({ id: "Enemy.Miffed.Noggin3", atlas: 0, x: 2993, y: 326, width: 66, height: 28 }),
         Noggin4: tx({ id: "Enemy.Miffed.Noggin4", atlas: 0, x: 3392, y: 3231, width: 66, height: 40 }),
         Noggin5: tx({ id: "Enemy.Miffed.Noggin5", atlas: 0, x: 3392, y: 3272, width: 64, height: 34 }),
+        ProjectileBone: tx({ id: "Enemy.Miffed.ProjectileBone", atlas: 0, x: 157, y: 3043, width: 14, height: 30 }),
         Pupil0: tx({ id: "Enemy.Miffed.Pupil0", atlas: 0, x: 261, y: 2524, width: 8, height: 8 }),
         Pupil1: tx({ id: "Enemy.Miffed.Pupil1", atlas: 0, x: 3785, y: 2376, width: 4, height: 12 }),
         Pupil2: tx({ id: "Enemy.Miffed.Pupil2", atlas: 0, x: 4086, y: 1437, width: 10, height: 14 }),
@@ -1041,7 +1042,7 @@ function txs<T>(tx: (data: TxData) => T) {
           V: tx({ id: "Shapes.Fonts.Rune3.V", atlas: 0, x: 3705, y: 2125, width: 18, height: 18 }),
           W: tx({ id: "Shapes.Fonts.Rune3.W", atlas: 0, x: 1145, y: 2323, width: 16, height: 28 }),
           X: tx({ id: "Shapes.Fonts.Rune3.X", atlas: 0, x: 2982, y: 2597, width: 22, height: 28 }),
-          Y: tx({ id: "Shapes.Fonts.Rune3.Y", atlas: 0, x: 157, y: 3043, width: 18, height: 30 }),
+          Y: tx({ id: "Shapes.Fonts.Rune3.Y", atlas: 0, x: 806, y: 3138, width: 18, height: 30 }),
           Z: tx({ id: "Shapes.Fonts.Rune3.Z", atlas: 0, x: 2396, y: 2730, width: 24, height: 24 }),
         },
         Weight3: {
@@ -1051,7 +1052,7 @@ function txs<T>(tx: (data: TxData) => T) {
           E: tx({ id: "Shapes.Fonts.Weight3.E", atlas: 0, x: 2423, y: 2982, width: 18, height: 20 }),
           F: tx({ id: "Shapes.Fonts.Weight3.F", atlas: 0, x: 4039, y: 956, width: 22, height: 28 }),
           G: tx({ id: "Shapes.Fonts.Weight3.G", atlas: 0, x: 3022, y: 1272, width: 20, height: 32 }),
-          H: tx({ id: "Shapes.Fonts.Weight3.H", atlas: 0, x: 4078, y: 1690, width: 18, height: 28 }),
+          H: tx({ id: "Shapes.Fonts.Weight3.H", atlas: 0, x: 2226, y: 2947, width: 18, height: 28 }),
           I: tx({ id: "Shapes.Fonts.Weight3.I", atlas: 0, x: 4058, y: 1950, width: 4, height: 20 }),
           J: tx({ id: "Shapes.Fonts.Weight3.J", atlas: 0, x: 385, y: 3375, width: 12, height: 22 }),
           K: tx({ id: "Shapes.Fonts.Weight3.K", atlas: 0, x: 3587, y: 2621, width: 14, height: 30 }),
@@ -1065,7 +1066,7 @@ function txs<T>(tx: (data: TxData) => T) {
           T: tx({ id: "Shapes.Fonts.Weight3.T", atlas: 0, x: 1770, y: 2900, width: 12, height: 28 }),
           U: tx({ id: "Shapes.Fonts.Weight3.U", atlas: 0, x: 3857, y: 2945, width: 20, height: 14 }),
           V: tx({ id: "Shapes.Fonts.Weight3.V", atlas: 0, x: 4079, y: 2717, width: 16, height: 16 }),
-          Y: tx({ id: "Shapes.Fonts.Weight3.Y", atlas: 0, x: 806, y: 3138, width: 18, height: 30 }),
+          Y: tx({ id: "Shapes.Fonts.Weight3.Y", atlas: 0, x: 4078, y: 1690, width: 18, height: 30 }),
         },
       },
       Line2px45deg: tx({ id: "Shapes.Line2px45deg", atlas: 0, x: 944, y: 3291, width: 32, height: 32 }),
@@ -1168,7 +1169,7 @@ function txs<T>(tx: (data: TxData) => T) {
         Lumpy3px: tx({ id: "Terrain.Earth.Lumpy3px", atlas: 0, x: 1980, y: 2299, width: 84, height: 10 }),
         Mass0: tx({ id: "Terrain.Earth.Mass0", atlas: 0, x: 2422, y: 2725, width: 137, height: 81 }),
         QuestionMarkStencil0: tx({ id: "Terrain.Earth.QuestionMarkStencil0", atlas: 0, x: 2804, y: 2413, width: 22, height: 14 }),
-        QuestionMark: tx({ id: "Terrain.Earth.QuestionMark", atlas: 0, x: 4078, y: 1719, width: 18, height: 24 }),
+        QuestionMark: tx({ id: "Terrain.Earth.QuestionMark", atlas: 0, x: 4078, y: 1721, width: 18, height: 24 }),
         Scribble0: tx({ id: "Terrain.Earth.Scribble0", atlas: 0, x: 1500, y: 1679, width: 94, height: 36 }),
         SmallPlatformer: tx({ id: "Terrain.Earth.SmallPlatformer", atlas: 0, x: 491, y: 3087, width: 22, height: 18 }),
         Smooth: tx({ id: "Terrain.Earth.Smooth", atlas: 0, x: 3035, y: 2013, width: 88, height: 10 }),
@@ -1384,10 +1385,10 @@ function txs<T>(tx: (data: TxData) => T) {
         GamepadControlLeft: tx({ id: "Ui.Controls.GamepadControlLeft", atlas: 0, x: 293, y: 2218, width: 14, height: 16 }),
         GamepadControlRight: tx({ id: "Ui.Controls.GamepadControlRight", atlas: 0, x: 2114, y: 2643, width: 14, height: 16 }),
         KeyboardKeyDown: tx({ id: "Ui.Controls.KeyboardKeyDown", atlas: 0, x: 194, y: 3406, width: 18, height: 16 }),
-        KeyboardKeyLeft: tx({ id: "Ui.Controls.KeyboardKeyLeft", atlas: 0, x: 1978, y: 2947, width: 18, height: 16 }),
-        KeyboardKeyRight: tx({ id: "Ui.Controls.KeyboardKeyRight", atlas: 0, x: 2011, y: 2976, width: 18, height: 16 }),
-        KeyboardKeyUp: tx({ id: "Ui.Controls.KeyboardKeyUp", atlas: 0, x: 4077, y: 3200, width: 18, height: 16 }),
-        KeyboardKey: tx({ id: "Ui.Controls.KeyboardKey", atlas: 0, x: 3705, y: 2144, width: 18, height: 16 }),
+        KeyboardKeyLeft: tx({ id: "Ui.Controls.KeyboardKeyLeft", atlas: 0, x: 2011, y: 2976, width: 18, height: 16 }),
+        KeyboardKeyRight: tx({ id: "Ui.Controls.KeyboardKeyRight", atlas: 0, x: 4077, y: 3200, width: 18, height: 16 }),
+        KeyboardKeyUp: tx({ id: "Ui.Controls.KeyboardKeyUp", atlas: 0, x: 3705, y: 2144, width: 18, height: 16 }),
+        KeyboardKey: tx({ id: "Ui.Controls.KeyboardKey", atlas: 0, x: 314, y: 3093, width: 18, height: 16 }),
         KeyboardSpace: tx({ id: "Ui.Controls.KeyboardSpace", atlas: 0, x: 1456, y: 3040, width: 40, height: 16 }),
         Slash: tx({ id: "Ui.Controls.Slash", atlas: 0, x: 3169, y: 2805, width: 6, height: 20 }),
       },
@@ -1402,7 +1403,7 @@ function txs<T>(tx: (data: TxData) => T) {
         SliderBoxCursor: tx({ id: "Ui.Dialog.SliderBoxCursor", atlas: 0, x: 1637, y: 2947, width: 42, height: 44 }),
         SliderBoxObscured: tx({ id: "Ui.Dialog.SliderBoxObscured", atlas: 0, x: 618, y: 1893, width: 308, height: 74 }),
         SpeakBox: tx({ id: "Ui.Dialog.SpeakBox", atlas: 0, x: 779, y: 1366, width: 840, height: 96 }),
-        WhichFlopArrow: tx({ id: "Ui.Dialog.WhichFlopArrow", atlas: 0, x: 314, y: 3093, width: 18, height: 16 }),
+        WhichFlopArrow: tx({ id: "Ui.Dialog.WhichFlopArrow", atlas: 0, x: 194, y: 3423, width: 18, height: 16 }),
         WhichFlopSpeechBubble: tx({ id: "Ui.Dialog.WhichFlopSpeechBubble", atlas: 0, x: 0, y: 2814, width: 198, height: 108 }),
         WhichFlopText: tx({ id: "Ui.Dialog.WhichFlopText", atlas: 0, x: 0, y: 1796, width: 1300, height: 96 }),
       },
@@ -1523,13 +1524,13 @@ function txs<T>(tx: (data: TxData) => T) {
       },
       TrafficCone: tx({ id: "WorldMap.TrafficCone", atlas: 0, x: 2114, y: 2675, width: 14, height: 14 }),
       Tree0: tx({ id: "WorldMap.Tree0", atlas: 0, x: 606, y: 2049, width: 11, height: 20 }),
-      Tree1: tx({ id: "WorldMap.Tree1", atlas: 0, x: 2226, y: 2947, width: 18, height: 28 }),
+      Tree1: tx({ id: "WorldMap.Tree1", atlas: 0, x: 1978, y: 2947, width: 18, height: 28 }),
       TreeDead0: tx({ id: "WorldMap.TreeDead0", atlas: 0, x: 1372, y: 3105, width: 36, height: 38 }),
       TreeDead1: tx({ id: "WorldMap.TreeDead1", atlas: 0, x: 798, y: 2903, width: 12, height: 30 }),
       Wave0: tx({ id: "WorldMap.Wave0", atlas: 0, x: 2296, y: 2826, width: 36, height: 12 }),
       Wave1: tx({ id: "WorldMap.Wave1", atlas: 0, x: 3565, y: 2901, width: 62, height: 26 }),
       Wave2: tx({ id: "WorldMap.Wave2", atlas: 0, x: 3878, y: 3179, width: 68, height: 36 }),
-      Window0: tx({ id: "WorldMap.Window0", atlas: 0, x: 194, y: 3423, width: 16, height: 16 }),
+      Window0: tx({ id: "WorldMap.Window0", atlas: 0, x: 2011, y: 2993, width: 16, height: 16 }),
     },
   };
 }

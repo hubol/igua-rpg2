@@ -7,14 +7,14 @@ import { objDieOnEmpty } from "../utils/obj-die-on-empty";
 import { FxPattern } from "./lib/fx-pattern";
 import { objFxAsterisk16Px } from "./obj-fx-asterisk-16px";
 
-export function objFxFormativeBurst(tint: RgbInt | (() => RgbInt) = 0xffffff) {
+export function objFxFormativeBurst(tint: RgbInt | (() => RgbInt) = 0xffffff, rate = 1) {
     return objDieOnEmpty()
         .coro(function* (self) {
             for (const { normal, position } of FxPattern.getRadialBurst({ count: 16, radius: [60, 70] })) {
                 objFxAsterisk16Px()
                     .at(position)
                     .coro(function* (self) {
-                        yield interpvr(self).to(vnew(normal).scale(0.2, 0.2)).over(Rng.float(500, 750));
+                        yield interpvr(self).to(vnew(normal).scale(0.2, 0.2)).over(Rng.float(500, 750) / rate);
                     })
                     .tinted(typeof tint === "number" ? tint : tint())
                     .show(self);

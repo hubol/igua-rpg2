@@ -5,7 +5,7 @@ import { blendColor } from "../../../lib/color/blend-color";
 import { Coro } from "../../../lib/game-engine/routines/coro";
 import { factor, interp, interpc, interpv, interpvr } from "../../../lib/game-engine/routines/interp";
 import { sleep, sleepf } from "../../../lib/game-engine/routines/sleep";
-import { vrad } from "../../../lib/math/angle";
+import { vdeg, vrad } from "../../../lib/math/angle";
 import { approachLinear, nlerp } from "../../../lib/math/number";
 import { Integer, PolarInt } from "../../../lib/math/number-alias-types";
 import { IRectangle } from "../../../lib/math/rectangle";
@@ -23,12 +23,14 @@ import { mxnEnemy } from "../../mixins/mxn-enemy";
 import { mxnEnemyDeathBurst } from "../../mixins/mxn-enemy-death-burst";
 import { mxnFacingPivot } from "../../mixins/mxn-facing-pivot";
 import { mxnIndexedCollisionShape } from "../../mixins/mxn-indexed-collision-shape";
+import { mxnMotion } from "../../mixins/mxn-motion";
 import { mxnPhysics, PhysicsFaction } from "../../mixins/mxn-physics";
-import { mxnRpgAttack } from "../../mixins/mxn-rpg-attack";
+import { mxnRpgAttack, MxnRpgAttackArgs } from "../../mixins/mxn-rpg-attack";
 import { MxnRpgStatus } from "../../mixins/mxn-rpg-status";
 import { mxnSparkling } from "../../mixins/mxn-sparkling";
 import { RpgAttack } from "../../rpg/rpg-attack";
 import { RpgEnemyRank } from "../../rpg/rpg-enemy-rank";
+import { objFxBurst32 } from "../effects/obj-fx-burst-32";
 import { objFxExpressSurprise } from "../effects/obj-fx-express-surprise";
 import { objFxFormativeBurst } from "../effects/obj-fx-formative-burst";
 import { objFxHeart } from "../effects/obj-fx-heart";
@@ -73,6 +75,7 @@ const themes = (function () {
             leg: Tx.Enemy.Miffed.Leg,
             noggin: Tx.Enemy.Miffed.Noggin0,
             torso: Tx.Enemy.Miffed.Torso0,
+            burstProjectile: Tx.Enemy.Miffed.ProjectileBone,
         },
         tints: {
             map: [0xFF77B0, 0x715EFF, 0xfffb0e] as MapRgbFilter.Map,
@@ -435,7 +438,8 @@ type Feature =
     | "fist_slam"
     | "dive"
     | "shoot_arrow"
-    | "throw_bomb";
+    | "throw_bomb"
+    | "rapid_burst";
 
 const variants = {
     level0: {
@@ -469,7 +473,7 @@ const variants = {
         theme: themes.raptor,
     },
     level6: {
-        features: new Set<Feature>(["flee", "throw_bomb", "homing_magic_flame"]),
+        features: new Set<Feature>(["flee", "throw_bomb", "homing_magic_flame", "rapid_burst"]),
         rank: ranks.level6,
         theme: themes.skeleton,
     },
@@ -814,12 +818,73 @@ export function objAngelMiffed(variantId: VariantId) {
 
             yield sleep(3000);
         },
+        *burstRapidly() {
+            const warningTints = [theme.tints.map[1]!, blendColor(theme.tints.map[1]!, 0xffffff, 0.5)];
+            objFxFormativeBurst(() => Rng.item(warningTints), 1.3)
+                .at(obj.getWorldCenter())
+                .show();
+            for (let i = 0; i < 10; i++) {
+                obj.play(Sfx.Enemy.Miffed.RapidWarn.rate(1 + i / 10 + Rng.float(0.05)));
+                obj.mxnEnemy.expressGeneralInjury();
+                obj.x += i % 2 === 0 ? 2 : -2;
+                yield sleep(66);
+            }
+
+            obj.speed.y = -1;
+
+            const count = 8;
+            const context = mxnRpgAttack.createDamageTargetsContext();
+
+            obj.play(Sfx.Enemy.Miffed.RapidBurst.rate(0.99, 1.01));
+
+            for (let i = 0; i < count; i++) {
+                const v = vdeg(i * 360 / count);
+                theme.createSprite("burstProjectile")
+                    .anchored(0.5, 0.5)
+                    .angled(i * 45)
+                    .mixin(mxnRpgAttack, {
+                        attacker: obj.status,
+                        attack: atks.rapidBurst,
+                        damageTargetsContext: context,
+                        damageTargetsOnce: true,
+                    })
+                    .mixin(mxnMotion)
+                    .coro(function* (self) {
+                        self.speed.add(v, 8);
+                        const dir = Math.sign(v.x) || Math.sign(v.y);
+
+                        while (true) {
+                            yield sleepf(6);
+                            self.angle += dir * 45;
+                        }
+                    })
+                    .coro(function* (self) {
+                        yield sleepf(40 + i % 4);
+                        self.play(Sfx.Enemy.Miffed.RapidBurstEnd.rate(0.5, 0.7));
+                        objFxBurst32()
+                            .at(self)
+                            .tinted(Rng.item(warningTints))
+                            .show();
+                        self.destroy();
+                    })
+                    .step(self => self.speed.scale(0.92))
+                    .at(obj.getWorldCenter())
+                    .add(v, 16)
+                    .show();
+            }
+
+            yield () => obj.speed.y >= 0 && obj.isOnGround;
+        },
     };
 
     const conscience = {
         isTargetInShootArrowRange() {
             return Math.abs(obj.mxnDetectPlayer.relativePosition.x) > 70
                 && !(obj.mxnDetectPlayer.relativePosition.y < -100 && obj.mxnDetectPlayer.speed.y < 0);
+        },
+        isTargetInRapidBurstRange() {
+            return Math.abs(obj.x - obj.mxnDetectPlayer.position.x) < 100
+                || Math.abs(obj.x - (obj.mxnDetectPlayer.position.x + obj.mxnDetectPlayer.speed.x * 5)) < 100;
         },
     };
 
@@ -886,6 +951,10 @@ export function objAngelMiffed(variantId: VariantId) {
                 ) {
                     const maximumShotsCount = Math.round(nlerp(3, 1, obj.status.health / obj.status.healthMax));
                     yield* moves.shootArrow(maximumShotsCount);
+                }
+
+                if (features.has("rapid_burst") && conscience.isTargetInRapidBurstRange()) {
+                    yield* moves.burstRapidly();
                 }
 
                 if (features.has("flee")) {
@@ -1058,6 +1127,9 @@ const atks = {
                 value: 5,
             },
         },
+    }),
+    rapidBurst: RpgAttack.create({
+        physical: 30,
     }),
     slamStarburst: RpgAttack.create({
         physical: 40,
