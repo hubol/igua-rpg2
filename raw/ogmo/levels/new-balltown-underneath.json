@@ -395,7 +395,7 @@
         },
         {
           "x": 353,
-          "y": 364,
+          "y": 367,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -408,7 +408,7 @@
         },
         {
           "x": 115,
-          "y": 358,
+          "y": 361,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -421,7 +421,7 @@
         },
         {
           "x": 49,
-          "y": 365,
+          "y": 368,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
@@ -8467,6 +8467,42 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": -56,
+          "y": 328,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#698826",
+          "texture": "terrain/distant/hill mountain xl.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 240,
+          "y": 336,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#698826",
+          "texture": "terrain/distant/hills 500.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 376,
+          "y": 438,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#698826",
+          "texture": "terrain/distant/hill mountain xl.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
