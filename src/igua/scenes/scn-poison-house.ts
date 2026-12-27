@@ -9,6 +9,7 @@ import { DramaInventory } from "../drama/drama-inventory";
 import { DramaQuests } from "../drama/drama-quests";
 import { DramaWallet } from "../drama/drama-wallet";
 import { show } from "../drama/show";
+import { mxnFxDisplacement } from "../mixins/effects/mxn-fx-displacement";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { CtxTerrainPipe } from "../objects/obj-terrain";
@@ -31,6 +32,8 @@ export function scnPoisonHouse() {
 
     Search.findDecals(Tx.Shapes.CircleIrregular72, Tx.Shapes.CircleIrregular26)
         .forEach(obj => obj.mixin(mxnSinePivot));
+
+    lvl.LightStage8.mixin(mxnFxDisplacement, { rate: 0.02, scale: 16, mode: "smooth" });
 }
 
 function mxnIguanaNpcPoisonUser(obj: DisplayObject, prng: PseudoRng) {

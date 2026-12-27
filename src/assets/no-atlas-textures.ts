@@ -19,6 +19,7 @@ async function createNoAtlasTx(tx: typeof Tx) {
         Effects: {
             Noise256: await wrap(tx.Effects.Noise256),
             CrackedEarth: await wrap(tx.Effects.CrackedEarth),
+            Displacement: await wrap(tx.Effects.Displacement),
         },
         Enemy: {
             Brick: {
