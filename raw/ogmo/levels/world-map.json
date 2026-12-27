@@ -204,7 +204,7 @@
           "y": 1235,
           "originX": 16,
           "originY": 16,
-          "rotation": 540,
+          "rotation": 720,
           "uid": 178750890084003,
           "tint": "#ffffff",
           "values": {"sceneName": "scnStrangeMarket", "checkpointName": "fromWorldMap", "name": "StrangeMarketGate", "depth": 0, "visible": true}
@@ -680,11 +680,11 @@
           "name": "Checkpoint",
           "id": 5,
           "_eid": "19953026",
-          "x": 2840,
-          "y": 1264,
+          "x": 2749,
+          "y": 1263,
           "originX": 22,
           "originY": 39,
-          "flippedX": false,
+          "flippedX": true,
           "values": {"name": "fromStrangeMarket", "depth": 0, "overrideFlipX": "none"}
         },
         {
