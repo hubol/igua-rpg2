@@ -321,7 +321,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 179841102435200,
-          "values": {"sceneName": "scnIntelligenceTower", "checkpointName": "midbossShortcut", "name": "", "depth": 0, "variantId": "ohio"}
+          "values": {"sceneName": "scnIntelligenceTower", "checkpointName": "midbossShortcut", "name": "", "depth": 0, "variantId": "ohio", "message": "Leads to a dangerous location near the top of the tower."}
         }
       ]
     },

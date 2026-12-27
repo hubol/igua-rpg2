@@ -428,7 +428,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203717952800,
-          "values": {"sceneName": "scnIndianaHallSnowman", "checkpointName": "", "name": "MagicDoor0", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnIndianaHallSnowman", "checkpointName": "", "name": "MagicDoor0", "depth": 0, "variantId": "crystal", "message": "Leads to warmth."}
         },
         {
           "name": "MagicDoor",
@@ -439,7 +439,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203718158901,
-          "values": {"sceneName": "scnIndianaHallFlopMemory", "checkpointName": "", "name": "MagicDoor1", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnIndianaHallFlopMemory", "checkpointName": "", "name": "MagicDoor1", "depth": 0, "variantId": "crystal", "message": "Leads to a quizzical place."}
         },
         {
           "name": "MagicDoor",
@@ -450,7 +450,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203718418602,
-          "values": {"sceneName": "scnIndianaHallPainting", "checkpointName": "", "name": "MagicDoor2", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnIndianaHallPainting", "checkpointName": "", "name": "MagicDoor2", "depth": 0, "variantId": "crystal", "message": "Leads to a studio."}
         },
         {
           "name": "MagicDoor",
@@ -461,7 +461,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203722716303,
-          "values": {"sceneName": "scnIndianaHallTamago", "checkpointName": "", "name": "MagicDoor3", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnIndianaHallTamago", "checkpointName": "", "name": "MagicDoor3", "depth": 0, "variantId": "crystal", "message": "Leads to a daycare."}
         }
       ]
     },

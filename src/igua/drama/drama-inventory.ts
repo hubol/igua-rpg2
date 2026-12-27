@@ -174,13 +174,18 @@ function* emptyPocket() {
 
 interface AskWhichAndRemoveOneOptions {
     message?: string;
+    noneMessage?: string;
 }
 
 function* askWhichAndRemoveOne<TItem extends RpgInventory.Item>(
     items: TItem[],
     options: AskWhichAndRemoveOneOptions = {},
 ) {
-    const item = yield* askWhich<TItem>(options?.message ?? "Which to offer?", items);
+    const item = yield* askWhich<TItem>(
+        options?.message ?? "Which to offer?",
+        items,
+        options?.noneMessage ?? undefined,
+    );
 
     if (item === null) {
         return null;
@@ -191,10 +196,10 @@ function* askWhichAndRemoveOne<TItem extends RpgInventory.Item>(
     return item;
 }
 
-function* askWhich<TItem extends RpgInventory.Item>(message: string, items: TItem[]) {
+function* askWhich<TItem extends RpgInventory.Item>(message: string, items: TItem[], noneMessage = "Nothing, sorry") {
     return yield* DramaItem.choose({
         message,
-        noneMessage: "Nothing, sorry",
+        noneMessage,
         options: items
             .map(item => ({ item, count: Rpg.inventory.count(item) }))
             .filter(({ count }) => count >= 1)

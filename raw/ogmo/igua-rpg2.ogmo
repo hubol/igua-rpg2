@@ -1671,7 +1671,8 @@
           "display": 1,
           "choices": ["crystal", "ohio"],
           "defaults": 0
-        }
+        },
+        {"name": "message", "definition": "String", "display": 1, "defaults": "", "maxLength": 0, "trimWhitespace": true}
       ],
       "isRegion": false,
       "tintable": {"enabled": false, "defaultTint": "#ffffff", "rgbLevelValueName": null, "useDefaultTint": true},

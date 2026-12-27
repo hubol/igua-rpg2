@@ -140,7 +140,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 178658985858500,
-          "values": {"sceneName": "scnOhioHallFish", "checkpointName": "", "name": "MagicDoor0", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnOhioHallFish", "checkpointName": "", "name": "MagicDoor0", "depth": 0, "variantId": "crystal", "message": "Leads to a fishing hole."}
         },
         {
           "name": "MagicDoor",
@@ -151,7 +151,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 178658985893001,
-          "values": {"sceneName": "scnOhioHallParty", "checkpointName": "", "name": "MagicDoor1", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnOhioHallParty", "checkpointName": "", "name": "MagicDoor1", "depth": 0, "variantId": "crystal", "message": "Leads to a party gone wrong."}
         },
         {
           "name": "MagicDoor",
@@ -162,7 +162,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 178658986057802,
-          "values": {"sceneName": "scnOhioHallPoke", "checkpointName": "", "name": "MagicDoor2", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnOhioHallPoke", "checkpointName": "", "name": "MagicDoor2", "depth": 0, "variantId": "crystal", "message": "Leads to a tournament."}
         },
         {
           "name": "MagicDoor",
@@ -173,7 +173,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 178658986180003,
-          "values": {"sceneName": "scnOhioHallPoison", "checkpointName": "", "name": "MagicDoor3", "depth": 0, "variantId": "crystal"}
+          "values": {"sceneName": "scnOhioHallPoison", "checkpointName": "", "name": "MagicDoor3", "depth": 0, "variantId": "crystal", "message": "Leads to a toxic ritual."}
         },
         {
           "name": "Door",

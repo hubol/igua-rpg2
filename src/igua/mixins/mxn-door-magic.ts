@@ -31,7 +31,7 @@ const variants = {
 
 type VariantId = keyof typeof variants;
 
-export function mxnDoorMagic(obj: ObjDoor, uid: Integer, variantId: VariantId) {
+export function mxnDoorMagic(obj: ObjDoor, { uid, message, variantId }: mxnDoorMagic.Args) {
     const { keyItemId, name, style, tints: [tintPrimary, tintSecondary] } = variants[variantId] ?? variants.crystal;
 
     return obj
@@ -42,14 +42,22 @@ export function mxnDoorMagic(obj: ObjDoor, uid: Integer, variantId: VariantId) {
             obj.speaker.tintSecondary = tintSecondary;
             obj.objDoor.style = style;
             obj.objDoor.lockedCutscene = function* () {
-                yield* show("Sealed by magic.");
+                yield* show(message + "\nSealed by magic.");
                 const offer = yield* DramaInventory.askWhichAndRemoveOne(
                     [{ kind: "key_item", id: keyItemId }],
-                    { message: "Use a key?" },
+                    { message: "Open the seal?", noneMessage: "Don't open." },
                 );
                 if (offer) {
                     Rpg.programmaticFlags.unlockedMagicDoorUids.add(uid);
                 }
             };
         });
+}
+
+namespace mxnDoorMagic {
+    export interface Args {
+        uid: Integer;
+        variantId: VariantId;
+        message: string;
+    }
 }
