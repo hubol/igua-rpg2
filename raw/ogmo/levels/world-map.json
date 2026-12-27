@@ -577,11 +577,11 @@
           "name": "GateMap",
           "id": 34,
           "_eid": "53836309",
-          "x": 3632,
+          "x": 3592,
           "y": 864,
           "originX": 16,
           "originY": 16,
-          "rotation": -90,
+          "rotation": -45,
           "uid": 179838815436600,
           "tint": "#ffffff",
           "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "fromWorldMap", "name": "", "depth": 0, "visible": true}
@@ -1186,8 +1186,8 @@
           "name": "Checkpoint",
           "id": 52,
           "_eid": "19953026",
-          "x": 3632,
-          "y": 920,
+          "x": 3560,
+          "y": 912,
           "originX": 22,
           "originY": 39,
           "flippedX": false,
@@ -2559,6 +2559,18 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 3630,
+          "y": 818,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world map/landmarks/lounge ohio.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
@@ -14035,6 +14047,30 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 3630,
+          "y": 858,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e23c27",
+          "texture": "shapes/confetti corner.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 3604,
+          "y": 864,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e23c27",
+          "texture": "shapes/confetti 45deg.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
