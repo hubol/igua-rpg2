@@ -21,6 +21,12 @@ const variants = {
         style: "Magic",
         tints: [0x202470, 0x4146A8],
     },
+    ohio: {
+        name: "Ohio Door",
+        keyItemId: "OhioKey",
+        style: "Ohio",
+        tints: [0xE23C27, 0xFF6753],
+    },
 } satisfies Record<string, Variant>;
 
 type VariantId = keyof typeof variants;
@@ -37,7 +43,10 @@ export function mxnDoorMagic(obj: ObjDoor, uid: Integer, variantId: VariantId) {
             obj.objDoor.style = style;
             obj.objDoor.lockedCutscene = function* () {
                 yield* show("Sealed by magic.");
-                const offer = yield* DramaInventory.askWhichAndRemoveOne([{ kind: "key_item", id: keyItemId }]);
+                const offer = yield* DramaInventory.askWhichAndRemoveOne(
+                    [{ kind: "key_item", id: keyItemId }],
+                    { message: "Use a key?" },
+                );
                 if (offer) {
                     Rpg.programmaticFlags.unlockedMagicDoorUids.add(uid);
                 }

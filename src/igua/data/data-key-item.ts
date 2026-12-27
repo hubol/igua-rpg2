@@ -217,6 +217,11 @@ export namespace DataKeyItem {
                 description: "A cartridge labeled HOTDOG.BAS",
                 texture: Tx.Collectibles.Key.SoftwareHotDog,
             },
+            OhioKey: {
+                name: "Ohio Key",
+                description: "Reddish, soft key.",
+                texture: Tx.Collectibles.Key.OhioKey,
+            },
             __Fallback__: { name: "???", description: "If you are reading this, this is a bug.", texture: null },
         } satisfies Record<string, Model>,
     );

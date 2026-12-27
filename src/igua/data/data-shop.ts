@@ -801,6 +801,11 @@ export namespace DataShop {
                         initialQuantity: 1,
                         price: { currency: "social", initial: 999, deltaSold: 0 },
                     },
+                    {
+                        product: { kind: "key_item", id: "OhioKey" },
+                        initialQuantity: 1,
+                        price: { currency: "social", initial: 1, deltaSold: 0 },
+                    },
                 ],
             },
             __Fallback__: { stocks: [] },

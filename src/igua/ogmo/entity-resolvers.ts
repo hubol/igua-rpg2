@@ -147,7 +147,8 @@ export const OgmoEntityResolvers = {
     PlayerDev: objDevPlayer,
     WeightedPedestal: objWeightedPedestal,
     IntelligenceSign: (entity: OgmoEntities.IntelligenceSign) => objIntelligenceSign(entity.values),
-    MagicDoor: (entity: OgmoEntities.MagicDoor) => objDoor(entity.values).mixin(mxnDoorMagic, entity.uid).at(0, 2),
+    MagicDoor: (entity: OgmoEntities.MagicDoor) =>
+        objDoor(entity.values).mixin(mxnDoorMagic, entity.uid, entity.values.variantId).at(0, 2),
     Darkness: objDarkness,
     OverheatRegion: objEnvironmentOverheatRegion,
     SafeMarker: objSafeMarker,
