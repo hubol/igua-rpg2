@@ -428,7 +428,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203717952800,
-          "values": {"sceneName": "scnIndianaHallSnowman", "checkpointName": "", "name": "MagicDoor0", "depth": 0}
+          "values": {"sceneName": "scnIndianaHallSnowman", "checkpointName": "", "name": "MagicDoor0", "depth": 0, "variantId": "crystal"}
         },
         {
           "name": "MagicDoor",
@@ -439,7 +439,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203718158901,
-          "values": {"sceneName": "scnIndianaHallFlopMemory", "checkpointName": "", "name": "MagicDoor1", "depth": 0}
+          "values": {"sceneName": "scnIndianaHallFlopMemory", "checkpointName": "", "name": "MagicDoor1", "depth": 0, "variantId": "crystal"}
         },
         {
           "name": "MagicDoor",
@@ -450,7 +450,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203718418602,
-          "values": {"sceneName": "scnIndianaHallPainting", "checkpointName": "", "name": "MagicDoor2", "depth": 0}
+          "values": {"sceneName": "scnIndianaHallPainting", "checkpointName": "", "name": "MagicDoor2", "depth": 0, "variantId": "crystal"}
         },
         {
           "name": "MagicDoor",
@@ -461,7 +461,7 @@
           "originX": 0,
           "originY": -2,
           "uid": 177203722716303,
-          "values": {"sceneName": "scnIndianaHallTamago", "checkpointName": "", "name": "MagicDoor3", "depth": 0}
+          "values": {"sceneName": "scnIndianaHallTamago", "checkpointName": "", "name": "MagicDoor3", "depth": 0, "variantId": "crystal"}
         }
       ]
     },
@@ -485,7 +485,8 @@
           "texture": "fiber/chain 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 74,
@@ -1602,7 +1603,8 @@
           "texture": "fiber/chain 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 350,
@@ -1614,7 +1616,8 @@
           "texture": "esoteric/hook.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 348,
@@ -1626,7 +1629,8 @@
           "texture": "esoteric/gift box.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "GiftBox"}
+          "values": {"name": "GiftBox"},
+          "groupName": null
         }
       ],
       "folder": "../textures"
