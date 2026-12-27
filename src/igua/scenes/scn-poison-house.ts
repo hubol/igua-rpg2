@@ -2,6 +2,7 @@ import { DisplayObject } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { NoAtlasTx } from "../../assets/no-atlas-textures";
+import { Tx } from "../../assets/textures";
 import { PseudoRng } from "../../lib/math/rng";
 import { Jukebox } from "../core/igua-audio";
 import { DramaInventory } from "../drama/drama-inventory";
@@ -9,9 +10,11 @@ import { DramaQuests } from "../drama/drama-quests";
 import { DramaWallet } from "../drama/drama-wallet";
 import { show } from "../drama/show";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
+import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { CtxTerrainPipe } from "../objects/obj-terrain";
 import { Rpg } from "../rpg/rpg";
 import { RpgEconomy } from "../rpg/rpg-economy";
+import { Search } from "../utils/search";
 
 export function scnPoisonHouse() {
     // TODO song needs work
@@ -25,6 +28,9 @@ export function scnPoisonHouse() {
 
     [lvl.PoisonUserNpc0, lvl.PoisonUserNpc1, lvl.PoisonUserNpc2]
         .forEach(obj => obj.mixin(mxnIguanaNpcPoisonUser, prng));
+
+    Search.findDecals(Tx.Shapes.CircleIrregular72, Tx.Shapes.CircleIrregular26)
+        .forEach(obj => obj.mixin(mxnSinePivot));
 }
 
 function mxnIguanaNpcPoisonUser(obj: DisplayObject, prng: PseudoRng) {
