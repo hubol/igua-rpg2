@@ -92,6 +92,9 @@ export function objIguanaLocomotive(looks: IguanaLooks.Serializable) {
     const auto = {
         duckingSpeed: 0.075,
         facingMode: <ObjIguanaLocomotiveAutoFacingMode> "check_speed_x",
+        get facing() {
+            return autoFacingTarget;
+        },
         set facing(value: Polar) {
             autoFacingTarget = value;
         },

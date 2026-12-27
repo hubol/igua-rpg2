@@ -47,7 +47,7 @@ export function objIguanaNpcPatrolMarker(entity: OgmoEntities.IguanaNpcPatrolMar
 
                         const position = positions[positionIndex];
                         iguanaNpcObj.auto.facing = Math.sign(position.x - iguanaNpcObj.x);
-                        yield sleep(Rng.int(100, 500));
+                        yield () => iguanaNpcObj.facing === iguanaNpcObj.auto.facing;
                         yield* iguanaNpcObj.walkTo(position.x);
                         waitAndWalkObj.destroy();
                     })
