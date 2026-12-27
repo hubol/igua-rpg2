@@ -316,12 +316,12 @@
           "name": "MagicDoor",
           "id": 1,
           "_eid": "03703297",
-          "x": 312,
+          "x": 304,
           "y": 120,
           "originX": 0,
           "originY": -2,
           "uid": 179841102435200,
-          "values": {"sceneName": "scnIntelligenceTower", "checkpointName": "midboss0", "name": "", "depth": 0, "variantId": "ohio"}
+          "values": {"sceneName": "scnIntelligenceTower", "checkpointName": "midbossShortcut", "name": "", "depth": 0, "variantId": "ohio"}
         }
       ]
     },
