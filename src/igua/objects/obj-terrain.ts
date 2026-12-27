@@ -1,5 +1,6 @@
 import { DisplayObject, Graphics, SimpleMesh, WRAP_MODES } from "pixi.js";
 import { NoAtlasTx } from "../../assets/no-atlas-textures";
+import { Tx } from "../../assets/textures";
 import { SceneLocal } from "../../lib/game-engine/scene-local";
 import { Bitfield } from "../../lib/math/number-alias-types";
 import { container } from "../../lib/pixi/container";
@@ -269,7 +270,13 @@ class SolidSlopeGraphics extends TerrainGraphics {
     }
 }
 
-export const CtxTerrainPipe = new SceneLocal(() => ({ texture: NoAtlasTx.Terrain.Pipe.Gray }), "CtxTerrainPipe");
+export const CtxTerrainPipe = new SceneLocal(
+    () => ({
+        texture: NoAtlasTx.Terrain.Pipe.Gray,
+        tint: 0xffffff,
+    }),
+    "CtxTerrainPipe",
+);
 
 class PipeMesh extends TerrainMesh {
     private static readonly _Weights: TerrainSegment[] = [
@@ -284,6 +291,7 @@ class PipeMesh extends TerrainMesh {
         super(weights, Material.Metal);
 
         this.texture = CtxTerrainPipe.value.texture;
+        this.tint = CtxTerrainPipe.value.tint;
     }
 
     onTransformChanged() {

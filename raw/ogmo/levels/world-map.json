@@ -572,6 +572,19 @@
           "uid": 179435090440531,
           "tint": "#ffffff",
           "values": {"sceneName": "scnMountFlop", "checkpointName": "fromWorldMapLeft", "name": "", "depth": 0, "visible": false}
+        },
+        {
+          "name": "GateMap",
+          "id": 34,
+          "_eid": "53836309",
+          "x": 3632,
+          "y": 864,
+          "originX": 16,
+          "originY": 16,
+          "rotation": -90,
+          "uid": 179838815436600,
+          "tint": "#ffffff",
+          "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "fromWorldMap", "name": "", "depth": 0, "visible": true}
         }
       ]
     },
@@ -1168,6 +1181,17 @@
           "originY": 39,
           "flippedX": true,
           "values": {"name": "fromIntelligenceTowerUpperLeft", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 52,
+          "_eid": "19953026",
+          "x": 3632,
+          "y": 920,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": false,
+          "values": {"name": "fromOhioLounge", "depth": 0, "overrideFlipX": "retainFromPreviousScene"}
         }
       ]
     },
@@ -11671,6 +11695,58 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 4800,
+          "y": 456,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ff6753",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 4816,
+          "y": 472,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e23c27",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 4832,
+          "y": 488,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#81bde9",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 4848,
+          "y": 504,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4d94c8",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -11695,7 +11771,8 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "ForestSearchLight"}
+          "values": {"name": "ForestSearchLight"},
+          "groupName": null
         },
         {
           "x": 2780,
@@ -13111,7 +13188,8 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "WaterSearchLight"}
+          "values": {"name": "WaterSearchLight"},
+          "groupName": null
         },
         {
           "x": 2897,
@@ -13123,7 +13201,8 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "LightSearchLight"}
+          "values": {"name": "LightSearchLight"},
+          "groupName": null
         },
         {
           "x": 2833,
@@ -13135,7 +13214,8 @@
           "texture": "light/search light.png",
           "originX": 0.5,
           "originY": 1,
-          "values": {"name": "FlameSearchLight"}
+          "values": {"name": "FlameSearchLight"},
+          "groupName": null
         },
         {
           "x": 3408,
@@ -13147,7 +13227,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3467,
@@ -13159,7 +13240,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3524,
@@ -13171,7 +13253,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3581,
@@ -13183,7 +13266,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3464,
@@ -13195,7 +13279,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3523,
@@ -13207,7 +13292,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3580,
@@ -13219,7 +13305,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3637,
@@ -13231,7 +13318,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3392,
@@ -13243,7 +13331,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3451,
@@ -13255,7 +13344,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3508,
@@ -13267,7 +13357,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3565,
@@ -13279,7 +13370,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3693,
@@ -13291,7 +13383,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2776,
@@ -13303,7 +13396,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2835,
@@ -13315,7 +13409,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2892,
@@ -13327,7 +13422,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2949,
@@ -13339,7 +13435,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2832,
@@ -13351,7 +13448,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2891,
@@ -13363,7 +13461,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2948,
@@ -13375,7 +13474,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3005,
@@ -13387,7 +13487,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2760,
@@ -13399,7 +13500,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2819,
@@ -13411,7 +13513,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2876,
@@ -13423,7 +13526,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2933,
@@ -13435,7 +13539,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3061,
@@ -13447,7 +13552,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3616,
@@ -13459,7 +13565,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3675,
@@ -13471,7 +13578,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3732,
@@ -13483,7 +13591,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3789,
@@ -13495,7 +13604,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3672,
@@ -13507,7 +13617,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3731,
@@ -13519,7 +13630,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3788,
@@ -13531,7 +13643,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3845,
@@ -13543,7 +13656,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3600,
@@ -13555,7 +13669,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3659,
@@ -13567,7 +13682,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3716,
@@ -13579,7 +13695,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3773,
@@ -13591,7 +13708,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3901,
@@ -13603,7 +13721,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3192,
@@ -13615,7 +13734,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3251,
@@ -13627,7 +13747,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3308,
@@ -13639,7 +13760,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3365,
@@ -13651,7 +13773,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3096,
@@ -13663,7 +13786,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3155,
@@ -13675,7 +13799,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3212,
@@ -13687,7 +13812,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3269,
@@ -13699,7 +13825,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3160,
@@ -13711,7 +13838,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3219,
@@ -13723,7 +13851,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3276,
@@ -13735,7 +13864,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3333,
@@ -13747,7 +13877,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3388,
@@ -13759,7 +13890,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4368,
@@ -13771,7 +13903,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4427,
@@ -13783,7 +13916,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4484,
@@ -13795,7 +13929,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4541,
@@ -13807,7 +13942,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4348,
@@ -13819,7 +13955,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4403,
@@ -13831,7 +13968,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4460,
@@ -13843,7 +13981,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4383,
@@ -13855,7 +13994,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4442,
@@ -13867,7 +14007,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4499,
@@ -13879,7 +14020,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4556,
@@ -13891,7 +14033,8 @@
           "texture": "world map/wave 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -13916,7 +14059,8 @@
           "texture": "world map/wave 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4144,
@@ -14136,7 +14280,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4453,
@@ -14148,7 +14293,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3717,
@@ -14160,7 +14306,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3464,
@@ -14172,7 +14319,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3285,
@@ -14184,7 +14332,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3205,
@@ -14196,7 +14345,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3797,
@@ -14208,7 +14358,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4485,
@@ -14220,7 +14371,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3735,
@@ -14232,7 +14384,8 @@
           "texture": "world map/wave 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3314,
@@ -14244,7 +14397,8 @@
           "texture": "world map/wave 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 4583,
@@ -14256,7 +14410,8 @@
           "texture": "world map/wave 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3909,
@@ -14268,7 +14423,8 @@
           "texture": "world map/wave 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3578,
@@ -14280,7 +14436,8 @@
           "texture": "world map/wave 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 3315,
@@ -14292,7 +14449,8 @@
           "texture": "world map/wave 2.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 2889,
@@ -14304,7 +14462,8 @@
           "texture": "world map/depths 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
