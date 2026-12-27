@@ -117,6 +117,9 @@ export namespace DataNpcPersona {
             Intelligencia0: { job: "Intelligencia", name: "Winston", looksId: "SweetHog" },
             Intelligencia1: { job: "Intelligencia", name: "Fitzgerald", looksId: "GrapeFan" },
             OhioCasinoGambler: { job: "Gambler", name: "Cherub", looksId: "Angelic" },
+            PoisonUser0: { job: "User", name: "Bruich", looksId: "Knower" },
+            PoisonUser1: { job: "User", name: "Railegh", looksId: "Aquatic" },
+            PoisonUser2: { job: "User", name: "Fint", looksId: "TrueFreak" },
             __Fallback__: { job: "???", name: "???", looksId: "MintyJourney" },
         } satisfies Record<string, Model>,
     );

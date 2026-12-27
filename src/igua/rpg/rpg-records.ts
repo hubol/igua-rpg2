@@ -17,6 +17,15 @@ export class RpgRecords {
         return this._state.timesDroppedLoot;
     }
 
+    get globalTimesDroppedLoot() {
+        return this._state.timesDroppedLoot.Indiana
+            + this._state.timesDroppedLoot.Ohio
+            + this._state.timesDroppedLoot.Illinois
+            + this._state.timesDroppedLoot.Iowa
+            + this._state.timesDroppedLoot.BetweenIndianaOhio
+            + this._state.timesDroppedLoot.OuterSpace;
+    }
+
     onDropLoot() {
         this._state.timesDroppedLoot[this._player.position.currentRegionId]++;
     }

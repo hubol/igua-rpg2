@@ -71,6 +71,16 @@ export namespace DataQuest {
                     countCompletions: "once",
                 },
             },
+            "StrangeMarket.PoisonHouse.SoldPoison": {
+                items: {
+                    poisonPotion: { kind: "potion", id: "Poison" },
+                },
+                flags: null,
+                reward: {
+                    kind: "nothing",
+                    countCompletions: "once",
+                },
+            },
             BeetGod: {
                 items: null,
                 flags: null,

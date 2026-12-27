@@ -1,0 +1,53 @@
+import { DisplayObject } from "pixi.js";
+import { Lvl } from "../../assets/generated/levels/generated-level-data";
+import { Mzk } from "../../assets/music";
+import { NoAtlasTx } from "../../assets/no-atlas-textures";
+import { PseudoRng } from "../../lib/math/rng";
+import { Jukebox } from "../core/igua-audio";
+import { DramaInventory } from "../drama/drama-inventory";
+import { DramaQuests } from "../drama/drama-quests";
+import { DramaWallet } from "../drama/drama-wallet";
+import { show } from "../drama/show";
+import { mxnCutscene } from "../mixins/mxn-cutscene";
+import { CtxTerrainPipe } from "../objects/obj-terrain";
+import { Rpg } from "../rpg/rpg";
+import { RpgEconomy } from "../rpg/rpg-economy";
+
+export function scnPoisonHouse() {
+    // TODO song needs work
+    Jukebox.play(Mzk.DealsFantastico);
+    CtxTerrainPipe.value.texture = NoAtlasTx.Terrain.Pipe.Cloud0;
+    CtxTerrainPipe.value.tint = 0x269715;
+    const lvl = Lvl.PoisonHouse();
+
+    const prng = new PseudoRng(Math.round(Rpg.records.globalTimesDroppedLoot * 999.331));
+    prng.bool();
+
+    [lvl.PoisonUserNpc0, lvl.PoisonUserNpc1, lvl.PoisonUserNpc2]
+        .forEach(obj => obj.mixin(mxnIguanaNpcPoisonUser, prng));
+}
+
+function mxnIguanaNpcPoisonUser(obj: DisplayObject, prng: PseudoRng) {
+    const quest = Rpg.quest("StrangeMarket.PoisonHouse.SoldPoison");
+    const pricePerPoison = prng.intc(5, 30);
+
+    return obj
+        .mixin(mxnCutscene, function* () {
+            yield* show(
+                "Hey! Hey! Hey!",
+                "Got any poison? Got any poison? I'll pay ya good for it!",
+                `${RpgEconomy.Offer.toString(pricePerPoison, "valuables")} each!!!`,
+            );
+
+            const count = yield* DramaInventory.askRemoveCount("Got any poison?!", quest.data.items.poisonPotion);
+
+            if (!count) {
+                yield* show("Hmph!!!");
+                return;
+            }
+
+            yield* DramaQuests.complete(quest);
+            yield* DramaWallet.rewardValuables(count * pricePerPoison);
+            yield* show("Hey thanks!!!");
+        });
+}

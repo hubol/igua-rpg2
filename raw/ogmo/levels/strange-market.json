@@ -194,6 +194,17 @@
           "originY": 39,
           "flippedX": true,
           "values": {"name": "fromRestaurant", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 6,
+          "_eid": "19953026",
+          "x": 936,
+          "y": 128,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": true,
+          "values": {"name": "fromPoisonHouse", "depth": 0, "overrideFlipX": "none"}
         }
       ]
     },
@@ -275,6 +286,8 @@
           "_eid": "88296692",
           "x": 472,
           "y": 504,
+          "width": 34,
+          "height": 48,
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnCobbler0", "checkpointName": "", "name": "", "depth": 0}
@@ -309,6 +322,8 @@
           "_eid": "88296692",
           "x": 696,
           "y": 80,
+          "width": 34,
+          "height": 48,
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnStrangeMarketTowerInterior", "checkpointName": "fromAbove", "name": "", "depth": 0}
@@ -319,6 +334,8 @@
           "_eid": "88296692",
           "x": 720,
           "y": 680,
+          "width": 34,
+          "height": 48,
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnStrangeMarketTowerInterior", "checkpointName": "fromBelow", "name": "", "depth": 0}
@@ -438,6 +455,8 @@
           "_eid": "88296692",
           "x": 272,
           "y": 256,
+          "width": 34,
+          "height": 48,
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnStrangeMarketRestaurant", "checkpointName": "fromMarket", "name": "", "depth": 0}
@@ -452,6 +471,18 @@
           "originY": 24,
           "uid": 176160055287700,
           "values": {"requiredFlopsCount": 5, "name": "", "depth": 0}
+        },
+        {
+          "name": "Door",
+          "id": 18,
+          "_eid": "88296692",
+          "x": 968,
+          "y": 80,
+          "width": 34,
+          "height": 48,
+          "originX": 0,
+          "originY": -2,
+          "values": {"sceneName": "scnPoisonHouse", "checkpointName": "fromMarket", "name": "", "depth": 0}
         }
       ]
     },
@@ -2336,6 +2367,130 @@
           "originY": 0,
           "values": {"name": ""},
           "groupName": "RestaurantPipeFrontGroup"
+        },
+        {
+          "x": 900,
+          "y": 136,
+          "scaleX": 1,
+          "scaleY": 0.75,
+          "rotation": 0,
+          "tint": "#8dd837",
+          "texture": "shapes/right triangle 24px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 1020,
+          "y": 136,
+          "scaleX": -1,
+          "scaleY": 0.75,
+          "rotation": 0,
+          "tint": "#8dd837",
+          "texture": "shapes/right triangle 24px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 1014,
+          "y": 142,
+          "scaleX": -1,
+          "scaleY": -1,
+          "rotation": 0,
+          "tint": "#8dd837",
+          "texture": "shapes/lump small 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 908,
+          "y": 141,
+          "scaleX": -1,
+          "scaleY": -1,
+          "rotation": 0,
+          "tint": "#8dd837",
+          "texture": "shapes/lump small 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 911,
+          "y": 138,
+          "scaleX": 3,
+          "scaleY": 21,
+          "rotation": 0,
+          "tint": "#8dd837",
+          "texture": "shapes/line vertical16.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 1007,
+          "y": 131,
+          "scaleX": 3,
+          "scaleY": 21,
+          "rotation": 0,
+          "tint": "#8dd837",
+          "texture": "shapes/line vertical16.png",
+          "originX": 0,
+          "originY": 0,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 1009,
+          "y": 155,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "town/ball/ball0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 1009,
+          "y": 171,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "town/ball/ball0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 913,
+          "y": 155,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "town/ball/ball1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 913,
+          "y": 171,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "town/ball/ball1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
@@ -2788,6 +2943,19 @@
           "y": 368,
           "width": 40,
           "values": {"name": "RestaurantPipe2", "visible": false, "depth": 0}
+        },
+        {
+          "name": "Block",
+          "id": 41,
+          "_eid": "93117141",
+          "x": 904,
+          "y": 128,
+          "width": 112,
+          "height": 16,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#8dd837",
+          "values": {"name": "", "depth": 0, "visible": true}
         }
       ]
     },
@@ -3864,6 +4032,102 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 922,
+          "y": 102,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "sky/cloud puff 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 993,
+          "y": 101,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "sky/cloud puff 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 955,
+          "y": 80,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "sky/cloud puff 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 1200,
+          "y": 120,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#baee25",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 1216,
+          "y": 136,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#8dd837",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 1232,
+          "y": 152,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#62c44a",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 1248,
+          "y": 168,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#6b55c3",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 1264,
+          "y": 184,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#4b30b5",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
@@ -4204,6 +4468,18 @@
           "groupName": null
         }
       ],
+      "folder": "../textures"
+    },
+    {
+      "name": "ParallaxFarDecals",
+      "_eid": "79996540",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 139,
+      "gridCellsY": 102,
+      "decals": [],
       "folder": "../textures"
     }
   ]
