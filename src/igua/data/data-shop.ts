@@ -796,6 +796,11 @@ export namespace DataShop {
                         initialQuantity: 2,
                         price: { currency: "social", initial: 99, deltaSold: 29 },
                     },
+                    {
+                        product: { kind: "potion", id: "AttributeIntelligenceUp" },
+                        initialQuantity: 1,
+                        price: { currency: "social", initial: 999, deltaSold: 0 },
+                    },
                 ],
             },
             __Fallback__: { stocks: [] },
