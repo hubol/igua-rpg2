@@ -271,6 +271,31 @@ const themes = (function () {
                 },
             },
         ),
+        // TODO
+        rainbowCave: template.createTheme(
+            {
+                eyes: {
+                    gap: 20,
+                    pupilsTx: Tx.Enemy.Miffed.Pupil1,
+                    scleraTx: Tx.Enemy.Miffed.Sclera1,
+                },
+                mouth: {
+                    txs: objAngelMouth.txs.rounded14,
+                },
+                sprites: {
+                    noggin: Tx.Enemy.Miffed.Noggin1,
+                    burstProjectile: Tx.Enemy.Miffed.Pickaxe,
+                },
+                tints: {
+                    map: [0x9052c4, 0xc22419, 0x1e803e],
+                },
+            },
+            {
+                sprites: {
+                    noggin: (obj) => obj.pivoted(10, 4),
+                },
+            },
+        ),
     };
 })();
 
@@ -456,7 +481,8 @@ type Feature =
     | "dive"
     | "shoot_arrow"
     | "throw_bomb"
-    | "rapid_burst";
+    | "rapid_burst"
+    | "rapid_burst:mining_style";
 
 const variants = {
     level0: {
@@ -495,9 +521,15 @@ const variants = {
         theme: themes.skeleton,
     },
     level7: {
-        features: new Set<Feature>(["flame_spray", "homing_magic_flame", "rapid_burst", "fist_slam"]),
+        features: new Set<Feature>([
+            "flame_spray",
+            "homing_magic_flame",
+            "rapid_burst",
+            "fist_slam",
+            "rapid_burst:mining_style",
+        ]),
         rank: ranks.level7,
-        theme: themes.freakish,
+        theme: themes.rainbowCave,
     },
 };
 
@@ -866,7 +898,7 @@ export function objAngelMiffed(variantId: VariantId) {
                     .angled(i * 45)
                     .mixin(mxnRpgAttack, {
                         attacker: obj.status,
-                        attack: atks.rapidBurst,
+                        attack: features.has("rapid_burst:mining_style") ? atks.rapidBurstMining : atks.rapidBurst,
                         damageTargetsContext: context,
                         damageTargetsOnce: true,
                     })
@@ -1152,6 +1184,10 @@ const atks = {
     }),
     rapidBurst: RpgAttack.create({
         physical: 30,
+    }),
+    rapidBurstMining: RpgAttack.create({
+        physical: 50,
+        styles: ["mining"],
     }),
     slamStarburst: RpgAttack.create({
         physical: 40,
