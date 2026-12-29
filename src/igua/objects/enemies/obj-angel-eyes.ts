@@ -119,6 +119,9 @@ export function objAngelEyes(args: ObjAngelEyesArgs) {
                 return injuredRightEyeObj.visible;
             },
             set injuredRight(value) {
+                if (args.leftOnly) {
+                    return;
+                }
                 injuredRightEyeObj.visible = value;
                 if (!args.leftOnly) {
                     rightEyeObj.visible = !value;

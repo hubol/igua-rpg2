@@ -39,6 +39,19 @@
           "originY": 0,
           "flippedY": false,
           "values": {"sceneName": "scnWorldMap", "checkpointName": "fromRainbowCaveWaterfall", "name": "", "depth": 0}
+        },
+        {
+          "name": "Region",
+          "id": 1,
+          "_eid": "11908607",
+          "x": 224,
+          "y": 256,
+          "width": 816,
+          "height": 232,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#00ff00",
+          "values": {"name": "RespawnRegion0", "depth": 0}
         }
       ]
     },
@@ -155,17 +168,6 @@
           "values": {"name": "", "depth": 0, "variant": "level7"}
         },
         {
-          "name": "EnemyMiffed",
-          "id": 3,
-          "_eid": "43434686",
-          "x": 752,
-          "y": 424,
-          "originX": 22,
-          "originY": 41,
-          "uid": 179856095256800,
-          "values": {"name": "", "depth": 0, "variant": "level7"}
-        },
-        {
           "name": "Darkness",
           "id": 4,
           "_eid": "59550687",
@@ -187,17 +189,15 @@
           "values": {"name": "", "depth": 0}
         },
         {
-          "name": "Region",
-          "id": 6,
-          "_eid": "11908607",
-          "x": 224,
-          "y": 256,
-          "width": 816,
-          "height": 232,
-          "originX": 0,
-          "originY": 0,
-          "tint": "#00ff00",
-          "values": {"name": "RespawnRegion0", "depth": 0}
+          "name": "EnemyMiffed",
+          "id": 12,
+          "_eid": "43434686",
+          "x": 752,
+          "y": 424,
+          "originX": 22,
+          "originY": 41,
+          "uid": 179856933586604,
+          "values": {"name": "", "depth": 0, "variant": "level7"}
         }
       ]
     },

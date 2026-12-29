@@ -276,25 +276,34 @@ const themes = (function () {
         rainbowCave: template.createTheme(
             {
                 eyes: {
-                    gap: 20,
-                    pupilsTx: Tx.Enemy.Miffed.Pupil1,
-                    scleraTx: Tx.Enemy.Miffed.Sclera1,
+                    pupilsTx: Tx.Enemy.Miffed.Pupil3,
+                    scleraTx: Tx.Enemy.Miffed.Sclera3,
+                    leftOnly: true,
                 },
                 mouth: {
-                    txs: objAngelMouth.txs.rounded14,
+                    txs: objAngelMouth.txs.rounded11,
                 },
                 sprites: {
-                    noggin: Tx.Enemy.Miffed.Noggin1,
+                    noggin: Tx.Enemy.Miffed.Noggin6,
+                    faceAbove: Tx.Enemy.Miffed.FaceAbove3,
+                    torso: Tx.Enemy.Miffed.Torso6,
+                    leg: Tx.Enemy.Miffed.Leg4,
                     burstProjectile: Tx.Enemy.Miffed.Pickaxe,
                 },
                 tints: {
-                    map: [0x9052c4, 0xc22419, 0x1e803e],
+                    map: [0x6ac5df, 0xff0055, 0xffd900],
                 },
             },
             {
                 sprites: {
-                    noggin: (obj) => obj.pivoted(10, 4),
+                    noggin: obj => obj.pivoted(4, 0),
+                    faceAbove: obj => obj.add(-8, -20),
+                    faceBehind: obj => obj.add(-11, -7),
+                    torso: obj => obj.add(-3, -3),
+                    leg: obj => obj.add(4, 14),
                 },
+                eyes: obj => obj.add(18, -5),
+                mouth: obj => obj.add(4, -5),
             },
         ),
     };
