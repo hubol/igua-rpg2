@@ -144,6 +144,36 @@
           "originY": 8,
           "tint": "#00ff00",
           "values": {"name": "OhioJoeResourceMarker", "depth": 0}
+        },
+        {
+          "name": "EnvironmentSparkleMarker",
+          "id": 12,
+          "_eid": "61143896",
+          "x": 2170,
+          "y": 1835,
+          "originX": 4,
+          "originY": 4,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "EnvironmentSparkleMarker",
+          "id": 13,
+          "_eid": "61143896",
+          "x": 2187,
+          "y": 1833,
+          "originX": 4,
+          "originY": 4,
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "EnvironmentSparkleMarker",
+          "id": 14,
+          "_eid": "61143896",
+          "x": 2197,
+          "y": 1851,
+          "originX": 4,
+          "originY": 4,
+          "values": {"name": "", "depth": 0}
         }
       ]
     },
@@ -585,6 +615,32 @@
           "uid": 179838815436600,
           "tint": "#ffffff",
           "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "fromWorldMap", "name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "GateMap",
+          "id": 36,
+          "_eid": "53836309",
+          "x": 2208,
+          "y": 1336,
+          "originX": 16,
+          "originY": 16,
+          "rotation": 0,
+          "uid": 179856338437400,
+          "tint": "#ffffff",
+          "values": {"sceneName": "scnPaperForest", "checkpointName": "fromLeft", "name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "GateMap",
+          "id": 37,
+          "_eid": "53836309",
+          "x": 2360,
+          "y": 1336,
+          "originX": 16,
+          "originY": 16,
+          "rotation": 180,
+          "uid": 179856339200432,
+          "tint": "#ffffff",
+          "values": {"sceneName": "scnPaperForest", "checkpointName": "fromRight", "name": "", "depth": 0, "visible": true}
         }
       ]
     },
@@ -1192,6 +1248,39 @@
           "originY": 39,
           "flippedX": false,
           "values": {"name": "fromOhioLounge", "depth": 0, "overrideFlipX": "retainFromPreviousScene"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 53,
+          "_eid": "19953026",
+          "x": 2168,
+          "y": 1352,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": true,
+          "values": {"name": "fromPaperForestLeft", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 54,
+          "_eid": "19953026",
+          "x": 2201,
+          "y": 1894,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": false,
+          "values": {"name": "fromRainbowCaveWaterfall", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 55,
+          "_eid": "19953026",
+          "x": 2408,
+          "y": 1352,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": false,
+          "values": {"name": "fromPaperForestRight", "depth": 0, "overrideFlipX": "none"}
         }
       ]
     },
@@ -11825,6 +11914,94 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 2154,
+          "y": 1871,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world map/landmarks/cave mouth.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 2120,
+          "y": 1889,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#bce3ff",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 2140,
+          "y": 1872,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#bce3ff",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 2081,
+          "y": 1879,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#bce3ff",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 2094,
+          "y": 1913,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#bce3ff",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 2112,
+          "y": 2480,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#959595",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 2128,
+          "y": 2496,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#636363",
+          "texture": "shapes/square32.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
