@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 1285 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 1286 }];
 
 interface TxData {
   id: string;
@@ -317,6 +317,7 @@ function txs<T>(tx: (data: TxData) => T) {
         EssenceForest: tx({ id: "Collectibles.Pocket.EssenceForest", atlas: 0, x: 1483, y: 3511, width: 20, height: 14 }),
         EssenceWind: tx({ id: "Collectibles.Pocket.EssenceWind", atlas: 0, x: 1405, y: 3181, width: 21, height: 20 }),
         FishFood: tx({ id: "Collectibles.Pocket.FishFood", atlas: 0, x: 3939, y: 1052, width: 18, height: 24 }),
+        OreRainbow: tx({ id: "Collectibles.Pocket.OreRainbow", atlas: 0, x: 2322, y: 3044, width: 16, height: 14 }),
         PoopBat: tx({ id: "Collectibles.Pocket.PoopBat", atlas: 0, x: 4072, y: 2209, width: 22, height: 22 }),
         RobotHair: tx({ id: "Collectibles.Pocket.RobotHair", atlas: 0, x: 2097, y: 1592, width: 26, height: 26 }),
         Wheat: tx({ id: "Collectibles.Pocket.Wheat", atlas: 0, x: 2672, y: 2604, width: 18, height: 24 }),
@@ -413,7 +414,7 @@ function txs<T>(tx: (data: TxData) => T) {
       EquipmentNotification: tx({ id: "Effects.EquipmentNotification", atlas: 0, x: 2437, y: 3059, width: 70, height: 28 }),
       EvilSpirit: tx({ id: "Effects.EvilSpirit", atlas: 0, x: 3590, y: 1772, width: 450, height: 56 }),
       ExpressSurprise: tx({ id: "Effects.ExpressSurprise", atlas: 0, x: 2628, y: 1959, width: 384, height: 60 }),
-      FactCantFitCursor: tx({ id: "Effects.FactCantFitCursor", atlas: 0, x: 2322, y: 3044, width: 14, height: 14 }),
+      FactCantFitCursor: tx({ id: "Effects.FactCantFitCursor", atlas: 0, x: 1000, y: 3213, width: 14, height: 14 }),
       FactCantFit: tx({ id: "Effects.FactCantFit", atlas: 0, x: 1121, y: 3165, width: 38, height: 48 }),
       FactFigure: tx({ id: "Effects.FactFigure", atlas: 0, x: 964, y: 3329, width: 78, height: 22 }),
       FieryBurst170px: tx({ id: "Effects.FieryBurst170px", atlas: 0, x: 2341, y: 1272, width: 680, height: 150 }),
@@ -639,7 +640,7 @@ function txs<T>(tx: (data: TxData) => T) {
         Pupil: tx({ id: "Enemy.Suggestive.Pupil", atlas: 0, x: 1046, y: 2298, width: 2, height: 8 }),
         Ruff: tx({ id: "Enemy.Suggestive.Ruff", atlas: 0, x: 1538, y: 3078, width: 44, height: 8 }),
         ScleraAngy: tx({ id: "Enemy.Suggestive.ScleraAngy", atlas: 0, x: 407, y: 3597, width: 12, height: 18 }),
-        ScleraDiagonal: tx({ id: "Enemy.Suggestive.ScleraDiagonal", atlas: 0, x: 1000, y: 3213, width: 14, height: 14 }),
+        ScleraDiagonal: tx({ id: "Enemy.Suggestive.ScleraDiagonal", atlas: 0, x: 356, y: 3581, width: 14, height: 14 }),
         ScleraWide: tx({ id: "Enemy.Suggestive.ScleraWide", atlas: 0, x: 1641, y: 3127, width: 14, height: 6 }),
         Sclera: tx({ id: "Enemy.Suggestive.Sclera", atlas: 0, x: 4088, y: 1769, width: 8, height: 16 }),
         Torso: tx({ id: "Enemy.Suggestive.Torso", atlas: 0, x: 4010, y: 1919, width: 86, height: 23 }),
@@ -798,7 +799,7 @@ function txs<T>(tx: (data: TxData) => T) {
       Flower18: tx({ id: "Foliage.Flower18", atlas: 0, x: 262, y: 3260, width: 18, height: 10 }),
       Flower22: tx({ id: "Foliage.Flower22", atlas: 0, x: 421, y: 3542, width: 22, height: 16 }),
       Grass0: tx({ id: "Foliage.Grass0", atlas: 0, x: 1165, y: 3090, width: 32, height: 34 }),
-      Leaf14: tx({ id: "Foliage.Leaf14", atlas: 0, x: 356, y: 3581, width: 14, height: 14 }),
+      Leaf14: tx({ id: "Foliage.Leaf14", atlas: 0, x: 2783, y: 3051, width: 14, height: 14 }),
       Leaf16: tx({ id: "Foliage.Leaf16", atlas: 0, x: 3959, y: 2204, width: 16, height: 16 }),
       Leaf18: tx({ id: "Foliage.Leaf18", atlas: 0, x: 795, y: 3422, width: 18, height: 8 }),
       Leaf20: tx({ id: "Foliage.Leaf20", atlas: 0, x: 224, y: 3623, width: 20, height: 22 }),
