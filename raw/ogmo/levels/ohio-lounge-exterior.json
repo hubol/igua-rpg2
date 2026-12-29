@@ -4,6 +4,7 @@
   "height": 320,
   "offsetX": 0,
   "offsetY": 0,
+  "values": {"Terrain Color": "#000000", "Region ID": "~Unset~"},
   "backgroundColor": "#d1f1f8",
   "layers": [
     {
@@ -167,7 +168,8 @@
           "texture": "stone/rock0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 470,
@@ -179,7 +181,8 @@
           "texture": "foliage/palm/trunk0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 486,
@@ -191,7 +194,8 @@
           "texture": "foliage/palm/brush rear0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 473,
@@ -203,7 +207,8 @@
           "texture": "stone/rock0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 487,
@@ -215,7 +220,8 @@
           "texture": "stone/rock small shaded1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 317,
@@ -227,7 +233,8 @@
           "texture": "stone/rock0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 442,
@@ -239,7 +246,8 @@
           "texture": "foliage/medium0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 458,
@@ -251,7 +259,8 @@
           "texture": "foliage/medium0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 124,
@@ -263,7 +272,8 @@
           "texture": "foliage/medium0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 101,
@@ -275,7 +285,8 @@
           "texture": "foliage/medium0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 74,
@@ -287,7 +298,8 @@
           "texture": "foliage/leaf 18.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -357,7 +369,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 170,
@@ -369,7 +382,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -394,7 +408,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeInterior", "checkpointName": "from0", "name": "", "depth": 0}
         },
         {
           "name": "Door",
@@ -406,7 +420,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeInterior", "checkpointName": "from1", "name": "", "depth": 0}
         },
         {
           "name": "Door",
@@ -418,7 +432,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeInterior", "checkpointName": "from2", "name": "", "depth": 0}
         },
         {
           "name": "Door",
@@ -430,7 +444,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeInterior", "checkpointName": "from3", "name": "", "depth": 0}
         },
         {
           "name": "ValuableBlue",
@@ -520,7 +534,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 185,
@@ -532,7 +547,8 @@
           "texture": "town/window/rect 24 x 22.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 232,
@@ -544,7 +560,8 @@
           "texture": "town/window/rect 24 x 22.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 345,
@@ -556,7 +573,8 @@
           "texture": "town/window/rect 24 x 22.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 392,
@@ -568,7 +586,8 @@
           "texture": "town/window/rect 24 x 22.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 253,
@@ -580,7 +599,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 260,
@@ -592,7 +612,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 282,
@@ -604,7 +625,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 300,
@@ -616,7 +638,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 316,
@@ -628,7 +651,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 326,
@@ -640,7 +664,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 344,
@@ -652,7 +677,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 335,
@@ -664,7 +690,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 292,
@@ -676,7 +703,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 302,
@@ -688,7 +716,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 311,
@@ -700,7 +729,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 284,
@@ -712,7 +742,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 423,
@@ -724,7 +755,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 152,
@@ -736,7 +768,8 @@
           "texture": "stone/brick single 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 301,
@@ -748,7 +781,8 @@
           "texture": "terrain/earth/stones 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 281,
@@ -760,7 +794,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 316,
@@ -772,7 +807,8 @@
           "texture": "terrain/earth/stones 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 381,
@@ -784,7 +820,8 @@
           "texture": "terrain/earth/stones 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 361,
@@ -796,7 +833,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 396,
@@ -808,7 +846,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 221,
@@ -820,7 +859,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 201,
@@ -832,7 +872,8 @@
           "texture": "terrain/earth/stones 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 236,
@@ -844,7 +885,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 140,
@@ -856,7 +898,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 55,
@@ -868,7 +911,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 523,
@@ -880,7 +924,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 563,
@@ -892,7 +937,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 459,
@@ -904,7 +950,8 @@
           "texture": "terrain/earth/stones 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -1114,7 +1161,8 @@
           "texture": "town/lounge/ohio exterior.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -1139,7 +1187,8 @@
           "texture": "terrain/distant/waves 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "WavesNear"}
+          "values": {"name": "WavesNear"},
+          "groupName": null
         },
         {
           "x": 78,
@@ -1151,7 +1200,8 @@
           "texture": "sky/cloud1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 422,
@@ -1163,7 +1213,8 @@
           "texture": "sky/cloud1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 78,
@@ -1175,7 +1226,8 @@
           "texture": "foliage/palm/brush rear0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 94,
@@ -1187,7 +1239,8 @@
           "texture": "foliage/palm/trunk0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 77,
@@ -1199,7 +1252,8 @@
           "texture": "foliage/palm/brush near0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -1224,7 +1278,8 @@
           "texture": "terrain/distant/waves 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "WavesFar"}
+          "values": {"name": "WavesFar"},
+          "groupName": null
         },
         {
           "x": 55,
@@ -1236,7 +1291,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 30,
@@ -1248,7 +1304,8 @@
           "texture": "stone/rock 146px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 431,
@@ -1260,7 +1317,8 @@
           "texture": "stone/rock 146px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": -2,
@@ -1272,7 +1330,8 @@
           "texture": "sky/cloud1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 510,
@@ -1284,7 +1343,8 @@
           "texture": "sky/cloud1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
