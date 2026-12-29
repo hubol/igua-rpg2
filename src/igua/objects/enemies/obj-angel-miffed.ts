@@ -297,7 +297,12 @@ const themes = (function () {
             {
                 sprites: {
                     noggin: obj => obj.pivoted(4, 0),
-                    faceAbove: obj => obj.add(-8, -20),
+                    faceAbove: obj => {
+                        Sprite.from(Tx.Enemy.Miffed.Headlamp)
+                            .mixin(mxnFacingPivot, { left: -6, right: 6, up: -1, down: 1 })
+                            .show(obj);
+                        return obj.add(-8, -20);
+                    },
                     faceBehind: obj => obj.add(-11, -7),
                     torso: obj => obj.add(-3, -3),
                     leg: obj => obj.add(4, 14),
