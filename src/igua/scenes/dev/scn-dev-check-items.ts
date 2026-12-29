@@ -29,7 +29,7 @@ export function scnDevCheckItems() {
             .map(({ item, sources }) =>
                 `${item.id}(${item.kind}) at ${
                     sources.map(source => `${source.name} x${source.quantity}`).join(", ")
-                }\n`
+                } (Total ${sources.reduce((sum, source) => sum + source.quantity, 0)})\n`
             )
             .join("\n"),
     );

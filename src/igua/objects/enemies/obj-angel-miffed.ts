@@ -25,7 +25,8 @@ import { mxnFacingPivot } from "../../mixins/mxn-facing-pivot";
 import { mxnIndexedCollisionShape } from "../../mixins/mxn-indexed-collision-shape";
 import { mxnMotion } from "../../mixins/mxn-motion";
 import { mxnPhysics, PhysicsFaction } from "../../mixins/mxn-physics";
-import { mxnRpgAttack, MxnRpgAttackArgs } from "../../mixins/mxn-rpg-attack";
+import { mxnRespawnable } from "../../mixins/mxn-respawnable";
+import { mxnRpgAttack } from "../../mixins/mxn-rpg-attack";
 import { MxnRpgStatus } from "../../mixins/mxn-rpg-status";
 import { mxnSparkling } from "../../mixins/mxn-sparkling";
 import { RpgAttack } from "../../rpg/rpg-attack";
@@ -941,6 +942,8 @@ export function objAngelMiffed(variantId: VariantId) {
                 || Math.abs(obj.x - (obj.mxnDetectPlayer.position.x + obj.mxnDetectPlayer.speed.x * 5)) < 100;
         },
     };
+
+    obj.mixin(mxnRespawnable, () => objAngelMiffed(variantId));
 
     return obj
         .zIndexed(ZIndex.CharacterEntities)
