@@ -103,14 +103,11 @@ function enrichFarmer(lvl: LvlType.NewBalltownOutskirts) {
 
 const atkPickaxe = RpgAttack.create({
     physical: 25,
+    styles: ["mining"],
 });
 
 const ranks = {
-    miner: RpgEnemyRank.create({
-        status: {
-            faction: "miner",
-        },
-    }),
+    miner: RpgEnemyRank.create({}),
 };
 
 function enrichMiner(lvl: LvlType.NewBalltownOutskirts) {

@@ -313,7 +313,7 @@ const getBuffInformations = (function () {
         ),
         buff("motion.walk.topSpeedIncreaseFactor", "Walk Top Speed", "percent", "benefit_when_positive"),
         buff("combat.defense.physical", "Phys DEF", "percent", "benefit_when_positive"),
-        buff("combat.defense.faction.miner", "Defense Against Miners", "percent", "benefit_when_positive"),
+        buff("combat.defense.styles.miner", "Defense Against Pickaxes", "percent", "benefit_when_positive"),
         buff(
             "combat.melee.clawAttack.perfect.combatExperience",
             "Perfect Claw Bonus XP",

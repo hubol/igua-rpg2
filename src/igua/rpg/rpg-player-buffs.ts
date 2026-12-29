@@ -21,7 +21,7 @@ export namespace RpgPlayerBuffs {
             combat: {
                 defense: {
                     physical: <PercentInt> 0,
-                    faction: {
+                    styles: {
                         miner: 0,
                     },
                 },

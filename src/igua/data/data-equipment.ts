@@ -105,7 +105,7 @@ export namespace DataEquipment {
                     texture: Tx.Collectibles.Equipment.DefenseMiner,
                     description: "Defends from attacks from miners",
                     buffs: (model, bonus) => {
-                        model.combat.defense.faction.miner += Math.min(100, 99 + bonus);
+                        model.combat.defense.styles.miner += Math.min(100, 99 + bonus);
                         if (bonus > 1) {
                             model.loot.valuables.bonus += bonus - 1;
                         }

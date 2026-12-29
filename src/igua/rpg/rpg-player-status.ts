@@ -167,14 +167,12 @@ export class RpgPlayerStatus implements RpgStatus.Model {
         };
     })();
 
-    readonly factionDefenses = ((): RpgStatus.Model["factionDefenses"] => {
+    readonly styleDefenses = ((): RpgStatus.Model["styleDefenses"] => {
         const buffs = this._buffs;
 
         return {
-            enemy: 0,
-            player: 0,
-            get miner() {
-                return buffs.getAggregatedBuffs().combat.defense.faction.miner;
+            get mining() {
+                return buffs.getAggregatedBuffs().combat.defense.styles.miner;
             },
         };
     })();

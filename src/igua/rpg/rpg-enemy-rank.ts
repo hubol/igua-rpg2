@@ -78,13 +78,11 @@ export namespace RpgEnemyRank {
                     physical: status?.guardingDefenses?.physical ?? 0,
                     overheat: status?.guardingDefenses?.overheat ?? 0,
                 },
-                factionDefenses: {
-                    enemy: 100,
-                    miner: 0,
-                    player: 0,
-                },
                 recoveries: {
                     wetness: 1,
+                },
+                styleDefenses: {
+                    mining: status?.styleDefenses?.mining ?? 0,
                 },
                 // TODO I don't think this should be passed in!
                 state: {

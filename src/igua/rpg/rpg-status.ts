@@ -70,7 +70,7 @@ export namespace RpgStatus {
         damageFactor: PercentInt;
         guardingDefenses: Defenses;
         defenses: Defenses;
-        factionDefenses: Record<RpgFaction, PercentInt>;
+        styleDefenses: Record<RpgAttack.Style, PercentInt>;
         recoveries: {
             wetness: Integer;
         };
@@ -355,7 +355,7 @@ export namespace RpgStatus {
                 return { rejected: true, invulnerable: true };
             }
 
-            const factionDefense = attacker ? target.factionDefenses[attacker.faction] : 0;
+            const styleDefense = getStyleDefense(attack.styles, target.styleDefenses);
 
             const canBeFatal = !target.state.isGuarding || target.quirks.guardedDamageIsFatal || target.health <= 1;
 
@@ -370,7 +370,7 @@ export namespace RpgStatus {
                 // TODO emotional defense
                 0,
                 0,
-                factionDefense,
+                styleDefense,
                 takeDamageContext,
             );
 
@@ -380,7 +380,7 @@ export namespace RpgStatus {
                 canBeFatal,
                 sumDefense(target.defenses.physical, targetBodyPart.defenses.physical, 0),
                 sumDefense(target.guardingDefenses.physical, targetBodyPart.defenses.physical, 0),
-                factionDefense,
+                styleDefense,
                 takeDamageContext,
             );
 
@@ -391,7 +391,7 @@ export namespace RpgStatus {
                 canBeFatal,
                 sumDefense(target.defenses.overheat, targetBodyPart.defenses.overheat, 0),
                 sumDefense(target.guardingDefenses.overheat, targetBodyPart.defenses.overheat, 0),
-                factionDefense,
+                styleDefense,
                 takeDamageContext,
             );
 
@@ -456,6 +456,26 @@ export namespace RpgStatus {
         },
     };
 
+    function getStyleDefense(
+        attackStyles: ReadonlySet<RpgAttack.Style>,
+        styleDefenses: RpgStatus.Model["styleDefenses"],
+    ): PercentInt {
+        if (attackStyles.size < 1) {
+            return 0;
+        }
+
+        let max = 0;
+        let sum = 0;
+
+        for (const style of attackStyles) {
+            const defense = styleDefenses[style] ?? 0;
+            max = Math.max(max, defense);
+            sum += defense;
+        }
+
+        return Math.min(sum, max >= 100 ? 100 : 99);
+    }
+
     function sumDefense(a: Integer, b: Integer, c: Integer) {
         return Math.min(a + b + c, Math.max(a, b, c) >= 100 ? 100 : 99);
     }
@@ -466,7 +486,7 @@ export namespace RpgStatus {
         canBeFatal: boolean,
         defense: PercentInt,
         guardingDefense: PercentInt,
-        factionDefense: PercentInt,
+        styleDefense: PercentInt,
         context: TakeDamageContext,
     ) {
         const target = context.target;
@@ -475,7 +495,7 @@ export namespace RpgStatus {
         const totalDefense: PercentInt = sumDefense(
             defense,
             target.state.isGuarding ? guardingDefense : 0,
-            factionDefense,
+            styleDefense,
         );
 
         const minimumDamage = totalDefense >= 100 ? 0 : Math.sign(amount);

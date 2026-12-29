@@ -6,6 +6,8 @@ import { RpgFaction } from "./rpg-faction";
 export namespace RpgAttack {
     export type Versus = RpgFaction | "anyone" | "opposing_faction";
 
+    export type Style = "mining";
+
     export interface Model {
         physical: Integer;
         emotional: Integer;
@@ -30,9 +32,14 @@ export namespace RpgAttack {
             isPlayerClawMeleeAttack: boolean;
             ignoreCutscenePlaying: boolean;
         };
+        styles: ReadonlySet<Style>;
     }
 
-    export function create(model: DeepPartial<Model>): Model {
+    const emptyStylesSet = new Set<Style>();
+
+    type PartialModel = Omit<DeepPartial<Model>, "styles"> & { styles?: Iterable<Style> };
+
+    export function create(model: PartialModel): Model {
         return merge(
             {
                 physical: model.physical ?? 0,
@@ -43,6 +50,7 @@ export namespace RpgAttack {
                     isPlayerMeleeAttack: model.quirks?.isPlayerMeleeAttack ?? false,
                     ignoreCutscenePlaying: model.quirks?.ignoreCutscenePlaying ?? false,
                 },
+                styles: model.styles ? new Set(model.styles) : emptyStylesSet,
             },
             merge(model, {
                 conditions: merge({
