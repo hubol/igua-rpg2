@@ -566,6 +566,15 @@ export namespace DataQuest {
                     countCompletions: "always",
                 },
             },
+            "Illinois.Slayer.0": {
+                flags: null,
+                items: null,
+                reward: {
+                    kind: "single",
+                    countCompletions: "once",
+                    drop: { kind: "key_item", id: "MagicKey" },
+                },
+            },
             __Fallback__: {
                 items: null,
                 flags: null,

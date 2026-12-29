@@ -4,8 +4,8 @@
   "height": 1384,
   "offsetX": 0,
   "offsetY": 0,
-  "backgroundColor": "#408000",
   "values": {"Terrain Color": "#000000", "Region ID": "Illinois"},
+  "backgroundColor": "#408000",
   "layers": [
     {
       "name": "MarkerEntities",
@@ -130,7 +130,7 @@
           "originX": 22,
           "originY": 41,
           "uid": 179856094972400,
-          "values": {"name": "", "depth": 0, "variant": "level0"}
+          "values": {"name": "", "depth": 0, "variant": "level7"}
         },
         {
           "name": "EnemyMiffed",
@@ -141,7 +141,7 @@
           "originX": 22,
           "originY": 41,
           "uid": 179856095036901,
-          "values": {"name": "", "depth": 0, "variant": "level0"}
+          "values": {"name": "", "depth": 0, "variant": "level7"}
         },
         {
           "name": "EnemyMiffed",
@@ -152,7 +152,7 @@
           "originX": 22,
           "originY": 41,
           "uid": 179856095159502,
-          "values": {"name": "", "depth": 0, "variant": "level0"}
+          "values": {"name": "", "depth": 0, "variant": "level7"}
         },
         {
           "name": "EnemyMiffed",
@@ -163,7 +163,7 @@
           "originX": 22,
           "originY": 41,
           "uid": 179856095256800,
-          "values": {"name": "", "depth": 0, "variant": "level0"}
+          "values": {"name": "", "depth": 0, "variant": "level7"}
         },
         {
           "name": "Darkness",
@@ -174,6 +174,17 @@
           "originX": 20,
           "originY": 19,
           "values": {"exitSceneName": "scnWorldMap", "exitCheckpointName": "fromRainbowCaveWaterfall", "level": 3, "name": "", "depth": 0}
+        },
+        {
+          "name": "Idol",
+          "id": 5,
+          "_eid": "79655020",
+          "x": 1336,
+          "y": 424,
+          "originX": 32,
+          "originY": 97,
+          "uid": 179856465327100,
+          "values": {"name": "", "depth": 0}
         }
       ]
     },

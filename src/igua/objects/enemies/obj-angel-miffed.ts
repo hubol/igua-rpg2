@@ -427,6 +427,23 @@ const ranks = {
             healthMax: 225,
         },
     }),
+    level7: RpgEnemyRank.create({
+        loot: {
+            tier0: [
+                { kind: "pocket_item", id: "OreRainbow", count: 2, weight: 50 },
+                { kind: "pocket_item", id: "OreRainbow", count: 4, weight: 50 },
+            ],
+            tier1: [
+                { kind: "pocket_item", id: "OreRainbow", count: 2, weight: 80 },
+                { kind: "pocket_item", id: "OreRainbow", count: 4, weight: 10 },
+                { kind: "pocket_item", id: "OreRainbow", count: 8, weight: 7 },
+                { kind: "quest_complete", id: "Illinois.Slayer.0", weight: 3 },
+            ],
+        },
+        status: {
+            healthMax: 100,
+        },
+    }),
 } satisfies Record<string, RpgEnemyRank.Model>;
 
 type Feature =
@@ -476,6 +493,11 @@ const variants = {
         features: new Set<Feature>(["flee", "throw_bomb", "homing_magic_flame", "rapid_burst"]),
         rank: ranks.level6,
         theme: themes.skeleton,
+    },
+    level7: {
+        features: new Set<Feature>(["flame_spray", "homing_magic_flame", "rapid_burst", "fist_slam"]),
+        rank: ranks.level7,
+        theme: themes.freakish,
     },
 };
 

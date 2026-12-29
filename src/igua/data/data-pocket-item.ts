@@ -30,6 +30,7 @@ export namespace DataPocketItem {
             EctoplasmTypeA: { name: "Ectoplaz (Type A)", texture: Tx.Collectibles.Pocket.EctoplasmA },
             EctoplasmTypeB: { name: "Ectoplaz (Type B)", texture: Tx.Collectibles.Pocket.EctoplasmB },
             PoopTypeA: { name: "Poop (Guano Ver.)", texture: Tx.Collectibles.Pocket.PoopBat },
+            OreRainbow: { name: "Ore (Rainbow)", texture: Tx.Collectibles.Pocket.PoopBat }, // TODO texture
             __Fallback__: { name: "???", texture: Tx.Collectibles.ComputerChip },
         } satisfies Record<string, Model>,
     );
