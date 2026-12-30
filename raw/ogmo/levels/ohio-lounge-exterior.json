@@ -335,6 +335,50 @@
           "originY": 39,
           "flippedX": false,
           "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 1,
+          "_eid": "19953026",
+          "x": 416,
+          "y": 256,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": false,
+          "values": {"name": "from0", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 2,
+          "_eid": "19953026",
+          "x": 368,
+          "y": 256,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": false,
+          "values": {"name": "from1", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 3,
+          "_eid": "19953026",
+          "x": 216,
+          "y": 256,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": true,
+          "values": {"name": "from2", "depth": 0, "overrideFlipX": "none"}
+        },
+        {
+          "name": "Checkpoint",
+          "id": 4,
+          "_eid": "19953026",
+          "x": 160,
+          "y": 256,
+          "originX": 22,
+          "originY": 39,
+          "flippedX": true,
+          "values": {"name": "from3", "depth": 0, "overrideFlipX": "none"}
         }
       ]
     },

@@ -54,19 +54,6 @@
       "gridCellsY": 40,
       "decals": [
         {
-          "x": 486,
-          "y": 162,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "foliage/palm/brush rear0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
           "x": 608,
           "y": 296,
           "scaleX": 16,
@@ -76,7 +63,46 @@
           "texture": "terrain/distant/waves 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "WavesFar"},
+          "values": {"name": "WaterDecal"},
+          "groupName": null
+        },
+        {
+          "x": 110,
+          "y": 317,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock 146px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 511,
+          "y": 308,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock 146px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 736,
+          "y": 300,
+          "scaleX": 8,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#81bde9",
+          "texture": "terrain/distant/waves 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "WaterDecal"},
           "groupName": null
         },
         {
@@ -89,47 +115,125 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""},
+          "values": {"name": "WaterDecal"},
           "groupName": null
         },
         {
-          "x": 38,
-          "y": 331,
+          "x": 139,
+          "y": 294,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "stone/rock 146px.png",
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
-          "groupName": null
+          "groupName": "WaveGroup"
         },
         {
-          "x": 439,
-          "y": 322,
+          "x": 29,
+          "y": 286,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "stone/rock 146px.png",
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
-          "groupName": null
+          "groupName": "WaveGroup"
         },
         {
-          "x": 736,
-          "y": 304,
-          "scaleX": 8,
+          "x": 45,
+          "y": 302,
+          "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
-          "tint": "#81bde9",
-          "texture": "terrain/distant/waves 0.png",
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "WavesNear"},
-          "groupName": null
+          "values": {"name": ""},
+          "groupName": "WaveGroup"
+        },
+        {
+          "x": 322,
+          "y": 291,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "WaveGroup"
+        },
+        {
+          "x": 368,
+          "y": 312,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "WaveGroup"
+        },
+        {
+          "x": 399,
+          "y": 299,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "WaveGroup"
+        },
+        {
+          "x": 552,
+          "y": 286,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "WaveGroup"
+        },
+        {
+          "x": 585,
+          "y": 306,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "WaveGroup"
+        },
+        {
+          "x": 615,
+          "y": 291,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d1f1f8",
+          "texture": "world map/wave 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": "WaveGroup"
         }
       ],
       "folder": "../textures"
@@ -282,7 +386,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "from0", "name": "", "depth": 0}
         },
         {
           "name": "Door",
@@ -294,7 +398,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "from1", "name": "", "depth": 0}
         },
         {
           "name": "Door",
@@ -306,7 +410,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "from2", "name": "", "depth": 0}
         },
         {
           "name": "Door",
@@ -318,7 +422,7 @@
           "height": 48,
           "originX": 0,
           "originY": -2,
-          "values": {"sceneName": "", "checkpointName": "", "name": "", "depth": 0}
+          "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "from3", "name": "", "depth": 0}
         }
       ]
     },
@@ -332,6 +436,45 @@
       "gridCellsX": 74,
       "gridCellsY": 40,
       "decals": [
+        {
+          "x": 606,
+          "y": 294,
+          "scaleX": 16,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e23c27",
+          "texture": "terrain/distant/waves 0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "WavesFar"},
+          "groupName": null
+        },
+        {
+          "x": 494,
+          "y": 205,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "foliage/palm/trunk0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 510,
+          "y": 149,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "foliage/palm/brush rear0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
         {
           "x": 293,
           "y": 261,
@@ -710,35 +853,9 @@
           "groupName": null
         },
         {
-          "x": 78,
-          "y": 141,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "foliage/palm/brush rear0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 94,
-          "y": 197,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffffff",
-          "texture": "foliage/palm/trunk0.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 77,
-          "y": 141,
-          "scaleX": -1,
+          "x": 509,
+          "y": 149,
+          "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
@@ -906,6 +1023,84 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 102,
+          "y": 213,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "foliage/palm/trunk0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 86,
+          "y": 154,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "foliage/palm/brush rear0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -528,
+          "y": -445,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "stone/rock0.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -521,
+          "y": -496,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#919191",
+          "texture": "terrain/earth/crack 8px 12px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -498,
+          "y": -473,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e2e2e2",
+          "texture": "stone/brick single 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -503,
+          "y": -519,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e2e2e2",
+          "texture": "stone/brick single 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -921,17 +1116,16 @@
       "gridCellsY": 40,
       "decals": [
         {
-          "x": 78,
-          "y": 92,
+          "x": 122,
+          "y": 101,
           "scaleX": 1,
           "scaleY": 1,
           "rotation": 0,
           "tint": "#ffffff",
-          "texture": "sky/cloud1.png",
+          "texture": "terrain/distant/intelligence tower.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
+          "values": {"name": ""}
         },
         {
           "x": 422,
@@ -945,6 +1139,115 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": -171,
+          "y": 337,
+          "scaleX": 4,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e23c27",
+          "texture": "terrain/distant/hill mountain xl.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 150,
+          "y": 76,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#a5aeb0",
+          "texture": "stone/brick rows 3 b.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 95,
+          "y": 115,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#a5aeb0",
+          "texture": "stone/brick rows 3 b.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 150,
+          "y": 142,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#a5aeb0",
+          "texture": "stone/brick rows 3 b.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 99,
+          "y": 186,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#a5aeb0",
+          "texture": "stone/brick rows 3 b.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 78,
+          "y": 92,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "sky/cloud1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 39,
+          "y": 219,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ff6753",
+          "texture": "stone/salt 68px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 91,
+          "y": 236,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ff6753",
+          "texture": "stone/salt 68px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": -13,
+          "y": 240,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ff6753",
+          "texture": "stone/salt 68px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
@@ -959,6 +1262,18 @@
       "gridCellsX": 74,
       "gridCellsY": 40,
       "decals": [
+        {
+          "x": 5,
+          "y": 321,
+          "scaleX": 4,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#d9968f",
+          "texture": "terrain/distant/hill mountain xl.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
         {
           "x": -2,
           "y": 132,
@@ -984,6 +1299,107 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": -224,
+          "y": 69,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world map/landmarks/intelligence tower.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -219,
+          "y": 62,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e2e2e2",
+          "texture": "stone/brick single 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -212,
+          "y": 55,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#e2e2e2",
+          "texture": "stone/brick single 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -224,
+          "y": 8,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "world map/landmarks/intelligence tower cap.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": -240,
+          "y": 40,
+          "scaleX": -1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#3e9f5a",
+          "texture": "foliage/vine3.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 452,
+          "y": 226,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffc7c1",
+          "texture": "stone/salt 68px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 519,
+          "y": 241,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffc7c1",
+          "texture": "stone/salt 68px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 453,
+          "y": 249,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffc7c1",
+          "texture": "stone/salt 68px.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
