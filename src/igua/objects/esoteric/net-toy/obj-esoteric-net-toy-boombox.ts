@@ -1,6 +1,7 @@
 import { Mzk } from "../../../../assets/music";
 import { Tx } from "../../../../assets/textures";
-import { sleepf } from "../../../../lib/game-engine/routines/sleep";
+import { sleep, sleepf } from "../../../../lib/game-engine/routines/sleep";
+import { approachLinear } from "../../../../lib/math/number";
 import { Rng } from "../../../../lib/math/rng";
 import { AdjustColor } from "../../../../lib/pixi/adjust-color";
 import { Jukebox } from "../../../core/igua-audio";
@@ -9,6 +10,7 @@ import { mxnBpm } from "../../../mixins/mxn-bpm";
 import { mxnPhysics } from "../../../mixins/mxn-physics";
 import { objFxEighthNote } from "../../effects/obj-fx-eighth-note";
 import { objNetToy } from "../../obj-net-toy";
+import { StepOrder } from "../../step-order";
 import { objIndexedSprite } from "../../utils/obj-indexed-sprite";
 
 const txs = Tx.Furniture.Net.Boombox.split({ count: 2 });
@@ -50,14 +52,8 @@ export function objEsotericNetToyBoombox(provider: objNetToy.ToyStateProvider) {
                 yield self.mxnBpm.onMeasureChange;
             }
         })
-        .coro(function* () {
-            while (true) {
-                yield () => provider() % 2 === 1;
-                // TODO sfx
-                Jukebox.applyGainRamp(mzk, 0, 100);
-                yield () => provider() % 2 === 0;
-                // TODO sfx
-                Jukebox.applyGainRamp(mzk, 1, 100);
-            }
-        });
+        .step(() => {
+            const target = provider() % 2 === 0 ? 1 : 0;
+            Jukebox.applyGainRamp(mzk, approachLinear(Jukebox.currentGain, target, 0.1), 14);
+        }, StepOrder.BeforeCamera);
 }

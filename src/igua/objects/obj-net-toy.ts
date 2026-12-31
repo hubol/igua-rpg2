@@ -13,6 +13,7 @@ import { mxnInteract } from "../mixins/mxn-interact";
 import { mxnYell } from "../mixins/mxn-yell";
 import { IguaClient } from "../net/igua-client";
 import { objEsotericNetToyBoombox } from "./esoteric/net-toy/obj-esoteric-net-toy-boombox";
+import { StepOrder } from "./step-order";
 
 type NetToyVariantFactory = (provider: objNetToy.ToyStateProvider) => DisplayObject;
 const variantFactories: Array<NetToyVariantFactory> = [
@@ -86,7 +87,6 @@ function createObjNetToyNoisemaker(args: mxnNetToyNoisemaker.Args) {
             .anchored(0.5, 1)
             .mixin(mxnYell)
             .coro(function* (self) {
-                yield sleepf(2);
                 while (true) {
                     yield onPrimitiveMutate(provider);
                     self.play(args.sfx);
@@ -96,7 +96,7 @@ function createObjNetToyNoisemaker(args: mxnNetToyNoisemaker.Args) {
                         yield sleepf(3);
                     }
                 }
-            });
+            }, StepOrder.BeforeCamera);
 }
 
 namespace mxnNetToyNoisemaker {
