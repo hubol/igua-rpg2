@@ -20,7 +20,7 @@ export function objEsotericNetToyBoombox(provider: objNetToy.ToyStateProvider) {
     return objIndexedSprite(txs)
         .anchored(0.5, 1)
         .mixin(mxnPhysics, { gravity: 0.1, physicsRadius: 8, physicsOffset: [0, -8] })
-        .mixin(mxnBpm, { mzk, bpm: 120, measureLength: 1 / 8 })
+        .mixin(mxnBpm, { mzk, bpm: 93, measureLength: 1 / 8 })
         .coro(function* (self) {
             let i = 0;
             while (true) {
