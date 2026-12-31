@@ -2,6 +2,7 @@ import { Environment } from "../../lib/environment";
 import { Logger } from "../../lib/game-engine/logger";
 import { Integer, Unit } from "../../lib/math/number-alias-types";
 import { VectorSimple } from "../../lib/math/vector-type";
+import { range } from "../../lib/range";
 import { RethrownError } from "../../lib/rethrown-error";
 import { Null } from "../../lib/types/null";
 import { DataItem } from "../data/data-item";
@@ -49,6 +50,10 @@ export class IguaClient {
             this._send({ type: "join", roomId: this._roomId, iguanaLooks: Rpg.character.looks });
         });
     }
+
+    static readonly consts = {
+        toyStatesCount: 16,
+    } as const;
 
     private get _isSocketOpen() {
         return this._socket.readyState === WebSocket.OPEN;
@@ -113,6 +118,10 @@ export class IguaClient {
         return transaction;
     }
 
+    playWithToy(toyId: Integer) {
+        this._send({ type: "toy_play", toyId });
+    }
+
     private _send(message: IguaNet.Message.FromClient) {
         if (this._isSocketOpen) {
             this._socket.send(JSON.stringify(message));
@@ -127,12 +136,14 @@ export class IguaClient {
         iguanas: [],
         iguanaLooks: {},
         giftItem: null,
+        toyStates: range(IguaClient.consts.toyStatesCount).map(() => 0),
     };
 
     private static readonly _offlineRoom: IguaClient.Room.Public = Object.seal({
         time: Number.MIN_SAFE_INTEGER,
         iguanas: [],
         giftItem: null,
+        toyStates: range(IguaClient.consts.toyStatesCount).map(() => 0),
     });
 
     static sanitizeItem(item: IguaNet.Model.Item | null): RpgInventory.Item | null {
@@ -164,6 +175,7 @@ export class IguaClient {
             iguanas: this._room.iguanas
                 .filter((iguana) => iguana.id in this._room.iguanaLooks)
                 .map((iguana) => ({ ...iguana, looks: this._room.iguanaLooks[iguana.id] })),
+            toyStates: this._room.toyStates,
         };
     }
 
@@ -174,6 +186,7 @@ export class IguaClient {
             this._room.giftItem = IguaClient.sanitizeItem(message.giftItem);
             this._room.iguanas = message.iguanas;
             this._room.iguanaLooks = message.iguanaLooks;
+            this._room.toyStates = message.toyStates;
         }
 
         if (message.type === "iguana_identify") {
@@ -199,6 +212,9 @@ export class IguaClient {
             }
 
             this._room.giftItem = IguaClient.sanitizeItem(message.giftItem);
+            for (let i = 0; i < IguaClient.consts.toyStatesCount; i++) {
+                this._room.toyStates[i] = message.toyStates[i];
+            }
 
             return;
         }
@@ -247,6 +263,7 @@ export namespace IguaClient {
         interface Common {
             time: Integer;
             giftItem: RpgInventory.Item | null;
+            toyStates: Integer[];
         }
 
         export interface Public extends Common {

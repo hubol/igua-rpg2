@@ -40,9 +40,19 @@ export namespace IguaNet {
             export interface GiftTake {
                 type: "gift_take";
             }
+
+            export interface ToyPlay {
+                type: "toy_play";
+                toyId: number;
+            }
         }
 
-        export type FromClient = FromClient.Join | FromClient.Iguana | FromClient.GiftOffer | FromClient.GiftTake;
+        export type FromClient =
+            | FromClient.Join
+            | FromClient.Iguana
+            | FromClient.GiftOffer
+            | FromClient.GiftTake
+            | FromClient.ToyPlay;
 
         export namespace FromServer {
             export interface RoomBroadcast {
@@ -50,6 +60,7 @@ export namespace IguaNet {
                 time: number;
                 giftItem: Model.Item | null;
                 iguanas: RoomBroadcast.Iguana[];
+                toyStates: number[];
             }
 
             export interface RoomAccepted {
@@ -58,6 +69,7 @@ export namespace IguaNet {
                 giftItem: Model.Item | null;
                 iguanas: RoomBroadcast.Iguana[];
                 iguanaLooks: Record<number, Looks>;
+                toyStates: number[];
             }
 
             export interface IguanaIdentify {

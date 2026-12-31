@@ -1,0 +1,88 @@
+import { DisplayObject, Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
+import { Tx } from "../../assets/textures";
+import { Sound } from "../../lib/game-engine/audio/sound";
+import { Logger } from "../../lib/game-engine/logger";
+import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
+import { sleepf } from "../../lib/game-engine/routines/sleep";
+import { SceneLocal } from "../../lib/game-engine/scene-local";
+import { cyclic } from "../../lib/math/number";
+import { Integer } from "../../lib/math/number-alias-types";
+import { Null } from "../../lib/types/null";
+import { mxnInteract } from "../mixins/mxn-interact";
+import { mxnYell } from "../mixins/mxn-yell";
+import { IguaClient } from "../net/igua-client";
+
+type ToyStateProvider = () => Integer;
+type NetToyVariantFactory = (provder: ToyStateProvider) => DisplayObject;
+const variantFactories: Array<NetToyVariantFactory> = [
+    (provider) =>
+        Sprite.from(Tx.Foliage.Bush0)
+            .mixin(mxnNetToyNoisemaker, {
+                message: "Whoa!",
+                provider,
+                sfx: Sfx.Collect.Equipment,
+            }),
+];
+
+const CtxNetToyIdCounter = new SceneLocal(() => ({ nextId: 0 }), "CtxNetToyIdCounter");
+
+export function objNetToy(variantId: Integer) {
+    const netToyId = CtxNetToyIdCounter.value.nextId++;
+    let state = 0;
+
+    let isNetToyIdOk = netToyId < IguaClient.consts.toyStatesCount;
+
+    if (!isNetToyIdOk) {
+        Logger.logMisconfigurationError("objNetToy", new Error("netToyId exceeds range"), { netToyId, variantId });
+    }
+
+    const api = {
+        client: Null<IguaClient>(),
+    };
+
+    function isClientOk(value: IguaClient | null): value is IguaClient {
+        return Boolean(isNetToyIdOk && value?.isOnline);
+    }
+
+    function playWithToy() {
+        if (isClientOk(api.client)) {
+            state = api.client.room.toyStates[netToyId];
+            api.client.playWithToy(netToyId);
+        }
+
+        state += 1;
+    }
+
+    const factory = variantFactories[cyclic(Math.round(variantId), 0, variantFactories.length)];
+
+    return factory(() => Math.max(isClientOk(api.client) ? api.client.room.toyStates[netToyId] : 0, state))
+        .merge({ objNetToy: api })
+        .mixin(mxnInteract, playWithToy)
+        .track(objNetToy);
+}
+
+function mxnNetToyNoisemaker(obj: DisplayObject, args: mxnNetToyNoisemaker.Args) {
+    return obj
+        .mixin(mxnYell)
+        .coro(function* (self) {
+            yield sleepf(2);
+            while (true) {
+                yield onPrimitiveMutate(args.provider);
+                self.play(args.sfx);
+                self.mxnYell.yell(args.message);
+                for (let i = 0; i < 4; i++) {
+                    self.x += i % 2 === 0 ? 1 : -1;
+                    yield sleepf(3);
+                }
+            }
+        });
+}
+
+namespace mxnNetToyNoisemaker {
+    export interface Args {
+        provider: ToyStateProvider;
+        sfx: Sound;
+        message: string;
+    }
+}

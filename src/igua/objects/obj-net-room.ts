@@ -1,4 +1,5 @@
 import { AlphaFilter, DisplayObject } from "pixi.js";
+import { Instances } from "../../lib/game-engine/instances";
 import { interp } from "../../lib/game-engine/routines/interp";
 import { Integer } from "../../lib/math/number-alias-types";
 import { distance } from "../../lib/math/vector";
@@ -13,6 +14,7 @@ import { mxnSpeaker } from "../mixins/mxn-speaker";
 import { IguaClient } from "../net/igua-client";
 import { SceneChanger } from "../systems/scene-changer";
 import { ObjIguanaLocomotive, objIguanaLocomotive } from "./obj-iguana-locomotive";
+import { objNetToy } from "./obj-net-toy";
 import { playerObj } from "./obj-player";
 
 export function objNetRoom(client: IguaClient, offlineSceneChanger: SceneChanger) {
@@ -33,6 +35,10 @@ export function objNetRoom(client: IguaClient, offlineSceneChanger: SceneChanger
                     playerObj.sparklesPerFrame > 0,
                     playerObj.mxnIguanaSprites.isRobotic,
                 );
+            }
+
+            for (const netToyObj of Instances(objNetToy)) {
+                netToyObj.objNetToy.client = client;
             }
         })
         .step(() => {
