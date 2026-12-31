@@ -170,6 +170,7 @@ export namespace OgmoEntities {
   export type EnemyStupid = OgmoFactory.EntityBase<{ variant: "level0" | "level1"; name: string; depth: number }>;
   export type HomunculusNpc = OgmoFactory.EntityBase<{ variantId: "Flame" | "Earth" | "Forest" | "Water" | "Light" | "Skies"; name: string; depth: number }>;
   export type EnemyPuller = OgmoFactory.EntityBase<{ variant: "level0"; name: string; depth: number }>;
+  export type NetToy = OgmoFactory.EntityBase<{ variantId: number; name: string; depth: number }>;
 }
 
 export interface OgmoEntityResolverBase {
@@ -228,4 +229,5 @@ export interface OgmoEntityResolverBase {
   EnemyStupid: (entity: OgmoEntities.EnemyStupid) => unknown;
   HomunculusNpc: (entity: OgmoEntities.HomunculusNpc) => unknown;
   EnemyPuller: (entity: OgmoEntities.EnemyPuller) => unknown;
+  NetToy: (entity: OgmoEntities.NetToy) => unknown;
 }

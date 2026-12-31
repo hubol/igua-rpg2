@@ -1,4 +1,4 @@
-import { DisplayObject, Sprite } from "pixi.js";
+import { DisplayObject, Sprite, Texture } from "pixi.js";
 import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { Sound } from "../../lib/game-engine/audio/sound";
@@ -16,13 +16,26 @@ import { IguaClient } from "../net/igua-client";
 type ToyStateProvider = () => Integer;
 type NetToyVariantFactory = (provder: ToyStateProvider) => DisplayObject;
 const variantFactories: Array<NetToyVariantFactory> = [
-    (provider) =>
-        Sprite.from(Tx.Foliage.Bush0)
-            .mixin(mxnNetToyNoisemaker, {
-                message: "Whoa!",
-                provider,
-                sfx: Sfx.Collect.Equipment,
-            }),
+    createObjNetToyNoisemaker({
+        message: "Happy!",
+        sfx: Sfx.Esoteric.Net.Toy.Happy,
+        tx: Tx.Furniture.Net.Happy,
+    }),
+    createObjNetToyNoisemaker({
+        message: "Sad!",
+        sfx: Sfx.Esoteric.Net.Toy.Sad,
+        tx: Tx.Furniture.Net.Sad,
+    }),
+    createObjNetToyNoisemaker({
+        message: "Shake!",
+        sfx: Sfx.Esoteric.Net.Toy.Maraca,
+        tx: Tx.Furniture.Net.Maraca,
+    }),
+    createObjNetToyNoisemaker({
+        message: "Bang!",
+        sfx: Sfx.Esoteric.Net.Toy.Snare,
+        tx: Tx.Furniture.Net.SnareDrum,
+    }),
 ];
 
 const CtxNetToyIdCounter = new SceneLocal(() => ({ nextId: 0 }), "CtxNetToyIdCounter");
@@ -62,26 +75,28 @@ export function objNetToy(variantId: Integer) {
         .track(objNetToy);
 }
 
-function mxnNetToyNoisemaker(obj: DisplayObject, args: mxnNetToyNoisemaker.Args) {
-    return obj
-        .mixin(mxnYell)
-        .coro(function* (self) {
-            yield sleepf(2);
-            while (true) {
-                yield onPrimitiveMutate(args.provider);
-                self.play(args.sfx);
-                self.mxnYell.yell(args.message);
-                for (let i = 0; i < 4; i++) {
-                    self.x += i % 2 === 0 ? 1 : -1;
-                    yield sleepf(3);
+function createObjNetToyNoisemaker(args: mxnNetToyNoisemaker.Args) {
+    return (provider: ToyStateProvider) =>
+        Sprite.from(args.tx)
+            .anchored(0.5, 1)
+            .mixin(mxnYell)
+            .coro(function* (self) {
+                yield sleepf(2);
+                while (true) {
+                    yield onPrimitiveMutate(provider);
+                    self.play(args.sfx);
+                    self.mxnYell.yell(args.message);
+                    for (let i = 0; i < 4; i++) {
+                        self.x += i % 2 === 0 ? 1 : -1;
+                        yield sleepf(3);
+                    }
                 }
-            }
-        });
+            });
 }
 
 namespace mxnNetToyNoisemaker {
     export interface Args {
-        provider: ToyStateProvider;
+        tx: Texture;
         sfx: Sound;
         message: string;
     }

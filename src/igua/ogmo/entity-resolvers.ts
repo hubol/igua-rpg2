@@ -40,6 +40,7 @@ import { objIguanaNpc } from "../objects/obj-iguana-npc";
 import { objIguanaNpcPatrolMarker } from "../objects/obj-iguana-npc-patrol-marker";
 import { objIntelligenceBackground } from "../objects/obj-intelligence-background";
 import { objIntelligenceSign } from "../objects/obj-intelligence-sign";
+import { objNetToy } from "../objects/obj-net-toy";
 import { createPlayerObj, playerObj } from "../objects/obj-player";
 import { objSafeMarker } from "../objects/obj-safe-marker";
 import { objSign } from "../objects/obj-sign";
@@ -166,6 +167,7 @@ export const OgmoEntityResolvers = {
     OutOfOrderSign: objEsotericOutOfOrderSign,
     HomunculusNpc: (entity: OgmoEntities.HomunculusNpc) => objCharacterHomunculus(entity.values.variantId),
     ProjectileOkRegion: objEnvironmentProjectileOkRegion,
+    NetToy: (entity: OgmoEntities.NetToy) => objNetToy(entity.values.variantId),
 };
 
 const __checkedOgmoEntityResolvers: OgmoEntityResolverBase = OgmoEntityResolvers;

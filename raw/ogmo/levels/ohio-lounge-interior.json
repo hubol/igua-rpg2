@@ -423,6 +423,46 @@
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnOhioLoungeExterior", "checkpointName": "from3", "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 5,
+          "_eid": "68541211",
+          "x": 64,
+          "y": 256,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 0, "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 6,
+          "_eid": "68541211",
+          "x": 132,
+          "y": 256,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 1, "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 7,
+          "_eid": "68541211",
+          "x": 196,
+          "y": 171,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 3, "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 8,
+          "_eid": "68541211",
+          "x": 236,
+          "y": 107,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 2, "name": "", "depth": 0}
         }
       ]
     },
@@ -1125,7 +1165,8 @@
           "texture": "terrain/distant/intelligence tower.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 422,
@@ -1150,7 +1191,8 @@
           "texture": "terrain/distant/hill mountain xl.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 150,
@@ -1162,7 +1204,8 @@
           "texture": "stone/brick rows 3 b.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 95,
@@ -1174,7 +1217,8 @@
           "texture": "stone/brick rows 3 b.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 150,
@@ -1186,7 +1230,8 @@
           "texture": "stone/brick rows 3 b.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 99,
@@ -1198,7 +1243,8 @@
           "texture": "stone/brick rows 3 b.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 78,
@@ -1223,7 +1269,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 91,
@@ -1235,7 +1282,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": -13,
@@ -1247,7 +1295,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -1272,7 +1321,8 @@
           "texture": "terrain/distant/hill mountain xl.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": -2,
@@ -1375,7 +1425,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 519,
@@ -1387,7 +1438,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 453,
@@ -1399,7 +1451,8 @@
           "texture": "stone/salt 68px.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
