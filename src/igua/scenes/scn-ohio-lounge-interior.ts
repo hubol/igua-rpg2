@@ -8,7 +8,6 @@ import { mxnBoilTextureIndex } from "../mixins/mxn-boil-texture-index";
 import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { IguaClient } from "../net/igua-client";
 import { objNetRoom } from "../objects/obj-net-room";
-import { objNetToy } from "../objects/obj-net-toy";
 import { CtxTerrainPipe } from "../objects/obj-terrain";
 import { objIndexedSprite } from "../objects/utils/obj-indexed-sprite";
 import { SceneChanger } from "../systems/scene-changer";
@@ -35,10 +34,6 @@ export function scnOhioLoungeInterior(client?: IguaClient) {
     if (!client) {
         return;
     }
-
-    objNetToy(9)
-        .at(lvl.SignRegion)
-        .show();
 
     const offlineSceneChanger = SceneChanger.create({
         sceneName: scnOhioLoungeExterior.name,
