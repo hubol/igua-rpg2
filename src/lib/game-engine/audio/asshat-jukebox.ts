@@ -25,6 +25,10 @@ export class AsshatJukebox {
         return this._nowPlaying?.track ?? null;
     }
 
+    get currentGain() {
+        return this._nowPlaying?.instance?.gain ?? 0;
+    }
+
     getEstimatedPlayheadPosition(track: MusicTrack) {
         if (this._nowPlaying?.track !== track) {
             return 0;

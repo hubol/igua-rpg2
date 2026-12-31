@@ -12,9 +12,9 @@ import { Null } from "../../lib/types/null";
 import { mxnInteract } from "../mixins/mxn-interact";
 import { mxnYell } from "../mixins/mxn-yell";
 import { IguaClient } from "../net/igua-client";
+import { objEsotericNetToyBoombox } from "./esoteric/net-toy/obj-esoteric-net-toy-boombox";
 
-type ToyStateProvider = () => Integer;
-type NetToyVariantFactory = (provder: ToyStateProvider) => DisplayObject;
+type NetToyVariantFactory = (provider: objNetToy.ToyStateProvider) => DisplayObject;
 const variantFactories: Array<NetToyVariantFactory> = [
     createObjNetToyNoisemaker({
         message: "Happy!",
@@ -36,6 +36,7 @@ const variantFactories: Array<NetToyVariantFactory> = [
         sfx: Sfx.Esoteric.Net.Toy.Snare,
         tx: Tx.Furniture.Net.SnareDrum,
     }),
+    objEsotericNetToyBoombox,
 ];
 
 const CtxNetToyIdCounter = new SceneLocal(() => ({ nextId: 0 }), "CtxNetToyIdCounter");
@@ -75,8 +76,12 @@ export function objNetToy(variantId: Integer) {
         .track(objNetToy);
 }
 
+export namespace objNetToy {
+    export type ToyStateProvider = () => Integer;
+}
+
 function createObjNetToyNoisemaker(args: mxnNetToyNoisemaker.Args) {
-    return (provider: ToyStateProvider) =>
+    return (provider: objNetToy.ToyStateProvider) =>
         Sprite.from(args.tx)
             .anchored(0.5, 1)
             .mixin(mxnYell)
