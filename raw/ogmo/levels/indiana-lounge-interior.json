@@ -613,7 +613,8 @@
           "texture": "shapes/confetti18x8.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         }
       ],
       "folder": "../textures"
@@ -813,6 +814,16 @@
           "originX": 10,
           "originY": 19,
           "values": {"variantId": 6, "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 2,
+          "_eid": "68541211",
+          "x": 123,
+          "y": 226,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 7, "name": "", "depth": 0}
         }
       ]
     },
@@ -1187,7 +1198,8 @@
           "texture": "furniture/chalkboard 1.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": ""}
+          "values": {"name": ""},
+          "groupName": null
         },
         {
           "x": 430,
@@ -1212,7 +1224,8 @@
           "texture": "furniture/chalkboard mask.png",
           "originX": 0.5,
           "originY": 0.5,
-          "values": {"name": "ChalkboardMask"}
+          "values": {"name": "ChalkboardMask"},
+          "groupName": null
         },
         {
           "x": 345,
@@ -1221,6 +1234,31 @@
           "scaleY": 1,
           "rotation": 90,
           "tint": "#82dcb1",
+          "texture": "shapes/confetti18x8.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 124,
+          "y": 228,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#590a0a",
+          "texture": "shapes/confetti18x8.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 117,
+          "y": 226,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#590a0a",
           "texture": "shapes/confetti18x8.png",
           "originX": 0.5,
           "originY": 0.5,
