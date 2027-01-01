@@ -7,6 +7,7 @@ import { ZIndex } from "../core/scene/z-index";
 import { mxnBoilTextureIndex } from "../mixins/mxn-boil-texture-index";
 import { mxnSinePivot } from "../mixins/mxn-sine-pivot";
 import { IguaClient } from "../net/igua-client";
+import { objNetGift } from "../objects/obj-net-gift";
 import { objNetRoom } from "../objects/obj-net-room";
 import { CtxTerrainPipe } from "../objects/obj-terrain";
 import { objIndexedSprite } from "../objects/utils/obj-indexed-sprite";
@@ -40,4 +41,5 @@ export function scnOhioLoungeInterior(client?: IguaClient) {
         checkpointName: "fromLoungeOffline",
     });
     objNetRoom(client, offlineSceneChanger).show();
+    objNetGift(client).at(lvl.NetOfferMarker).show();
 }

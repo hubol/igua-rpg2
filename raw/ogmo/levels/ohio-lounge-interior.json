@@ -16,7 +16,19 @@
       "gridCellHeight": 8,
       "gridCellsX": 74,
       "gridCellsY": 40,
-      "entities": []
+      "entities": [
+        {
+          "name": "Marker",
+          "id": 0,
+          "_eid": "73148747",
+          "x": 498,
+          "y": 120,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#00ff00",
+          "values": {"name": "NetOfferMarker", "depth": 0}
+        }
+      ]
     },
     {
       "name": "RegionEntities",
@@ -234,6 +246,18 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": "WaveGroup"
+        },
+        {
+          "x": 462,
+          "y": -32,
+          "scaleX": 14,
+          "scaleY": 20,
+          "rotation": -13.725907852259356,
+          "tint": "#ffffff",
+          "texture": "light/stage 8.png",
+          "originX": 0.5,
+          "originY": 0,
+          "values": {"name": "Light"}
         }
       ],
       "folder": "../textures"
@@ -985,6 +1009,59 @@
           "y": 233,
           "width": 20,
           "values": {"name": "", "visible": true, "depth": 0}
+        },
+        {
+          "name": "PipeSlope",
+          "id": 19,
+          "_eid": "95781942",
+          "x": 464,
+          "y": 124,
+          "width": 32,
+          "height": 12,
+          "flippedX": false,
+          "values": {"name": "", "depth": 0, "visible": false}
+        },
+        {
+          "name": "PipeSlope",
+          "id": 20,
+          "_eid": "95781942",
+          "x": 440,
+          "y": 136,
+          "width": 24,
+          "height": 24,
+          "flippedX": false,
+          "values": {"name": "", "depth": 0, "visible": false}
+        },
+        {
+          "name": "Pipe",
+          "id": 21,
+          "_eid": "95769929",
+          "x": 496,
+          "y": 124,
+          "width": 24,
+          "values": {"name": "", "visible": false, "depth": 0}
+        },
+        {
+          "name": "PipeSlope",
+          "id": 22,
+          "_eid": "95781942",
+          "x": 520,
+          "y": 124,
+          "width": 32,
+          "height": 12,
+          "flippedX": true,
+          "values": {"name": "", "depth": 0, "visible": false}
+        },
+        {
+          "name": "PipeSlope",
+          "id": 23,
+          "_eid": "95781942",
+          "x": 552,
+          "y": 136,
+          "width": 24,
+          "height": 24,
+          "flippedX": true,
+          "values": {"name": "", "depth": 0, "visible": false}
         }
       ]
     },
