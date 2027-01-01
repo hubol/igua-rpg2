@@ -164,7 +164,7 @@ export function scnOhioCasino() {
                             Rpg.wallet.earn("bone_dusts", 1);
                         }
 
-                        yield sleepf(Math.max(3, 15 - i * 0.5));
+                        yield sleepf(Math.max(1, 10 - i));
                     }
 
                     self.objChararcterGuardianCat.frontLegsRaised = false;

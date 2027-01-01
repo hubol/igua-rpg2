@@ -470,13 +470,13 @@ const ranks = {
     level7: RpgEnemyRank.create({
         loot: {
             tier0: [
+                { kind: "pocket_item", id: "OreRainbow", count: 1, weight: 50 },
                 { kind: "pocket_item", id: "OreRainbow", count: 2, weight: 50 },
-                { kind: "pocket_item", id: "OreRainbow", count: 4, weight: 50 },
             ],
             tier1: [
-                { kind: "pocket_item", id: "OreRainbow", count: 2, weight: 80 },
-                { kind: "pocket_item", id: "OreRainbow", count: 4, weight: 10 },
-                { kind: "pocket_item", id: "OreRainbow", count: 8, weight: 7 },
+                { kind: "pocket_item", id: "OreRainbow", count: 1, weight: 80 },
+                { kind: "pocket_item", id: "OreRainbow", count: 2, weight: 10 },
+                { kind: "pocket_item", id: "OreRainbow", count: 3, weight: 7 },
                 { kind: "quest_complete", id: "Illinois.Slayer.0", weight: 3 },
             ],
         },
