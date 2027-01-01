@@ -14,6 +14,7 @@ import { mxnYell } from "../mixins/mxn-yell";
 import { IguaClient } from "../net/igua-client";
 import { objEsotericNetToyBoombox } from "./esoteric/net-toy/obj-esoteric-net-toy-boombox";
 import { objEsotericNetToyFlower } from "./esoteric/net-toy/obj-esoteric-net-toy-flower";
+import { objEsotericNetToyLetter } from "./esoteric/net-toy/obj-esoteric-net-toy-letter";
 import { StepOrder } from "./step-order";
 
 type NetToyVariantFactory = (provider: objNetToy.ToyStateProvider) => DisplayObject;
@@ -40,6 +41,7 @@ const variantFactories: Array<NetToyVariantFactory> = [
     }),
     objEsotericNetToyBoombox,
     objEsotericNetToyFlower,
+    objEsotericNetToyLetter,
 ];
 
 const CtxNetToyIdCounter = new SceneLocal(() => ({ nextId: 0 }), "CtxNetToyIdCounter");

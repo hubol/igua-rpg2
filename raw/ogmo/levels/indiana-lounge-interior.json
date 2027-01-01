@@ -602,6 +602,18 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 403,
+          "y": 250,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "shapes/confetti18x8.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
@@ -781,7 +793,28 @@
       "gridCellHeight": 8,
       "gridCellsX": 64,
       "gridCellsY": 35,
-      "entities": []
+      "entities": [
+        {
+          "name": "NetToy",
+          "id": 0,
+          "_eid": "68541211",
+          "x": 363,
+          "y": 226,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 6, "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 1,
+          "_eid": "68541211",
+          "x": 395,
+          "y": 226,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 6, "name": "", "depth": 0}
+        }
+      ]
     },
     {
       "name": "BackgroundDecals",
@@ -863,19 +896,6 @@
           "y": 146,
           "scaleX": 1,
           "scaleY": 1,
-          "rotation": 0,
-          "tint": "#590a0a",
-          "texture": "town/ball/brick1.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 382,
-          "y": 212,
-          "scaleX": 1,
-          "scaleY": -1,
           "rotation": 0,
           "tint": "#590a0a",
           "texture": "town/ball/brick1.png",
@@ -1156,6 +1176,55 @@
           "originY": 0.5,
           "values": {"name": ""},
           "groupName": null
+        },
+        {
+          "x": 379,
+          "y": 210,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "furniture/chalkboard 1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
+        },
+        {
+          "x": 430,
+          "y": 156,
+          "scaleX": 1,
+          "scaleY": -1,
+          "rotation": 0,
+          "tint": "#590a0a",
+          "texture": "town/ball/brick1.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""},
+          "groupName": null
+        },
+        {
+          "x": 379,
+          "y": 206,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "tint": "#ffffff",
+          "texture": "furniture/chalkboard mask.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": "ChalkboardMask"}
+        },
+        {
+          "x": 345,
+          "y": 224,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 90,
+          "tint": "#82dcb1",
+          "texture": "shapes/confetti18x8.png",
+          "originX": 0.5,
+          "originY": 0.5,
+          "values": {"name": ""}
         }
       ],
       "folder": "../textures"
