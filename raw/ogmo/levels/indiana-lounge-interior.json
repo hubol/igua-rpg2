@@ -137,6 +137,8 @@
           "_eid": "88296692",
           "x": 56,
           "y": 56,
+          "width": 34,
+          "height": 48,
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnIndianaLoungeExterior", "checkpointName": "fromLoungeRight", "name": "", "depth": 0}
@@ -147,9 +149,31 @@
           "_eid": "88296692",
           "x": 416,
           "y": 56,
+          "width": 34,
+          "height": 48,
           "originX": 0,
           "originY": -2,
           "values": {"sceneName": "scnIndianaLoungeExterior", "checkpointName": "fromLoungeLeft", "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 2,
+          "_eid": "68541211",
+          "x": 68,
+          "y": 180,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 5, "name": "", "depth": 0}
+        },
+        {
+          "name": "NetToy",
+          "id": 3,
+          "_eid": "68541211",
+          "x": 328,
+          "y": 130,
+          "originX": 10,
+          "originY": 19,
+          "values": {"variantId": 5, "name": "", "depth": 0}
         }
       ]
     },
@@ -424,19 +448,6 @@
           "groupName": null
         },
         {
-          "x": 328,
-          "y": 123,
-          "scaleX": 1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffb800",
-          "texture": "foliage/flower 22.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
           "x": 67,
           "y": 193,
           "scaleX": 1,
@@ -457,19 +468,6 @@
           "rotation": 0,
           "tint": "#2b5219",
           "texture": "foliage/leaf 14.png",
-          "originX": 0.5,
-          "originY": 0.5,
-          "values": {"name": ""},
-          "groupName": null
-        },
-        {
-          "x": 67,
-          "y": 171,
-          "scaleX": -1,
-          "scaleY": 1,
-          "rotation": 0,
-          "tint": "#ffb800",
-          "texture": "foliage/flower 22.png",
           "originX": 0.5,
           "originY": 0.5,
           "values": {"name": ""},
@@ -1165,6 +1163,18 @@
     {
       "name": "ParallaxDecals",
       "_eid": "17093961",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 64,
+      "gridCellsY": 35,
+      "decals": [],
+      "folder": "../textures"
+    },
+    {
+      "name": "ParallaxFarDecals",
+      "_eid": "79996540",
       "offsetX": 0,
       "offsetY": 0,
       "gridCellWidth": 8,
