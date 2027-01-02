@@ -89,7 +89,7 @@ function getMaxMidairJumpsCount() {
 }
 
 const filterVulnerableObjs = (obj: MxnRpgStatus) => obj.status.faction !== "player";
-const filterSpecialSignObjs = (obj: ObjSign) => obj.isSpecial;
+const filterSpecialSignObjs = (obj: ObjSign) => obj.isSpecial && obj.interact.enabled;
 
 function objPlayer(looks: IguanaLooks.Serializable) {
     const iguanaLocomotiveObj = objIguanaLocomotive(looks);
