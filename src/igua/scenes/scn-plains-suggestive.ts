@@ -1,27 +1,26 @@
 import { Lvl, LvlType } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
-import { sleepf } from "../../lib/game-engine/routines/sleep";
 import { Jukebox } from "../core/igua-audio";
 import { dramaShop } from "../drama/drama-shop";
 import { show } from "../drama/show";
+import { mxnFxDisplacement } from "../mixins/effects/mxn-fx-displacement";
 import { mxnBoilPivot } from "../mixins/mxn-boil-pivot";
 import { mxnCutscene } from "../mixins/mxn-cutscene";
 import { mxnSpeaker } from "../mixins/mxn-speaker";
 import { mxnWeightedPedestalMask } from "../mixins/mxn-weighted-pedestal-mask";
-import { playerObj } from "../objects/obj-player";
-import { Rpg } from "../rpg/rpg";
 
 export function scnPlainsSuggestive() {
     Jukebox.play(Mzk.HomeFine);
     const lvl = Lvl.PlainsSuggestive();
-    // playerObj.coro(function* () {
-    //     yield sleepf(3);
-    //     playerObj.at(lvl.test);
-    // });
-    // Rpg.inventory.equipment.receive("IqIndicator");
 
     enrichDevilBoneMan(lvl);
     enrichWeightedPedestal(lvl);
+    enrichFlags(lvl);
+}
+
+function enrichFlags(lvl: LvlType.PlainsSuggestive) {
+    const flagObjs = [lvl.FlagLeft, lvl.FlagRight];
+    flagObjs.forEach(obj => obj.mixin(mxnFxDisplacement, { mode: "step", rate: 0.2, scale: 9 }));
 }
 
 function enrichWeightedPedestal(lvl: LvlType.PlainsSuggestive) {

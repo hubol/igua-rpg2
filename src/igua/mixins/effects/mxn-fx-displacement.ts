@@ -6,7 +6,7 @@ import { layers, scene } from "../../globals";
 interface MxnFxDisplacementArgs {
     rate: number;
     scale: number;
-    mode?: "boil" | "smooth";
+    mode?: "boil" | "smooth" | "step";
 }
 
 export function mxnFxDisplacement(obj: DisplayObject, args: MxnFxDisplacementArgs = { rate: 0.03, scale: 10 }) {
@@ -22,7 +22,7 @@ export function mxnFxDisplacement(obj: DisplayObject, args: MxnFxDisplacementArg
                         filter.destroy();
                     }
                 })
-                .show(layers.overlay as any as Container);
+                .show();
             const filter = new DisplacementFilter(displacementObj, args.scale);
             filter.padding = 10;
 
@@ -46,7 +46,10 @@ export function mxnFxDisplacement(obj: DisplayObject, args: MxnFxDisplacementArg
                 const seed = Rng.int(9999);
                 self
                     .step(() => {
-                        const time = seed + scene.ticker.ticks * args.rate;
+                        let time = seed + scene.ticker.ticks * args.rate;
+                        if (args.mode === "step") {
+                            time = Math.floor(time);
+                        }
                         displacementObj.position.at(0, 0).add(self, 1).add(time * 16, time * 16);
                     });
             }
