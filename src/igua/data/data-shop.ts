@@ -122,7 +122,7 @@ export namespace DataShop {
                 stocks: [
                     {
                         initialQuantity: 1,
-                        price: { currency: "valuables", deltaSold: 0, initial: 999 },
+                        price: { currency: "valuables", deltaSold: 0, initial: 150 },
                         product: { kind: "key_item", id: "BagOfSeeds" },
                     },
                     {

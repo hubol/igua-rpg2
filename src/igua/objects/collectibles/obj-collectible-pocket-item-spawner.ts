@@ -29,6 +29,7 @@ export function objCollectiblePocketItemSpawner(
     defaultItem: DataPocketItem.Id,
     variant: CtxPocketItemsValue["variant"],
     behavior: CtxPocketItemsValue["behavior"],
+    doesStartSpawned: boolean,
 ) {
     const obj = container()
         .track(objCollectiblePocketItemSpawner);
@@ -42,7 +43,9 @@ export function objCollectiblePocketItemSpawner(
         return itemObj = objCollectiblePocketItem[variant](item).at(position).show(obj);
     }
 
-    spawn();
+    if (doesStartSpawned) {
+        spawn();
+    }
 
     const spawnerObj = obj.merge({ spawn });
 

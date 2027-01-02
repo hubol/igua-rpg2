@@ -293,7 +293,7 @@
           "y": 1872,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -303,7 +303,7 @@
           "y": 1840,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -313,7 +313,7 @@
           "y": 1936,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -323,7 +323,7 @@
           "y": 2000,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -333,7 +333,7 @@
           "y": 2064,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -343,7 +343,7 @@
           "y": 1776,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -353,7 +353,7 @@
           "y": 1712,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -363,7 +363,7 @@
           "y": 1648,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "IntelligenceSign",

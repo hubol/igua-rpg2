@@ -270,7 +270,8 @@ function enrichMechanicalIdol(lvl: LvlType.NewBalltown) {
                 return `                             ${characters.join(" ")}`;
             }
 
-            const presentStarOnLastAsk = Rpg.quest("NewBalltown.Fanatic.FruitDelivery").timesCompleted >= 3;
+            const presentStarOnLastAsk = Rpg.quest("NewBalltown.Fanatic.FruitDelivery").peekCompletionReward()
+                ?.isExtended;
 
             for (let i = 0; i < characters.length; i++) {
                 const isLast = i === characters.length - 1;

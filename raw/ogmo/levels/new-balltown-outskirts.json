@@ -806,7 +806,7 @@
           "y": 144,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -816,7 +816,7 @@
           "y": 96,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -826,7 +826,7 @@
           "y": 120,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemA",
@@ -836,7 +836,7 @@
           "y": 87,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemB",
@@ -846,7 +846,7 @@
           "y": 183,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemB",
@@ -856,7 +856,7 @@
           "y": 138,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemB",
@@ -866,7 +866,7 @@
           "y": 103,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "EnemySuggestive",
@@ -900,6 +900,56 @@
           "originX": 15,
           "originY": 45,
           "values": {"count": 2, "seed": 879848479, "name": "", "depth": 0}
+        },
+        {
+          "name": "PocketableItemA",
+          "id": 40,
+          "_eid": "30330516",
+          "x": 379,
+          "y": 111,
+          "originX": 12,
+          "originY": 12,
+          "values": {"name": "", "depth": 0, "startsSpawned": false}
+        },
+        {
+          "name": "PocketableItemA",
+          "id": 41,
+          "_eid": "30330516",
+          "x": 419,
+          "y": 107,
+          "originX": 12,
+          "originY": 12,
+          "values": {"name": "", "depth": 0, "startsSpawned": false}
+        },
+        {
+          "name": "PocketableItemA",
+          "id": 42,
+          "_eid": "30330516",
+          "x": 515,
+          "y": 147,
+          "originX": 12,
+          "originY": 12,
+          "values": {"name": "", "depth": 0, "startsSpawned": false}
+        },
+        {
+          "name": "PocketableItemA",
+          "id": 43,
+          "_eid": "30330516",
+          "x": 499,
+          "y": 59,
+          "originX": 12,
+          "originY": 12,
+          "values": {"name": "", "depth": 0, "startsSpawned": false}
+        },
+        {
+          "name": "PocketableItemA",
+          "id": 44,
+          "_eid": "30330516",
+          "x": 563,
+          "y": 62,
+          "originX": 12,
+          "originY": 12,
+          "values": {"name": "", "depth": 0, "startsSpawned": false}
         }
       ]
     },

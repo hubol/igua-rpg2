@@ -18,8 +18,10 @@ export namespace DataQuest {
                 reward: {
                     kind: "in_order",
                     drops: [
-                        { kind: "potion", id: "RestoreHealth", count: 3 },
                         { kind: "potion", id: "RestoreHealth", count: 4 },
+                        { kind: "currency", id: "valuables", count: 70 },
+                        { kind: "potion", id: "RestoreHealth", count: 3 },
+                        { kind: "currency", id: "valuables", count: 60 },
                         { kind: "potion", id: "AttributeIntelligenceUp" },
                     ],
                     extend: {

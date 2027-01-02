@@ -291,7 +291,7 @@
           "y": 416,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "BallistaSpawner", "depth": 0}
+          "values": {"name": "BallistaSpawner", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemB",
@@ -301,7 +301,7 @@
           "y": 280,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "Idol",
@@ -322,7 +322,7 @@
           "y": 392,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemB",
@@ -332,7 +332,7 @@
           "y": 456,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "PocketableItemB",
@@ -342,7 +342,7 @@
           "y": 432,
           "originX": 12,
           "originY": 12,
-          "values": {"name": "", "depth": 0}
+          "values": {"name": "", "depth": 0, "startsSpawned": true}
         },
         {
           "name": "Sign",

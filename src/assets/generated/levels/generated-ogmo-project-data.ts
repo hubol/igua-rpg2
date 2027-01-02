@@ -21,8 +21,8 @@ export namespace OgmoEntities {
   export type Marker = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type Region = OgmoFactory.EntityBase<{ name: string; depth: number }>;
   export type GateHorizontal = OgmoFactory.EntityBase<{ sceneName: string; checkpointName: string; name: string; depth: number }>;
-  export type PocketableItemA = OgmoFactory.EntityBase<{ name: string; depth: number }>;
-  export type PocketableItemB = OgmoFactory.EntityBase<{ name: string; depth: number }>;
+  export type PocketableItemA = OgmoFactory.EntityBase<{ name: string; depth: number; startsSpawned: boolean }>;
+  export type PocketableItemB = OgmoFactory.EntityBase<{ name: string; depth: number; startsSpawned: boolean }>;
   export type GateVertical = OgmoFactory.EntityBase<{ sceneName: string; checkpointName: string; name: string; depth: number }>;
   export type GateMap = OgmoFactory.EntityBase<{ sceneName: string; checkpointName: string; name: string; depth: number; visible: boolean }> & { uid: number };
   export type EnemySuggestive = OgmoFactory.EntityBase<{ name: string; depth: number; variant: "level0" | "level1" | "level2" | "level3" | "level4"; safeTint: string }> & { uid: number };

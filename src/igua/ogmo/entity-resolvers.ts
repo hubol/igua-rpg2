@@ -106,6 +106,7 @@ export const OgmoEntityResolvers = {
             CtxPocketItems.value.pocketItemIds.typeA,
             CtxPocketItems.value.variant,
             CtxPocketItems.value.behavior,
+            entity.values.startsSpawned ?? true,
         ).at(entity, -1),
     "PocketableItemB": (entity: OgmoEntities.PocketableItemA) =>
         objCollectiblePocketItemSpawner(
@@ -113,6 +114,7 @@ export const OgmoEntityResolvers = {
             CtxPocketItems.value.pocketItemIds.typeB,
             CtxPocketItems.value.variant,
             CtxPocketItems.value.behavior,
+            entity.values.startsSpawned ?? true,
         ).at(entity, -1),
     EnemyBallon: objAngelBallon,
     EnemyBrick: (entity: OgmoEntities.EnemyBrick) => {

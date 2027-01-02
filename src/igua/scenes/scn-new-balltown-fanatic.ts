@@ -25,7 +25,7 @@ export function scnNewBalltownFanatic() {
 function enrichSecretSymbols(lvl: LvlType.NewBalltownFanatic) {
     function isRevealed(index: Integer) {
         const count = Rpg.quest("NewBalltown.Fanatic.FruitDelivery").timesCompleted;
-        return count > 0 && (count + 2) > index;
+        return count > index;
     }
 
     lvl.SecretSymbols.children.forEach((obj, i) => {
@@ -42,7 +42,7 @@ function enrichSecretSymbols(lvl: LvlType.NewBalltownFanatic) {
 }
 
 function enrichBallFruitFanaticNpc(lvl: LvlType.NewBalltownFanatic) {
-    const count = 5;
+    const count = 10;
     const quest = Rpg.quest("NewBalltown.Fanatic.FruitDelivery");
 
     lvl.BallFruitFanaticNpc.mixin(mxnCutscene, function* () {
