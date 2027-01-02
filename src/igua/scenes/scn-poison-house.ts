@@ -1,9 +1,7 @@
-import { DisplayObject } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
 import { NoAtlasTx } from "../../assets/no-atlas-textures";
 import { Tx } from "../../assets/textures";
-import { sleepf } from "../../lib/game-engine/routines/sleep";
 import { PseudoRng } from "../../lib/math/rng";
 import { Jukebox } from "../core/igua-audio";
 import { DramaInventory } from "../drama/drama-inventory";
@@ -19,10 +17,10 @@ import { playerObj } from "../objects/obj-player";
 import { CtxTerrainPipe } from "../objects/obj-terrain";
 import { Rpg } from "../rpg/rpg";
 import { RpgEconomy } from "../rpg/rpg-economy";
+import { TerrainAttributes } from "../systems/terrain-attributes";
 import { Search } from "../utils/search";
 
 export function scnPoisonHouse() {
-    // TODO song needs work
     Jukebox.play(Mzk.DealsFantastico);
     CtxTerrainPipe.value.texture = NoAtlasTx.Terrain.Pipe.Cloud0;
     CtxTerrainPipe.value.tint = 0x269715;
@@ -38,6 +36,9 @@ export function scnPoisonHouse() {
         .forEach(obj => obj.mixin(mxnSinePivot));
 
     lvl.LightStage8.mixin(mxnFxDisplacement, { rate: 0.02, scale: 16, mode: "smooth" });
+
+    [lvl.TrickySlope0, lvl.TrickySlope1, lvl.TrickySlope2, lvl.TrickySlope3]
+        .forEach(obj => obj.attributes = TerrainAttributes.Decorative);
 }
 
 function mxnIguanaNpcPoisonUser(obj: ObjIguanaNpc, prng: PseudoRng) {

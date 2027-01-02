@@ -629,7 +629,7 @@
           "flippedX": true,
           "flippedY": true,
           "tint": "#269715",
-          "values": {"name": "", "depth": 0, "visible": true}
+          "values": {"name": "TrickySlope0", "depth": 0, "visible": true}
         },
         {
           "name": "Slope",
@@ -668,7 +668,7 @@
           "flippedX": false,
           "flippedY": true,
           "tint": "#269715",
-          "values": {"name": "", "depth": 0, "visible": true}
+          "values": {"name": "TrickySlope1", "depth": 0, "visible": true}
         },
         {
           "name": "Slope",
@@ -759,7 +759,7 @@
           "flippedX": true,
           "flippedY": false,
           "tint": "#269715",
-          "values": {"name": "", "depth": 0, "visible": true}
+          "values": {"name": "TrickySlope2", "depth": 0, "visible": true}
         },
         {
           "name": "Slope",
@@ -785,7 +785,7 @@
           "flippedX": false,
           "flippedY": false,
           "tint": "#269715",
-          "values": {"name": "", "depth": 0, "visible": true}
+          "values": {"name": "TrickySlope3", "depth": 0, "visible": true}
         },
         {
           "name": "Slope",
@@ -969,6 +969,58 @@
           "y": 144,
           "width": 96,
           "values": {"name": "", "visible": true, "depth": 0}
+        },
+        {
+          "name": "Block",
+          "id": 32,
+          "_eid": "93117141",
+          "x": 24,
+          "y": 64,
+          "width": 24,
+          "height": 40,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#269715",
+          "values": {"name": "", "depth": 0, "visible": false}
+        },
+        {
+          "name": "Block",
+          "id": 33,
+          "_eid": "93117141",
+          "x": 464,
+          "y": 72,
+          "width": 24,
+          "height": 40,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#269715",
+          "values": {"name": "", "depth": 0, "visible": true}
+        },
+        {
+          "name": "Block",
+          "id": 34,
+          "_eid": "93117141",
+          "x": 24,
+          "y": 104,
+          "width": 16,
+          "height": 128,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#269715",
+          "values": {"name": "", "depth": 0, "visible": false}
+        },
+        {
+          "name": "Block",
+          "id": 35,
+          "_eid": "93117141",
+          "x": 464,
+          "y": 104,
+          "width": 16,
+          "height": 128,
+          "originX": 0,
+          "originY": 0,
+          "tint": "#269715",
+          "values": {"name": "", "depth": 0, "visible": false}
         }
       ]
     },
