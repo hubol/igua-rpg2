@@ -170,7 +170,9 @@ export namespace DataQuest {
                 },
             },
             "DarkEvilHole.Rescue": {
-                items: null,
+                items: {
+                    ropeKeyItem: { kind: "key_item", id: "RescueRope" },
+                },
                 flags: null,
                 reward: {
                     kind: "repeat",

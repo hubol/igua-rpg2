@@ -24,8 +24,6 @@ import { RpgInventory } from "../rpg/rpg-inventory";
 import { RpgQuest } from "../rpg/rpg-quests";
 import { TerrainAttributes } from "../systems/terrain-attributes";
 
-const ropeItem: RpgInventory.Item.KeyItem = { kind: "key_item", id: "RescueRope" };
-
 export function scnIndianaDarkEvilHole() {
     Jukebox.play(Mzk.UndergroundRucksack);
     CtxTerrainPipe.value.texture = NoAtlasTx.Terrain.Pipe.AbstractBlack;
@@ -63,23 +61,39 @@ function enrichVariant1Enemies(lvl: LvlType.IndianaDarkEvilHoleSpelling, spiritO
 type LvlDarkEvilHole = LvlType.IndianaDarkEvilHole | LvlType.IndianaDarkEvilHoleSpelling;
 
 function enrichFriendNpc(lvl: LvlDarkEvilHole) {
+    const quest = Rpg.quest("DarkEvilHole.Rescue");
+
     lvl.FriendNpc
         .mixin(mxnCutscene, function* () {
-            yield* show(
-                "My friend is obsessed with exploring this Dark, Evil Hole.",
-                `He's always like, "Please, ${lvl.FriendNpc.speaker.name}, I'll only explore the first floor!"`,
-                `And I'm like, "Okay, ${lvl.LostNpc.speaker.name}, I trust you--completely 100%! Just the first floor!"`,
-                "Then I come up in this jawn and he's well below the first floor.",
-            );
+            const hasRopeKeyItem = Rpg.inventory.count(quest.data.items.ropeKeyItem) >= 1;
+            if (quest.everCompleted) {
+                if (!hasRopeKeyItem) {
+                    yield* show(
+                        "Oh hey!",
+                        `${lvl.LostNpc.speaker.name} is stuck again. Yep. Needs rescuing.`,
+                    );
+                    yield* DramaInventory.receiveCount(quest.data.items.ropeKeyItem, 1);
+                    yield* show("'Preciate you!");
+                    return;
+                }
+            }
+            else {
+                yield* show(
+                    "My friend is obsessed with exploring this Dark, Evil Hole.",
+                    `He's always like, "Please, ${lvl.FriendNpc.speaker.name}, I'll only explore the first floor!"`,
+                    `And I'm like, "Okay, ${lvl.LostNpc.speaker.name}, I trust you--completely 100%! Just the first floor!"`,
+                    "Then I come up in this jawn and he's well below the first floor.",
+                );
+            }
 
-            if (Rpg.inventory.count(ropeItem) >= 1) {
+            if (hasRopeKeyItem) {
                 yield* show("Please use the rope I gave you to continue this cycle.");
                 return;
             }
 
             if (yield* ask("Will you continue this cycle by rescuing my friend?")) {
                 yield* show("Great!");
-                yield* DramaInventory.receiveCount(ropeItem, 1);
+                yield* DramaInventory.receiveCount(quest.data.items.ropeKeyItem, 1);
                 yield* show(
                     "Give this to him. He'll use it to climb out and then forget to bring it when he comes back.",
                 );
@@ -90,7 +104,7 @@ function enrichFriendNpc(lvl: LvlDarkEvilHole) {
         });
 }
 
-function enrichLostNpc(lvl: LvlDarkEvilHole, quest: RpgQuest) {
+function enrichLostNpc(lvl: LvlDarkEvilHole, quest: RpgQuest<"DarkEvilHole.Rescue">) {
     lvl.RopeGroup.visible = false;
 
     let completedQuest = false;
@@ -98,7 +112,7 @@ function enrichLostNpc(lvl: LvlDarkEvilHole, quest: RpgQuest) {
     lvl.LostNpc
         .mixin(mxnCutscene, function* () {
             if (!completedQuest) {
-                const result = yield* DramaInventory.askWhichAndRemoveOne([ropeItem], {
+                const result = yield* DramaInventory.askWhichAndRemoveOne([quest.data.items.ropeKeyItem], {
                     message: "Can you help me get out of here?",
                 });
                 if (!result) {
@@ -113,7 +127,7 @@ function enrichLostNpc(lvl: LvlDarkEvilHole, quest: RpgQuest) {
                     .mixin(mxnSpeaker, {
                         tintPrimary: 0x63410E,
                         tintSecondary: 0x9E6817,
-                        name: DataItem.getName(ropeItem),
+                        name: DataItem.getName(quest.data.items.ropeKeyItem),
                     })
                     .mixin(mxnCutscene, function* () {
                         if (yield* ask("Ready to go?")) {
